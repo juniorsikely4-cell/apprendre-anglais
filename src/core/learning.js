@@ -66,6 +66,7 @@ export function resolveMistake(lessonId, exerciseId) {
   store.update((s) => {
     s.srs.mistakes = s.srs.mistakes.filter((m) => !(m.lessonId === lessonId && m.exerciseId === exerciseId));
   });
+  emit('mistake:resolved', { lessonId, exerciseId });
 }
 
 /** Enregistre la révision d'une flashcard. */

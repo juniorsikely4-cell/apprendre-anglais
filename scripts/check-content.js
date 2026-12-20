@@ -337,10 +337,127 @@ for (const [file, ids] of lessonsSeeAlso) {
 }
 
 /* ------------------------------------------------------------------ */
+/* Gamification : barèmes, badges, boutique                            */
+/* ------------------------------------------------------------------ */
+
+const GAMIFICATION = join(CONTENT, 'gamification');
+const HEX = /^#[0-9a-f]{6}$/i;
+// Couleurs de fond du site (voir src/styles/tokens.css), pour vérifier les thèmes.
+const SURFACES = { light: ['#ffffff', '#f7f8fb'], dark: ['#182031', '#0f1420'] };
+const TEXT = { light: '#1b2333', dark: '#e8ecf4' };
+
+function checkRules() {
+  const file = 'content/gamification/rules.json';
+  const rules = readJson(join(GAMIFICATION, 'rules.json'));
+  if (!rules) return;
+  const numbers = {
+    xp: ['exerciseFirstTry', 'exerciseSecondTry', 'lessonCompleted', 'perfectLessonBonus', 'replayFactor', 'cardReviewed', 'mistakeResolved'],
+    tokens: ['welcome', 'lessonCompleted', 'perfectLesson', 'levelUp', 'puzzleCompleted'],
+    costs: ['hint'],
+    levels: ['firstLevelXp', 'growth'],
+    streak: ['minXpPerDay', 'freeJokersPerWeek', 'maxBoughtJokers'],
+  };
+  for (const [section, keys] of Object.entries(numbers)) {
+    for (const key of keys) {
+      const value = rules[section]?.[key];
+      if (typeof value !== 'number' || value < 0) error(file, `${section}.${key} doit être un nombre positif`);
+    }
+  }
+  if (rules.levels?.growth < 1) error(file, 'levels.growth doit être au moins 1 (chaque niveau demande au moins autant que le précédent)');
+  const chest = rules.tokens?.dailyChest;
+  if (!chest || !(chest.min >= 0 && chest.max >= chest.min)) error(file, 'tokens.dailyChest doit avoir min ≥ 0 et max ≥ min');
+}
+
+async function checkBadges() {
+  const file = 'content/gamification/badges.json';
+  const data = readJson(join(GAMIFICATION, 'badges.json'));
+  if (!data) return;
+  if (!Array.isArray(data.badges)) {
+    error(file, 'la liste « badges » est manquante');
+    return;
+  }
+  const { BADGE_CONDITION_TYPES } = await import('../src/gamification/badges.js');
+  const ids = new Set();
+  data.badges.forEach((badge, i) => {
+    const where = `badges[${i}]${badge.id ? ` (${badge.id})` : ''}`;
+    for (const key of ['id', 'name', 'description', 'icon']) {
+      if (typeof badge[key] !== 'string' || !badge[key]) error(file, `${where} : champ « ${key} » manquant`);
+    }
+    if (ids.has(badge.id)) error(file, `${where} : id en double`);
+    ids.add(badge.id);
+    if (badge.icon && !existsSync(join(PUBLIC, 'icons', 'ui', `${badge.icon}.svg`))) {
+      error(file, `${where} : icône introuvable « public/icons/ui/${badge.icon}.svg »`);
+    }
+    if (!BADGE_CONDITION_TYPES.includes(badge.condition?.type)) {
+      error(file, `${where} : condition.type doit être l'une de ces valeurs : ${BADGE_CONDITION_TYPES.join(', ')}`);
+    }
+    if (!(Number.isInteger(badge.condition?.value) && badge.condition.value > 0)) error(file, `${where} : condition.value doit être un entier positif`);
+  });
+}
+
+function checkThemeColors(file, where, colors) {
+  for (const mode of ['light', 'dark']) {
+    const c = colors?.[mode];
+    if (!c) {
+      error(file, `${where} : couleurs « ${mode} » manquantes`);
+      continue;
+    }
+    const keys = ['primary', 'primaryHover', 'primarySoft', 'onPrimary'];
+    if (keys.some((k) => !HEX.test(c[k] ?? ''))) {
+      error(file, `${where}.${mode} : ${keys.join(', ')} doivent être des couleurs #rrggbb`);
+      continue;
+    }
+    // Contrastes WCAG AA (4,5:1) : bouton (texte sur couleur principale),
+    // liens et texte coloré sur les fonds, texte sur fond « soft ».
+    const checks = [
+      [c.onPrimary, c.primary, 'texte des boutons sur primary'],
+      [c.onPrimary, c.primaryHover, 'texte des boutons sur primaryHover'],
+      [TEXT[mode], c.primarySoft, 'texte sur primarySoft'],
+      [c.primary, c.primarySoft, 'primary sur primarySoft'],
+      ...SURFACES[mode].map((bg) => [c.primary, bg, `primary sur le fond ${bg}`]),
+    ];
+    for (const [fg, bg, label] of checks) {
+      const ratio = contrastRatio(fg, bg);
+      if (ratio < 4.5) error(file, `${where}.${mode} : contraste insuffisant (${label}) : ${ratio.toFixed(2)}:1, minimum 4,5:1`);
+    }
+  }
+}
+
+function checkShop() {
+  const file = 'content/gamification/shop.json';
+  const data = readJson(join(GAMIFICATION, 'shop.json'));
+  if (!data) return;
+  if (!Array.isArray(data.items)) {
+    error(file, 'la liste « items » est manquante');
+    return;
+  }
+  const ids = new Set(['default']);
+  data.items.forEach((item, i) => {
+    const where = `items[${i}]${item.id ? ` (${item.id})` : ''}`;
+    if (!item.id || !item.name) error(file, `${where} : champs « id » et « name » obligatoires`);
+    if (ids.has(item.id)) error(file, `${where} : id en double (ou réservé : « default »)`);
+    ids.add(item.id);
+    if (!(Number.isInteger(item.price) && item.price > 0)) error(file, `${where} : price doit être un entier positif (en jetons)`);
+    if (item.type === 'avatar') {
+      if (!item.image) error(file, `${where} : champ « image » obligatoire pour un avatar`);
+      else checkImage(file, `${where}.image`, item.image);
+    } else if (item.type === 'theme') {
+      checkThemeColors(file, where, item.colors);
+    } else if (item.type !== 'joker') {
+      error(file, `${where} : type doit être « joker », « theme » ou « avatar »`);
+    }
+  });
+}
+
+checkRules();
+await checkBadges();
+checkShop();
+
+/* ------------------------------------------------------------------ */
 /* Bilan                                                               */
 /* ------------------------------------------------------------------ */
 
-console.log(`Contenu vérifié : ${modules.size} module(s), ${lessonIds.size} leçon(s).`);
+console.log(`Contenu vérifié : ${modules.size} module(s), ${lessonIds.size} leçon(s), badges, boutique et barèmes.`);
 if (warnings.length) {
   console.log(`\n${warnings.length} avertissement(s) (n'empêchent pas la publication) :`);
   for (const w of warnings) console.log(`  ⚠ ${w}`);

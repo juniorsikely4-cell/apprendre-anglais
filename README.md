@@ -14,7 +14,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 | 2 | Socle : structure, design, navigation, stockage local, PWA | ✅ |
 | 3 | Moteur d'exercices (tous les types), révision Leitner, « mes erreurs » | ✅ |
 | 4 | Voix : synthèse, reconnaissance vocale avec score, enregistrement, mode sans micro | ✅ |
-| 5 | Gamification : jetons, puzzle, coffre, badges, boutique | à venir |
+| 5 | Gamification : XP et niveaux, jetons, série avec joker, puzzles, coffre, badges, boutique | ✅ |
 | 6 | Comptes Supabase, synchronisation, classement | à venir |
 | 7 | Contenu : modules Bases et Voyage complets | à venir |
 | 8 | Accessibilité, tests, déploiement, documentation | à venir |

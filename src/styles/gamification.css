@@ -1,0 +1,270 @@
+/*
+ * Gamification : coffre, puzzles, badges, boutique, résumé des gains.
+ * Les animations sont automatiquement coupées si l'utilisateur a demandé
+ * moins d'animations (voir base.css, [data-motion='reduce']).
+ */
+
+/* ---------- Accueil du tableau de bord ---------- */
+.greeting {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.greeting h1 {
+  margin: 0;
+}
+
+/* ---------- Coffre du jour ---------- */
+.daily-chest {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.daily-chest h2 {
+  margin-top: 0;
+}
+
+.daily-chest__visual {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.daily-chest.is-opening .daily-chest__visual {
+  animation: chest-open 700ms ease-out;
+}
+
+@keyframes chest-open {
+  0% { transform: scale(1) rotate(0); }
+  30% { transform: scale(1.15) rotate(-8deg); }
+  60% { transform: scale(1.15) rotate(8deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+.daily-chest__gain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.daily-chest__gain .icon {
+  color: var(--warning);
+}
+
+/* ---------- Puzzles ---------- */
+.puzzle-grid,
+.badge-grid,
+.shop-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.puzzle-grid { grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+
+.puzzle {
+  margin: 0;
+}
+
+.puzzle__board {
+  position: relative;
+  aspect-ratio: 3 / 2; /* format des images de puzzle (600 × 400) */
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+}
+
+.puzzle__image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.puzzle__covers {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), 1fr);
+  grid-template-rows: repeat(var(--rows), 1fr);
+}
+
+.puzzle__cell {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--surface);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 6px, rgb(255 255 255 / 6%) 6px 12px),
+    var(--primary-soft);
+  color: var(--text-muted);
+  font-weight: 700;
+  transition: opacity 600ms ease;
+}
+
+.puzzle__cell.is-revealed {
+  background: transparent;
+  border-color: transparent;
+  opacity: 1;
+}
+
+/* Pièce qui vient d'être gagnée : elle apparaît en fondu, avec un contour. */
+.puzzle__cell.is-new {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+  animation: piece-reveal 1.2s ease-out;
+}
+
+@keyframes piece-reveal {
+  from { background: var(--primary-soft); }
+  to { background: transparent; }
+}
+
+.puzzle--complete .puzzle__board {
+  border: 3px solid var(--success);
+}
+
+.puzzle__caption {
+  margin-top: var(--space-2);
+}
+
+/* ---------- Badges ---------- */
+.badge-grid { grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); }
+
+.badge-card {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.badge-card__icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Badge pas encore obtenu : grisé, mais le texte reste bien lisible. */
+.badge-card--locked .badge-card__icon {
+  background: var(--surface-alt);
+  color: var(--text-muted);
+}
+
+.badge-card--earned {
+  border-color: var(--accent);
+}
+
+.badge-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.badge-card__name {
+  font-weight: 700;
+}
+
+.badge-card__description,
+.badge-card__status {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Boutique ---------- */
+.shop-balance {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.shop-balance .icon { color: var(--warning); }
+
+.shop-grid { grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); }
+.shop-grid--themes { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+
+.shop-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  text-align: center;
+}
+
+.shop-item p {
+  margin: 0;
+}
+
+.shop-item--wide {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  text-align: start;
+}
+
+.shop-item--wide > div {
+  flex: 1 1 15rem;
+}
+
+.shop-item__name {
+  font-weight: 700;
+}
+
+.shop-item__equipped {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.theme-swatch {
+  display: flex;
+  overflow: hidden;
+  width: 5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--border-strong);
+}
+
+.theme-swatch span {
+  flex: 1;
+}
+
+/* ---------- Résumé des gains (fin de leçon, fin de révision) ---------- */
+.rewards-summary__totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  list-style: none;
+  font-size: 1.2rem;
+}
+
+.rewards-summary__totals li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.rewards-summary__totals li:first-child .icon { color: var(--primary); }
+.rewards-summary__totals li:last-child .icon { color: var(--warning); }
+
+.hint--locked {
+  color: var(--text-muted);
+}

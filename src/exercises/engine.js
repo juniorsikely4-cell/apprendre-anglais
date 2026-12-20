@@ -17,6 +17,9 @@ import { emit } from '../core/events.js';
 import { progressBar } from '../components/progress-bar.js';
 import { t } from '../i18n/i18n.js';
 import { stopSpeaking } from '../voice/tts.js';
+import { RULES } from '../gamification/rules.js';
+import { spendTokens } from '../gamification/rewards.js';
+import { store } from '../storage/index.js';
 import { stopListening } from '../voice/stt.js';
 import { stopRecording } from '../voice/recorder.js';
 import { EXERCISE_TYPES } from './registry.js';
@@ -57,7 +60,7 @@ export function playExercise(container, exercise, { lesson, position, total, ret
         hintZone.replaceChildren();
         continueButton.focus({ preventScroll: true });
         continueButton.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        waitForClick(continueButton).then(() => resolve({ success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped) }));
+        waitForClick(continueButton).then(() => resolve({ success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped), mic: Boolean(result.mic) }));
       },
     };
 
@@ -79,16 +82,24 @@ export function playExercise(container, exercise, { lesson, position, total, ret
       }, t('exercise.skip')));
     }
 
-    // Indice (gratuit pour l'instant ; payé en jetons à la phase 5).
+    // Indice payé en jetons (barème : content/gamification/rules.json).
+    // Sans assez de jetons, un message l'explique : on peut toujours
+    // répondre ou choisir « Je ne sais pas », rien n'est bloqué.
+    const hintCost = RULES.costs.hint;
     const hintButton = exercise.hint
       ? h('button', {
         class: 'btn btn--ghost btn--small', type: 'button', 'aria-expanded': 'false',
         onclick: () => {
+          if (!spendTokens(hintCost, 'hint')) {
+            hintZone.replaceChildren(h('p', { class: 'hint hint--locked', role: 'status' },
+              t('exercise.hintNotEnough', { cost: hintCost, tokens: store.get().stats.tokens })));
+            return;
+          }
           hintZone.replaceChildren(h('p', { class: 'hint' }, icon('icons/ui/lightbulb.svg'), h('strong', {}, `${t('exercise.hintTitle')} : `), exercise.hint));
           hintButton.setAttribute('aria-expanded', 'true');
           hintButton.disabled = true;
         },
-      }, icon('icons/ui/lightbulb.svg'), t('exercise.hint'))
+      }, icon('icons/ui/lightbulb.svg'), t('exercise.hintWithCost', { cost: hintCost }))
       : null;
 
     container.replaceChildren(

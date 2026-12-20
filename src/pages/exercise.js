@@ -14,6 +14,9 @@ import { interlude, runSequence, scorePercent } from '../exercises/engine.js';
 import { t } from '../i18n/i18n.js';
 import { href, navigate } from '../router.js';
 import { stopSpeaking } from '../voice/tts.js';
+import { collectRewards } from '../gamification/rewards.js';
+import { puzzleView, rewardsSummary } from '../components/rewards-ui.js';
+import { store } from '../storage/index.js';
 import notFound from './not-found.js';
 
 /** Leçon suivante dans le même module (ou null). */
@@ -23,9 +26,10 @@ function nextLessonOf(lesson) {
   return lessons[index + 1] ?? null;
 }
 
-function resultsView(lesson, { score, checkpointScore, passed, firstTryCount, total }) {
+function resultsView(lesson, { score, checkpointScore, passed, firstTryCount, total, rewards }) {
   const next = nextLessonOf(lesson);
   const module = getModule(lesson.module);
+  const newPiece = rewards.notes.find((note) => note.kind === 'piece');
   return h('section', { class: 'results' },
     h('h2', { class: 'results__title' }, t('results.title')),
     h('div', { class: ['card', passed ? 'results__card--passed' : 'card--warning'] },
@@ -37,6 +41,14 @@ function resultsView(lesson, { score, checkpointScore, passed, firstTryCount, to
           ? t('results.checkpointPassed', { score: checkpointScore })
           : t('results.checkpointFailed', { score: checkpointScore, pass: lesson.checkpoint.passScore })),
     ),
+    rewardsSummary(rewards),
+    newPiece && module?.puzzle
+      ? h('section', { class: 'card' },
+        h('h3', {}, t('results.puzzleTitle')),
+        puzzleView(store.get(), module, { highlight: newPiece.lessonId }),
+        h('p', {}, h('a', { href: href('/coffre') }, t('results.openChest'))),
+      )
+      : null,
     h('section', { class: 'card' },
       h('h3', {}, t('results.summaryTitle')),
       h('ul', {}, lesson.checkpoint.summary.map((item) => h('li', {}, item))),
@@ -87,6 +99,13 @@ export default {
     setTimeout(async () => {
       if (!active) return;
       markLessonStarted(lesson.id);
+      // On additionne les XP et jetons gagnés pendant la leçon pour le résumé final.
+      const collector = collectRewards();
+      context.onLeave(() => {
+        active = false;
+        stopSpeaking();
+        collector.stop();
+      });
 
       let mainResults = [];
       if (!checkpointOnly) {
@@ -119,6 +138,7 @@ export default {
         score, checkpointScore, passed,
         firstTryCount: all.filter((r) => r.success).length,
         total: all.length,
+        rewards: collector.stop(),
       }));
       const title = stage.querySelector('.results__title');
       title.setAttribute('tabindex', '-1');

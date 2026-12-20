@@ -1,6 +1,6 @@
 {
   "name": "apprendre-anglais",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Site gratuit et open source pour apprendre l'anglais (A1 à C1), pour les francophones.",
   "type": "module",

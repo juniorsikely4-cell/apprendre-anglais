@@ -24,6 +24,7 @@ commerciales, **à condition** :
 | Élément | Auteur | Licence |
 |---|---|---|
 | Images de vocabulaire (`public/images/vocab/openmoji/`) | OpenMoji, https://openmoji.org | CC BY-SA 4.0 |
+| Avatars de la boutique (`public/avatars/openmoji/`) | OpenMoji, https://openmoji.org | CC BY-SA 4.0 |
 | Police Atkinson Hyperlegible | Braille Institute of America | SIL Open Font License 1.1 |
 | Police OpenDyslexic | Abbie Gonzalez | SIL Open Font License 1.1 |
 

@@ -7,7 +7,7 @@
 import { DAILY_GOALS, SPEECH_RATES, TEXT_SCALES } from '../config.js';
 import { h, icon, uid } from '../core/dom.js';
 import { canPromptInstall, getPersistStatus, isInstalled, isIos, promptInstall, requestPersist } from '../core/pwa.js';
-import { on } from '../core/events.js';
+import { emit, on } from '../core/events.js';
 import { confirmDialog } from '../components/dialog.js';
 import { showToast } from '../components/toast.js';
 import { formatDate, t } from '../i18n/i18n.js';
@@ -17,6 +17,7 @@ import { href } from '../router.js';
 import { getEnglishVoices, isTtsSupported, speak } from '../voice/tts.js';
 import { isSttSupported } from '../voice/stt.js';
 import { voiceLang } from '../voice/voices.js';
+import { avatarView } from '../components/rewards-ui.js';
 
 /** Enregistre un réglage. */
 function setSetting(name, value) {
@@ -66,6 +67,10 @@ function pseudoSection(state) {
   });
   return h('section', { class: 'card', 'aria-labelledby': 'pseudo-title' },
     h('h2', { id: 'pseudo-title' }, t('profile.pseudoTitle')),
+    h('div', { class: 'greeting' },
+      avatarView(state.profile.avatar, { size: 64, alt: t('profile.avatarAlt') }),
+      h('a', { href: href('/boutique') }, t('profile.changeAvatar')),
+    ),
     h('form', {
       class: 'inline-form',
       onsubmit: (event) => {
@@ -213,6 +218,7 @@ function dataSection(state) {
         const data = parseBackup(await file.text());
         if (!(await confirmDialog(t('profile.importConfirm'), { danger: true }))) return;
         store.replace(data);
+        emit('progress:replaced');
         showToast(t('profile.importDone'), { kind: 'success' });
         window.dispatchEvent(new HashChangeEvent('hashchange')); // réaffiche la page
       } catch (error) {
@@ -288,6 +294,7 @@ function resetSection() {
       onclick: async () => {
         if (!(await confirmDialog(t('profile.resetConfirm'), { danger: true, confirmLabel: t('profile.resetButton') }))) return;
         store.reset();
+        emit('progress:replaced');
         showToast(t('profile.resetDone'));
         window.dispatchEvent(new HashChangeEvent('hashchange'));
       },

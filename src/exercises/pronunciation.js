@@ -53,7 +53,7 @@ export default function render(exercise, ctx) {
     focus: () => body.querySelector('button')?.focus(),
   };
 
-  function finish({ score, success = score >= 0.5, skipped = false, status }) {
+  function finish({ score, success = score >= 0.5, skipped = false, status, mic = false }) {
     if (finished) return;
     finished = true;
     ctx.clearActions();
@@ -63,7 +63,7 @@ export default function render(exercise, ctx) {
       status: status ?? (skipped ? 'skipped' : score >= 1 ? 'correct' : score > 0 ? 'almost' : 'wrong'),
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success: !skipped && success, score, skipped });
+    ctx.complete({ success: !skipped && success, score, skipped, mic });
   }
 
   /* ---------- Mode 1 : avec micro ---------- */
@@ -72,7 +72,7 @@ export default function render(exercise, ctx) {
     const results = h('div', { class: 'speech-results', 'aria-live': 'polite' });
     const keepBest = h('button', {
       class: 'btn btn--secondary', type: 'button', hidden: true,
-      onclick: () => finish({ score: best / 100, success: best >= passScore }),
+      onclick: () => finish({ score: best / 100, success: best >= passScore, mic: true }),
     });
 
     const speech = speechButton({
@@ -93,7 +93,7 @@ export default function render(exercise, ctx) {
             : t('exercise.pronunciation.notYet', { pass: passScore })),
         );
         if (passed) {
-          finish({ score: result.score / 100, success: true, status: 'correct' });
+          finish({ score: result.score / 100, success: true, status: 'correct', mic: true });
           return;
         }
         speech.setLabel(t('voice.speakAgain'));

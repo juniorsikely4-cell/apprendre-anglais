@@ -65,6 +65,16 @@ Dans les exercices écrits, la liste `answers` contient les réponses acceptées
 
 Inutile de lister les variantes de majuscules, de ponctuation, d'apostrophes (’ ou ') et de contractions (« I'm » = « I am ») : elles sont acceptées automatiquement.
 
+## Ajouter un badge, un avatar ou un thème
+
+Tout se trouve dans `content/gamification/`, sans toucher au code :
+
+- **`rules.json`** : les barèmes (XP par exercice, jetons par leçon, prix d'un indice, niveaux, série).
+- **`badges.json`** : chaque badge a un `id`, un `name`, une `description`, une icône (`icon`, un nom de fichier de `public/icons/ui/` sans `.svg`) et une condition, par exemple `{ "type": "lessonsCompleted", "value": 5 }`. Les types possibles sont listés en tête du fichier.
+- **`shop.json`** : les articles de la boutique, payés en jetons (jamais d'argent réel).
+  - Avatar : `type: "avatar"`, une image dans `public/avatars/`, sous licence libre compatible CC BY-SA.
+  - Thème : `type: "theme"`, avec des couleurs pour le mode clair et le mode sombre. `npm run check:content` refuse un thème dont les contrastes ne respectent pas WCAG AA (4,5:1).
+
 ## Règles du contenu
 
 - Consignes et explications en **français**, contenu étudié en **anglais**.

@@ -19,6 +19,8 @@ import { href } from '../router.js';
 import { store } from '../storage/index.js';
 import { BOX_COUNT, boxCounts, dueCardKeys } from '../srs/leitner.js';
 import { stopSpeaking } from '../voice/tts.js';
+import { collectRewards } from '../gamification/rewards.js';
+import { rewardsSummary } from '../components/rewards-ui.js';
 
 /** Nombre maximal de cartes par session (une révision courte est plus facile à tenir). */
 const SESSION_SIZE = 20;
@@ -82,9 +84,10 @@ function sessionShell(title) {
   return { page, stage };
 }
 
-function endScreen(stage, message) {
+function endScreen(stage, message, rewards = null) {
   stage.replaceChildren(h('div', { class: 'card interlude' },
     h('h2', { tabindex: '-1' }, message),
+    rewards ? rewardsSummary(rewards) : null,
     h('a', { class: 'btn btn--primary', href: href('/revision') }, t('review.back')),
   ));
   stage.querySelector('h2').focus();
@@ -104,10 +107,14 @@ async function cardsSession(context) {
     return word ? { key, word, direction: Math.random() < 0.5 ? 'en-fr' : 'fr-en' } : null;
   }).filter(Boolean));
 
-  context.onLeave(stopSpeaking);
+  const collector = collectRewards();
+  context.onLeave(() => {
+    stopSpeaking();
+    collector.stop();
+  });
   setTimeout(() => runFlashcards(stage, cards, {
     onCard: (card, known) => recordCardReview(card.key, known),
-    onDone: (known) => endScreen(stage, t('review.sessionDone', { known, total: cards.length })),
+    onDone: (known) => endScreen(stage, t('review.sessionDone', { known, total: cards.length }), collector.stop()),
   }), 0);
   return page;
 }
@@ -128,9 +135,11 @@ async function mistakesSession(context) {
   }).filter(Boolean);
 
   let active = true;
+  const collector = collectRewards();
   context.onLeave(() => {
     active = false;
     stopSpeaking();
+    collector.stop();
   });
 
   setTimeout(async () => {
@@ -144,7 +153,7 @@ async function mistakesSession(context) {
         resolveMistake(lesson.id, exercise.id);
       }
     }
-    endScreen(stage, t('review.mistakesDone', { solved, total: items.length }));
+    endScreen(stage, t('review.mistakesDone', { solved, total: items.length }), collector.stop());
   }, 0);
   return page;
 }

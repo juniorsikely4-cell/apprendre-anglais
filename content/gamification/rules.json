@@ -1,0 +1,33 @@
+{
+  "$comment": "Barèmes de la gamification. Modifier un nombre ici change le jeu partout, sans toucher au code. Les XP mesurent l'apprentissage (classement) ; les jetons servent à la boutique et aux indices.",
+  "xp": {
+    "exerciseFirstTry": 10,
+    "exerciseSecondTry": 5,
+    "lessonCompleted": 30,
+    "perfectLessonBonus": 20,
+    "replayFactor": 0.5,
+    "cardReviewed": 2,
+    "mistakeResolved": 5
+  },
+  "tokens": {
+    "welcome": 20,
+    "lessonCompleted": 10,
+    "perfectLesson": 5,
+    "levelUp": 10,
+    "puzzleCompleted": 50,
+    "dailyChest": { "min": 5, "max": 15 },
+    "streakMilestones": { "3": 5, "7": 15, "14": 20, "30": 50, "60": 60, "100": 100, "365": 365 }
+  },
+  "costs": {
+    "hint": 5
+  },
+  "levels": {
+    "firstLevelXp": 100,
+    "growth": 1.15
+  },
+  "streak": {
+    "minXpPerDay": 10,
+    "freeJokersPerWeek": 1,
+    "maxBoughtJokers": 2
+  }
+}

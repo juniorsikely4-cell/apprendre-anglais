@@ -340,3 +340,15 @@ input[type='checkbox'] {
   gap: var(--space-3);
   margin-top: var(--space-4);
 }
+
+.tag--success { background: var(--success-soft); color: var(--text); }
+.tag--success .icon { color: var(--success); }
+
+/* Avatar rond (image OpenMoji). */
+.avatar {
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--surface-alt);
+  border: 2px solid var(--border);
+  padding: 0.15rem;
+}

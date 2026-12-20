@@ -77,7 +77,24 @@
     "openMap": "Voir tous les parcours",
     "exportReminderTitle": "Pensez à sauvegarder",
     "exportReminderText": "Votre progression est enregistrée dans ce navigateur uniquement. Exportez-la de temps en temps pour ne pas la perdre.",
-    "exportNow": "Exporter ma progression"
+    "exportNow": "Exporter ma progression",
+    "level": "Niveau",
+    "levelTitle": "Niveau {level}",
+    "levelProgressLabel": "Progression vers le niveau {level}",
+    "levelProgress": "{into} / {needed} XP avant le niveau {next} ({xp} XP au total).",
+    "streakTitle": "Série quotidienne",
+    "streakActive": "Série de {count} jour(s) : la journée d'aujourd'hui compte déjà, bravo !",
+    "streakToday": "Série de {count} jour(s). Apprenez aujourd'hui pour la prolonger.",
+    "streakProtected": "Série de {count} jour(s), protégée par un joker : apprenez aujourd'hui pour la garder.",
+    "streakLost": "Votre série s'est arrêtée (record : {best} jour(s)). Une nouvelle série commence dès aujourd'hui !",
+    "streakNone": "Gagnez quelques XP aujourd'hui pour commencer une série.",
+    "streakRule": "Une journée compte dès {min} XP gagnés.",
+    "jokerFree": "Joker gratuit de la semaine : disponible.",
+    "jokerUsed": "Joker gratuit de la semaine : déjà utilisé.",
+    "jokerBought": "Jokers achetés : {count}.",
+    "openChest": "Ouvrir le coffre du jour",
+    "chestOpened": "Coffre du jour ouvert. Revenez demain !",
+    "chestLocked": "Atteignez l'objectif pour ouvrir le coffre du jour."
   },
   "map": {
     "title": "Parcours",
@@ -134,24 +151,6 @@
         "répondre à 20 à 30 questions qui s'adaptent à vos réponses",
         "obtenir une estimation de votre niveau (A1 à C1)",
         "savoir par quel parcours commencer"
-      ]
-    },
-    "chest": {
-      "title": "Coffre",
-      "phase": "5",
-      "items": [
-        "voir vos jetons, pièces de puzzle et badges",
-        "admirer vos puzzles terminés",
-        "ouvrir le coffre avec une animation"
-      ]
-    },
-    "shop": {
-      "title": "Boutique",
-      "phase": "5",
-      "items": [
-        "dépenser vos jetons pour des indices",
-        "débloquer des thèmes de couleur et des avatars",
-        "jamais d'argent réel"
       ]
     },
     "leaderboard": {
@@ -231,7 +230,9 @@
     "sttOn": "Activée",
     "sttOff": "Désactivée (exercices oraux sans micro)",
     "sttHelp": "Avec la reconnaissance vocale, votre voix est transcrite par le service de votre navigateur (Google, Microsoft ou Apple). Ce site ne reçoit que le texte. Les enregistrements « M'enregistrer » restent toujours sur votre appareil.",
-    "sttUnsupported": "Votre navigateur ne propose pas la reconnaissance vocale : les exercices oraux se font sans micro (écouter, répéter, s'enregistrer, s'auto-évaluer)."
+    "sttUnsupported": "Votre navigateur ne propose pas la reconnaissance vocale : les exercices oraux se font sans micro (écouter, répéter, s'enregistrer, s'auto-évaluer).",
+    "avatarAlt": "Votre avatar",
+    "changeAvatar": "Changer d'avatar (boutique)"
   },
   "about": {
     "title": "À propos",
@@ -441,7 +442,9 @@
       "unknown": "Je ne savais pas",
       "front": "Recto",
       "back": "Verso"
-    }
+    },
+    "hintWithCost": "Indice ({cost} jetons)",
+    "hintNotEnough": "Il faut {cost} jetons pour un indice (vous en avez {tokens}). Vous en gagnez en terminant des leçons et en ouvrant le coffre du jour."
   },
   "results": {
     "title": "Résultats",
@@ -454,7 +457,9 @@
     "backToLesson": "Revoir la leçon",
     "nextLesson": "Leçon suivante : {title}",
     "backToModule": "Retour au parcours",
-    "summaryTitle": "À retenir"
+    "summaryTitle": "À retenir",
+    "puzzleTitle": "Nouvelle pièce de puzzle !",
+    "openChest": "Voir tous mes puzzles et badges dans le coffre"
   },
   "review": {
     "title": "Révision",
@@ -474,5 +479,72 @@
     "startMistakes": "Retravailler mes erreurs",
     "sessionDone": "Révision terminée : {known} carte(s) sue(s) sur {total}.",
     "back": "Retour à la révision"
+  },
+  "rewards": {
+    "title": "Vos gains",
+    "levelUp": "Niveau {level} atteint ! +{tokens} jetons",
+    "badge": "Nouveau badge : « {name} » !",
+    "goal": "Objectif du jour atteint ! Le coffre du jour est prêt.",
+    "milestone": "Série de {days} jours ! +{tokens} jetons",
+    "joker": "{count} joker(s) utilisé(s) : votre série est sauvée !",
+    "puzzle": "Puzzle « {module} » terminé ! +{tokens} jetons",
+    "piece": "Une pièce du puzzle « {module} »",
+    "perfect": "Leçon parfaite : bonus de XP et de jetons !",
+    "streak": "Série : {count} jour(s)"
+  },
+  "chest": {
+    "title": "Coffre",
+    "intro": "Vos récompenses : coffre du jour, jokers, puzzles et badges.",
+    "dailyTitle": "Coffre du jour",
+    "dailyReady": "Objectif du jour atteint : le coffre est prêt !",
+    "dailyOpen": "Ouvrir le coffre",
+    "dailyGain": "Vous gagnez {tokens} jetons !",
+    "dailyOpened": "Coffre du jour déjà ouvert. Revenez demain !",
+    "dailyLocked": "Atteignez votre objectif du jour ({goal} XP) pour ouvrir le coffre.",
+    "keepLearning": "Continuer à apprendre",
+    "shopLink": "Boutique ({tokens} jetons)",
+    "jokersTitle": "Jokers de série",
+    "jokersText": "Une journée compte dans la série dès {min} XP gagnés. Si vous manquez un jour, un joker est utilisé automatiquement : d'abord le joker gratuit de la semaine, puis ceux que vous avez achetés.",
+    "freeJokerAvailable": "Joker gratuit de cette semaine : disponible",
+    "freeJokerUsed": "Joker gratuit de cette semaine : déjà utilisé",
+    "boughtJokers": "Jokers achetés en réserve : {count}",
+    "toShop": "Acheter un joker dans la boutique",
+    "puzzlesTitle": "Puzzles",
+    "puzzlesIntro": "Chaque leçon terminée donne une pièce du puzzle de son parcours. Puzzles terminés : {completed} sur {total}.",
+    "puzzleHiddenAlt": "Puzzle du parcours {title}, encore incomplet.",
+    "puzzleComplete": "puzzle terminé !",
+    "puzzlePieces": "{owned} pièce(s) sur {total}",
+    "badgesTitle": "Badges",
+    "badgesCount": "{owned} badge(s) obtenu(s) sur {total}.",
+    "badgeEarned": "Obtenu le {date}",
+    "badgeProgress": "Avancement : {value} / {target}"
+  },
+  "shop": {
+    "title": "Boutique",
+    "intro": "Dépensez les jetons gagnés en apprenant. Ici, tout se paie en jetons : jamais d'argent réel.",
+    "balance": "Vous avez {tokens} jetons.",
+    "jokersTitle": "Jokers",
+    "jokersOwned": "En réserve : {count} / {max}",
+    "jokersMax": "Réserve pleine",
+    "avatarsTitle": "Avatars",
+    "themesTitle": "Thèmes de couleur",
+    "free": "Gratuit",
+    "defaultTheme": "Bleu (d'origine)",
+    "defaultThemeText": "Le thème d'origine du site.",
+    "equipped": "Utilisé",
+    "equip": "Utiliser",
+    "equipDone": "« {name} » est maintenant utilisé.",
+    "buy": "Acheter",
+    "buyFor": "Acheter : {price} jetons",
+    "confirm": "Acheter « {name} » pour {price} jetons ?",
+    "bought": "« {name} » acheté !",
+    "notEnough": "Il vous manque {missing} jetons. Continuez à apprendre pour en gagner !",
+    "errors": {
+      "not-enough": "Pas assez de jetons.",
+      "owned": "Vous avez déjà cet article.",
+      "max": "Votre réserve de jokers est pleine.",
+      "unknown": "Cet article n'existe plus."
+    },
+    "howToEarn": "Comment gagner des jetons ? Terminer une leçon, réussir une leçon sans faute, passer un niveau, ouvrir le coffre du jour, tenir une série et compléter un puzzle."
   }
 }

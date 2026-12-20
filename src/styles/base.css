@@ -179,3 +179,8 @@ h1:focus {
     border: 1px solid CanvasText;
   }
 }
+
+.icon--huge {
+  width: 4rem;
+  height: 4rem;
+}

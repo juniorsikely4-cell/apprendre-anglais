@@ -11,6 +11,8 @@ import { h, icon } from '../core/dom.js';
 import { formatNumber, t } from '../i18n/i18n.js';
 import { href } from '../router.js';
 import { store } from '../storage/index.js';
+import { localDateKey } from '../core/dates.js';
+import { streakStatus } from '../gamification/streak.js';
 import { createToastRegion } from './toast.js';
 
 /**
@@ -58,7 +60,8 @@ export function createLayout() {
   const xp = counter('star', 'counter--xp');
 
   const updateCounters = (state) => {
-    const { current } = state.streak;
+    // Série « effective » : 0 si elle est perdue, même avant la prochaine activité.
+    const { current } = streakStatus(state.streak, localDateKey());
     streak.set(current, `${t('dashboard.streak')} : ${t('dashboard.streakDays', { count: current })}`);
     tokens.set(state.stats.tokens, `${t('dashboard.tokens')} : ${formatNumber(state.stats.tokens)}`);
     xp.set(state.stats.xp, `${t('dashboard.xp')} : ${formatNumber(state.stats.xp)}`);

@@ -1,0 +1,22 @@
+{
+  "$comment": "Badges. condition.type parmi : lessonsCompleted, perfectLessons, bestStreak, xp, level, cardsReviewed, mistakesResolved, pronunciationsPassed, puzzlesCompleted, dailyGoals, chestsOpened. icon = nom d'une icône de public/icons/ui (sans .svg).",
+  "badges": [
+    { "id": "premier-pas", "name": "Premier pas", "description": "Terminer une première leçon.", "icon": "flag", "condition": { "type": "lessonsCompleted", "value": 1 } },
+    { "id": "lancee", "name": "Sur la bonne voie", "description": "Terminer 5 leçons.", "icon": "map", "condition": { "type": "lessonsCompleted", "value": 5 } },
+    { "id": "assidu", "name": "Assidu", "description": "Terminer 20 leçons.", "icon": "map", "condition": { "type": "lessonsCompleted", "value": 20 } },
+    { "id": "sans-faute", "name": "Sans faute", "description": "Réussir tous les exercices d'une leçon du premier coup.", "icon": "target", "condition": { "type": "perfectLessons", "value": 1 } },
+    { "id": "perfectionniste", "name": "Perfectionniste", "description": "Réussir 10 leçons sans aucune erreur.", "icon": "target", "condition": { "type": "perfectLessons", "value": 10 } },
+    { "id": "serie-3", "name": "Bien lancé", "description": "Atteindre une série de 3 jours.", "icon": "flame", "condition": { "type": "bestStreak", "value": 3 } },
+    { "id": "serie-7", "name": "Une semaine !", "description": "Atteindre une série de 7 jours.", "icon": "flame", "condition": { "type": "bestStreak", "value": 7 } },
+    { "id": "serie-30", "name": "Un mois d'anglais", "description": "Atteindre une série de 30 jours.", "icon": "flame", "condition": { "type": "bestStreak", "value": 30 } },
+    { "id": "niveau-5", "name": "Niveau 5", "description": "Atteindre le niveau 5.", "icon": "star", "condition": { "type": "level", "value": 5 } },
+    { "id": "niveau-10", "name": "Niveau 10", "description": "Atteindre le niveau 10.", "icon": "star", "condition": { "type": "level", "value": 10 } },
+    { "id": "memoire", "name": "Bonne mémoire", "description": "Réviser 50 flashcards.", "icon": "cards", "condition": { "type": "cardsReviewed", "value": 50 } },
+    { "id": "memoire-elephant", "name": "Mémoire d'éléphant", "description": "Réviser 500 flashcards.", "icon": "cards", "condition": { "type": "cardsReviewed", "value": 500 } },
+    { "id": "rebond", "name": "Rebond", "description": "Corriger 10 exercices de « Mes erreurs ».", "icon": "rotate", "condition": { "type": "mistakesResolved", "value": 10 } },
+    { "id": "bonne-diction", "name": "Bonne diction", "description": "Valider 10 exercices de prononciation au micro.", "icon": "mic", "condition": { "type": "pronunciationsPassed", "value": 10 } },
+    { "id": "premier-puzzle", "name": "Premier puzzle", "description": "Compléter le puzzle d'un module.", "icon": "chest", "condition": { "type": "puzzlesCompleted", "value": 1 } },
+    { "id": "objectif-7", "name": "Régulier", "description": "Atteindre son objectif quotidien 7 fois.", "icon": "check", "condition": { "type": "dailyGoals", "value": 7 } },
+    { "id": "chasseur-de-coffres", "name": "Chasseur de coffres", "description": "Ouvrir 10 coffres du jour.", "icon": "chest", "condition": { "type": "chestsOpened", "value": 10 } }
+  ]
+}

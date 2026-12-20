@@ -41,19 +41,22 @@ export function createDefaultState(now = new Date()) {
       placement: null, // résultat du test de niveau (phase 3)
     },
 
-    /** Compteurs de gamification (phase 5). */
+    /** Compteurs de gamification. */
     stats: {
       xp: 0,
       tokens: 0,
       dailyXp: {}, // { 'AAAA-MM-JJ': xp gagnés ce jour-là }
+      counters: {}, // compteurs des badges : perfectLessons, cardsReviewed, mistakesResolved…
+      chestOpenedOn: null, // date du dernier coffre du jour ouvert
     },
 
-    /** Série quotidienne (phase 5). */
+    /** Série quotidienne (voir gamification/streak.js). */
     streak: {
       current: 0,
       best: 0,
       lastActiveDate: null,
-      jokerWeek: null, // semaine où le joker a été utilisé
+      jokerWeek: null, // semaine (« 2026-W52 ») où le joker gratuit a servi
+      extraJokers: 0, // jokers achetés dans la boutique, pas encore utilisés
     },
 
     /** Répétition espacée des flashcards (phase 3). */
@@ -62,17 +65,19 @@ export function createDefaultState(now = new Date()) {
       mistakes: [], // exercices ratés à retravailler
     },
 
-    /** Coffre : pièces de puzzle, badges, objets de la boutique (phase 5). */
+    /** Coffre : pièces de puzzle, badges, objets de la boutique. */
     inventory: {
       puzzlePieces: {}, // { moduleId: [lessonId, …] }
-      badges: [],
-      items: [],
-      equipped: { theme: 'default', avatar: 'default' },
+      completedPuzzles: [], // modules dont le puzzle est terminé
+      badges: [], // [{ id, date }]
+      items: [], // identifiants des articles achetés (thèmes, avatars)
+      equipped: { theme: 'default' }, // l'avatar choisi est dans profile.avatar
     },
 
     meta: {
       lastExportAt: null,
       onboardingDone: false,
+      welcomeTokensGiven: false,
     },
   };
 }

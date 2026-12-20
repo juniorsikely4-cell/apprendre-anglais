@@ -20,6 +20,7 @@ import './styles/layout.css';
 import './styles/components.css';
 import './styles/pages.css';
 import './styles/exercises.css';
+import './styles/gamification.css';
 
 import { h } from './core/dom.js';
 import { setupPwa } from './core/pwa.js';
@@ -32,6 +33,9 @@ import { store } from './storage/index.js';
 import { stopSpeaking } from './voice/tts.js';
 import { stopListening } from './voice/stt.js';
 import { stopRecording } from './voice/recorder.js';
+import { startGamification } from './gamification/rewards.js';
+import { startRewardNotifications } from './gamification/notify.js';
+import { applyShopTheme } from './gamification/theme.js';
 
 /**
  * Liste des pages. Chaque page est chargée seulement quand on la visite
@@ -70,11 +74,17 @@ function renderError() {
 //    « flash » de mauvais thème.
 applySettings(store.get().settings);
 watchSystemPreferences(() => store.get().settings);
+applyShopTheme(store.get().inventory.equipped.theme);
 let previousSettings = store.get().settings;
+let previousTheme = store.get().inventory.equipped.theme;
 store.subscribe((state) => {
   if (state.settings !== previousSettings) {
     previousSettings = state.settings;
     applySettings(state.settings);
+  }
+  if (state.inventory.equipped.theme !== previousTheme) {
+    previousTheme = state.inventory.equipped.theme;
+    applyShopTheme(previousTheme);
   }
 });
 
@@ -89,7 +99,11 @@ if (store.loadError) {
   showToast(t('app.storageUnavailable'), { kind: 'error', duration: 15000 });
 }
 
-// 4. Routeur.
+// 4. Gamification : écoute des progrès (XP, jetons, série, badges) et annonces.
+startGamification();
+startRewardNotifications();
+
+// 5. Routeur.
 startRouter({
   routes,
   notFound,
@@ -107,7 +121,7 @@ startRouter({
   renderError,
 });
 
-// 5. Mode hors ligne et mises à jour (seulement dans la version construite :
+// 6. Mode hors ligne et mises à jour (seulement dans la version construite :
 //    en développement, le service worker gênerait le rechargement automatique).
 if (import.meta.env.PROD) {
   setupPwa({

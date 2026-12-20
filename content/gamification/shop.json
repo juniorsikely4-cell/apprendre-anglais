@@ -1,0 +1,50 @@
+{
+  "$comment": "Articles de la boutique, payés en jetons gagnés en apprenant (jamais d'argent réel). type : joker, theme ou avatar. Les couleurs des thèmes sont vérifiées par npm run check:content (contraste WCAG AA).",
+  "items": [
+    {
+      "id": "joker", "type": "joker", "name": "Joker de série", "price": 40,
+      "description": "Protège votre série si vous manquez un jour (en plus du joker gratuit de chaque semaine). Vous pouvez en garder 2 d'avance."
+    },
+    { "id": "avatar-renard", "type": "avatar", "name": "Renard", "price": 30, "image": "avatars/openmoji/renard.svg" },
+    { "id": "avatar-chat", "type": "avatar", "name": "Chat", "price": 30, "image": "avatars/openmoji/chat.svg" },
+    { "id": "avatar-chien", "type": "avatar", "name": "Chien", "price": 30, "image": "avatars/openmoji/chien.svg" },
+    { "id": "avatar-chouette", "type": "avatar", "name": "Chouette", "price": 30, "image": "avatars/openmoji/chouette.svg" },
+    { "id": "avatar-panda", "type": "avatar", "name": "Panda", "price": 50, "image": "avatars/openmoji/panda.svg" },
+    { "id": "avatar-manchot", "type": "avatar", "name": "Manchot", "price": 50, "image": "avatars/openmoji/manchot.svg" },
+    { "id": "avatar-koala", "type": "avatar", "name": "Koala", "price": 50, "image": "avatars/openmoji/koala.svg" },
+    { "id": "avatar-tortue", "type": "avatar", "name": "Tortue", "price": 50, "image": "avatars/openmoji/tortue.svg" },
+    { "id": "avatar-lion", "type": "avatar", "name": "Lion", "price": 80, "image": "avatars/openmoji/lion.svg" },
+    {
+      "id": "theme-ocean", "type": "theme", "name": "Océan", "price": 60,
+      "description": "Des bleus profonds et turquoise.",
+      "colors": {
+        "light": { "primary": "#0b5e78", "primaryHover": "#08475b", "primarySoft": "#dcf0f6", "onPrimary": "#ffffff" },
+        "dark": { "primary": "#6fd0ee", "primaryHover": "#9adff4", "primarySoft": "#173b48", "onPrimary": "#0f1420" }
+      }
+    },
+    {
+      "id": "theme-foret", "type": "theme", "name": "Forêt", "price": 60,
+      "description": "Des verts doux, reposants pour les yeux.",
+      "colors": {
+        "light": { "primary": "#2d6a2e", "primaryHover": "#225123", "primarySoft": "#e1f1e1", "onPrimary": "#ffffff" },
+        "dark": { "primary": "#8fd694", "primaryHover": "#b0e3b3", "primarySoft": "#1d3a24", "onPrimary": "#0f1420" }
+      }
+    },
+    {
+      "id": "theme-prune", "type": "theme", "name": "Prune", "price": 80,
+      "description": "Des violets élégants.",
+      "colors": {
+        "light": { "primary": "#76307a", "primaryHover": "#5c255f", "primarySoft": "#f3e4f4", "onPrimary": "#ffffff" },
+        "dark": { "primary": "#e0a6e3", "primaryHover": "#ecc4ee", "primarySoft": "#3a2340", "onPrimary": "#0f1420" }
+      }
+    },
+    {
+      "id": "theme-soleil", "type": "theme", "name": "Coucher de soleil", "price": 80,
+      "description": "Des orangés chaleureux.",
+      "colors": {
+        "light": { "primary": "#a2380f", "primaryHover": "#7f2c0c", "primarySoft": "#fbe6dc", "onPrimary": "#ffffff" },
+        "dark": { "primary": "#ffab85", "primaryHover": "#ffc6ac", "primarySoft": "#40261b", "onPrimary": "#0f1420" }
+      }
+    }
+  ]
+}
