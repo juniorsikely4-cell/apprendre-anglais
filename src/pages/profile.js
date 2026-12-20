@@ -90,6 +90,15 @@ function pseudoSection(state) {
   );
 }
 
+/** Lien vers le compte facultatif (synchronisation, classement). */
+function accountSection() {
+  return h('section', { class: 'card', 'aria-labelledby': 'account-title' },
+    h('h2', { id: 'account-title' }, t('profile.accountTitle')),
+    h('p', {}, t('profile.accountText')),
+    h('a', { class: 'btn btn--secondary', href: href('/compte') }, icon('icons/ui/user.svg'), t('profile.accountLink')),
+  );
+}
+
 function displaySection(settings) {
   return h('section', { class: 'card', 'aria-labelledby': 'display-title' },
     h('h2', { id: 'display-title' }, t('profile.displayTitle')),
@@ -309,6 +318,7 @@ export default {
     return h('section', { class: 'page' },
       h('h1', {}, t('profile.title')),
       pseudoSection(state),
+      accountSection(),
       displaySection(state.settings),
       learningSection(state.settings),
       voiceSection(state.settings),

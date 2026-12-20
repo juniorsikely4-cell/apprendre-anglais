@@ -51,6 +51,9 @@ export default defineConfig({
         // y compris chaque leçon : le site marche ensuite sans connexion.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,json,webmanifest}'],
         // Le routeur utilise des adresses avec # : la page index.html suffit toujours.
+        // Sauf la bibliothèque Supabase (comptes) : elle ne sert qu'en ligne,
+        // inutile de la faire télécharger à tout le monde.
+        globIgnores: ['**/supabase-*.js'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         // Les éventuels enregistrements audio sont mis en cache à la première écoute.
@@ -69,6 +72,14 @@ export default defineConfig({
     target: 'es2020',
     // Un fichier par leçon : on ne télécharge que ce qu'on ouvre.
     chunkSizeWarningLimit: 300,
+    rollupOptions: {
+      output: {
+        // Nom reconnaissable pour le fichier de la bibliothèque Supabase (voir globIgnores).
+        chunkFileNames: (chunk) => (chunk.moduleIds.some((id) => id.includes('@supabase'))
+          ? 'assets/supabase-[hash].js'
+          : 'assets/[name]-[hash].js'),
+      },
+    },
   },
   test: {
     environment: 'node',

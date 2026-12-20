@@ -74,6 +74,13 @@ export function createDefaultState(now = new Date()) {
       equipped: { theme: 'default' }, // l'avatar choisi est dans profile.avatar
     },
 
+    /** Compte facultatif : synchronisation et classement. */
+    account: {
+      pendingActivities: [], // activités à envoyer au classement (file d'attente hors ligne)
+      lastAvatar: null, // dernier avatar envoyé au classement
+      lastSyncAt: null,
+    },
+
     meta: {
       lastExportAt: null,
       onboardingDone: false,

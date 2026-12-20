@@ -29,7 +29,8 @@
     "leaderboard": "Classement",
     "profile": "Profil",
     "about": "À propos",
-    "privacy": "Confidentialité"
+    "privacy": "Confidentialité",
+    "account": "Compte"
   },
   "home": {
     "title": "Apprendre l'anglais, pas à pas",
@@ -152,15 +153,6 @@
         "obtenir une estimation de votre niveau (A1 à C1)",
         "savoir par quel parcours commencer"
       ]
-    },
-    "leaderboard": {
-      "title": "Classement",
-      "phase": "6",
-      "items": [
-        "comparer vos XP de la semaine et depuis le début",
-        "apparaître sous un pseudo uniquement",
-        "participer seulement si vous créez un compte"
-      ]
     }
   },
   "profile": {
@@ -232,7 +224,10 @@
     "sttHelp": "Avec la reconnaissance vocale, votre voix est transcrite par le service de votre navigateur (Google, Microsoft ou Apple). Ce site ne reçoit que le texte. Les enregistrements « M'enregistrer » restent toujours sur votre appareil.",
     "sttUnsupported": "Votre navigateur ne propose pas la reconnaissance vocale : les exercices oraux se font sans micro (écouter, répéter, s'enregistrer, s'auto-évaluer).",
     "avatarAlt": "Votre avatar",
-    "changeAvatar": "Changer d'avatar (boutique)"
+    "changeAvatar": "Changer d'avatar (boutique)",
+    "accountTitle": "Compte et synchronisation",
+    "accountText": "Facultatif : un compte gratuit permet de retrouver votre progression sur un autre appareil et d'apparaître au classement.",
+    "accountLink": "Gérer mon compte"
   },
   "about": {
     "title": "À propos",
@@ -252,7 +247,8 @@
       "**Sans compte**\nVotre progression (leçons, jetons, réglages) est enregistrée dans le stockage local de votre navigateur (localStorage). Elle n'est envoyée à personne. Vous pouvez l'exporter, l'importer ou l'effacer depuis la page Profil.",
       "**Reconnaissance vocale**\nLes exercices oraux peuvent utiliser la reconnaissance vocale de votre navigateur, seulement si vous l'acceptez (une question vous est posée la première fois, et le choix se modifie dans votre profil). Dans Chrome et Edge, le son de votre voix est alors envoyé aux serveurs de Google ou de Microsoft pour être transcrit ; dans Safari, à ceux d'Apple, selon leurs propres conditions. Ce site ne reçoit que le texte reconnu, le temps de calculer un score, et n'en conserve rien. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
       "**Enregistrements de votre voix**\nLe bouton « M'enregistrer » enregistre votre voix pour que vous puissiez vous réécouter. Rien n'est envoyé : cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
-      "**Avec un compte (facultatif)**\nLe compte sera proposé dans une prochaine version. Il ne demandera que votre adresse e-mail (pour la connexion) et un pseudo. Votre adresse ne sera jamais affichée ni partagée. Vous pourrez supprimer votre compte et toutes vos données à tout moment, en un clic.",
+      "**Avec un compte (facultatif)**\nSi vous créez un compte, nous enregistrons : votre adresse e-mail (uniquement pour vous envoyer le lien de connexion, jamais affichée ni partagée), le pseudo et l'avatar que vous choisissez, une copie de votre progression (pour la retrouver sur un autre appareil) et la liste de vos activités réussies avec leur date (pour calculer les XP du classement). Ces données sont hébergées par Supabase, dans un centre de données de l'Union européenne. Elles servent uniquement au fonctionnement du site.\nVous pouvez ne pas apparaître au classement (case à décocher dans la page Compte). Le bouton « Supprimer mon compte » de la page Compte efface immédiatement et définitivement votre compte et toutes ces données du serveur.",
+      "**Durée de conservation**\nLes données d'un compte sont conservées tant que le compte existe. Les comptes inactifs depuis plus de 2 ans pourront être supprimés.",
       "**Hébergement**\nLe site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub peut enregistrer temporairement l'adresse IP des visiteurs pour des raisons de sécurité.",
       "**Vos droits**\nConformément au RGPD, vous pouvez accéder à vos données, les corriger ou les supprimer. Sans compte, vous les contrôlez entièrement depuis la page Profil. Pour toute question, ouvrez un ticket sur le dépôt GitHub du projet."
     ]
@@ -546,5 +542,73 @@
       "unknown": "Cet article n'existe plus."
     },
     "howToEarn": "Comment gagner des jetons ? Terminer une leçon, réussir une leçon sans faute, passer un niveau, ouvrir le coffre du jour, tenir une série et compléter un puzzle."
+  },
+  "account": {
+    "title": "Mon compte",
+    "notConfigured": "Les comptes ne sont pas activés sur cette version du site. Toute votre progression reste enregistrée sur cet appareil.",
+    "signInTitle": "Se connecter ou créer un compte",
+    "why": "Le compte est facultatif. Il permet :",
+    "benefits": [
+      "de retrouver votre progression sur un autre appareil ;",
+      "d'apparaître au classement, sous un pseudo ;",
+      "de ne rien perdre si vous changez de navigateur."
+    ],
+    "emailLabel": "Votre adresse e-mail",
+    "emailHelp": "Vous recevrez un lien de connexion : pas de mot de passe à retenir. Ouvrez le lien dans ce même navigateur.",
+    "emailInvalid": "Cette adresse e-mail ne semble pas valide.",
+    "sendLink": "Recevoir le lien de connexion",
+    "sending": "Envoi en cours…",
+    "sendError": "L'e-mail n'a pas pu être envoyé. Réessayez dans quelques minutes.",
+    "tooManyRequests": "Trop de demandes d'e-mails pour le moment. Réessayez dans une heure.",
+    "linkSentTitle": "Vérifiez vos e-mails",
+    "linkSentText": "Un lien de connexion a été envoyé à {email}. Cliquez dessus pour revenir ici, connecté.",
+    "linkSentHelp": "Rien reçu ? Regardez dans les courriers indésirables. Le lien est valable une heure et doit être ouvert dans ce navigateur.",
+    "linkFailed": "La connexion n'a pas abouti : le lien a peut-être expiré, déjà servi, ou été ouvert dans un autre navigateur. Demandez un nouveau lien ci-dessous.",
+    "privacyNote": "Seuls votre e-mail, votre pseudo, votre avatar et votre progression sont enregistrés, dans l'Union européenne.",
+    "offline": "Vous êtes hors ligne. Le compte et le classement ont besoin d'Internet ; votre progression continue d'être enregistrée sur l'appareil.",
+    "publicTitle": "Mon profil public",
+    "choosePseudo": "Choisissez un pseudo pour apparaître au classement.",
+    "pseudoLabel": "Pseudo",
+    "pseudoHelp": "De 3 à 20 caractères : lettres, chiffres, espace, point, tiret ou « _ ». C'est la seule chose que les autres voient (jamais votre e-mail).",
+    "pseudoInvalid": "Ce pseudo n'est pas valide : de 3 à 20 lettres, chiffres, espaces, points, tirets ou « _ ».",
+    "pseudoTaken": "Ce pseudo est déjà pris. Essayez-en un autre.",
+    "showInLeaderboard": "Apparaître au classement",
+    "saving": "Enregistrement…",
+    "profileSaved": "Profil enregistré.",
+    "genericError": "Une erreur est survenue. Vérifiez votre connexion et réessayez.",
+    "syncTitle": "Synchronisation",
+    "signedInAs": "Connecté avec l'adresse {email}.",
+    "syncExplain": "Votre progression est fusionnée avec celle du compte (rien n'est perdu) chaque fois que vous êtes en ligne.",
+    "lastSync": "Dernière synchronisation : {date}.",
+    "neverSynced": "Pas encore synchronisé.",
+    "pending": "{count} activité(s) en attente d'envoi.",
+    "syncing": "Synchronisation…",
+    "syncNow": "Synchroniser maintenant",
+    "syncError": "La synchronisation a échoué. Elle sera retentée automatiquement.",
+    "signOut": "Se déconnecter",
+    "signedOut": "Vous êtes déconnecté. Votre progression reste sur cet appareil.",
+    "deleteTitle": "Supprimer mon compte et mes données",
+    "deleteText": "Supprime définitivement votre compte, votre pseudo, votre progression enregistrée et vos XP du classement. La progression sur cet appareil n'est pas effacée (vous pouvez l'effacer dans Profil).",
+    "deleteConfirm": "Supprimer définitivement votre compte et toutes les données enregistrées sur le serveur ? Cette action est irréversible.",
+    "deleteButton": "Supprimer mon compte",
+    "deleted": "Votre compte et vos données ont été supprimés."
+  },
+  "leaderboard": {
+    "title": "Classement",
+    "intro": "Les XP gagnés en apprenant, sous un pseudo. Participer est facultatif.",
+    "notConfigured": "Le classement n'est pas activé sur cette version du site.",
+    "join": "Pour apparaître au classement, créez un compte gratuit (une adresse e-mail suffit).",
+    "joinButton": "Créer mon compte",
+    "periods": "Période",
+    "week": "Cette semaine",
+    "all": "Depuis le début",
+    "loading": "Chargement du classement…",
+    "offline": "Le classement a besoin d'Internet. Il s'affichera dès votre retour en ligne.",
+    "error": "Le classement n'a pas pu être chargé. Réessayez plus tard.",
+    "empty": "Personne n'a encore gagné d'XP sur cette période. Lancez-vous !",
+    "myRank": "Votre rang : {rank}, avec {xp} XP.",
+    "you": "vous",
+    "xp": "{xp} XP",
+    "rules": "Les XP sont recalculés par le serveur : réussir un exercice rapporte 10 XP (5 au second essai), terminer une leçon 30 XP, réviser une carte 2 XP. Maximum 500 XP par jour. La semaine commence le lundi."
   }
 }

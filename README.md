@@ -3,7 +3,7 @@
 Site **gratuit et open source** pour apprendre l'anglais quand on parle français, du niveau débutant (A1) au niveau avancé (C1). Il couvre l'anglais de voyage, de la vie quotidienne, de l'administration, du travail et de l'informatique.
 
 - Fonctionne sur téléphone et sur ordinateur, **même hors ligne**, et s'installe comme une application.
-- Sans compte, sans publicité, sans achat. La progression reste sur l'appareil.
+- Sans publicité, sans achat. La progression reste sur l'appareil ; un compte **facultatif** permet de la synchroniser et d'apparaître au classement.
 - Contenu pédagogique séparé du code : **ajouter une leçon = ajouter un fichier JSON** (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ## État du projet
@@ -15,7 +15,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 | 3 | Moteur d'exercices (tous les types), révision Leitner, « mes erreurs » | ✅ |
 | 4 | Voix : synthèse, reconnaissance vocale avec score, enregistrement, mode sans micro | ✅ |
 | 5 | Gamification : XP et niveaux, jetons, série avec joker, puzzles, coffre, badges, boutique | ✅ |
-| 6 | Comptes Supabase, synchronisation, classement | à venir |
+| 6 | Comptes Supabase (lien magique), synchronisation, classement | ✅ |
 | 7 | Contenu : modules Bases et Voyage complets | à venir |
 | 8 | Accessibilité, tests, déploiement, documentation | à venir |
 
@@ -52,9 +52,17 @@ La publication est automatique à chaque modification de la branche `main` (fich
 
 Le site est ensuite en ligne à l'adresse `https://<compte>.github.io/apprendre-anglais/`.
 
+### Comptes et classement (facultatif)
+
+Ils reposent sur le plan gratuit de Supabase. Le guide pas à pas est dans
+[supabase/LISEZMOI.md](supabase/LISEZMOI.md) : exécuter un script SQL, régler
+l'adresse du site, puis ajouter deux **Variables** (`VITE_SUPABASE_URL` et
+`VITE_SUPABASE_ANON_KEY`) dans GitHub. Sans elles, le site fonctionne sans comptes.
+
 ## Organisation des fichiers
 
 ```
+supabase/          base de données des comptes (script SQL, tests, guide)
 content/           le contenu pédagogique (licence CC BY-SA 4.0)
   modules/         un fichier par parcours (bases.json, voyage.json…)
   lessons/         un fichier par leçon (voyage-03-hotel.json…)

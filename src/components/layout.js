@@ -28,7 +28,7 @@ const NAV_ITEMS = [
   { path: '/coffre', label: 'nav.chest', icon: 'chest', match: ['/coffre'], mobile: true },
   { path: '/boutique', label: 'nav.shop', icon: 'shop', match: ['/boutique'] },
   { path: '/classement', label: 'nav.leaderboard', icon: 'trophy', match: ['/classement'] },
-  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil'], mobile: true },
+  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil', '/compte'], mobile: true },
 ];
 
 /**

@@ -103,6 +103,8 @@ export function startRouter({ routes, notFound, outlet, announcer, appName, onBe
         onLeave(fn) {
           cleanup = fn;
         },
+        /** Réaffiche la page actuelle (ex. après une connexion ou une déconnexion). */
+        refresh: () => render(),
       };
       const node = await page.render(context);
       // Si l'utilisateur a déjà cliqué ailleurs pendant le chargement, on abandonne.

@@ -36,6 +36,8 @@ import { stopRecording } from './voice/recorder.js';
 import { startGamification } from './gamification/rewards.js';
 import { startRewardNotifications } from './gamification/notify.js';
 import { applyShopTheme } from './gamification/theme.js';
+import { getUser, isAccountConfigured, isReturningFromMagicLink } from './account/session.js';
+import { startSync } from './account/sync.js';
 
 /**
  * Liste des pages. Chaque page est chargée seulement quand on la visite
@@ -57,6 +59,7 @@ const routes = [
   { path: '/coffre', load: () => import('./pages/chest.js') },
   { path: '/boutique', load: () => import('./pages/shop.js') },
   { path: '/classement', load: () => import('./pages/leaderboard.js') },
+  { path: '/compte', load: () => import('./pages/account.js') },
   { path: '/profil', load: () => import('./pages/profile.js') },
   { path: '/a-propos', load: () => import('./pages/about.js') },
   { path: '/confidentialite', load: () => import('./pages/privacy.js') },
@@ -103,7 +106,18 @@ if (store.loadError) {
 startGamification();
 startRewardNotifications();
 
-// 5. Routeur.
+// 5. Compte facultatif : retour d'un lien magique et synchronisation.
+//    Sans compte, rien n'est chargé ni envoyé.
+if (isAccountConfigured()) {
+  if (isReturningFromMagicLink()) {
+    // On arrive depuis l'e-mail : on affiche la page Compte, qui termine la connexion.
+    if (!window.location.hash || window.location.hash === '#/') window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/compte`);
+    getUser().catch(() => null);
+  }
+  startSync();
+}
+
+// 6. Routeur.
 startRouter({
   routes,
   notFound,
@@ -121,7 +135,7 @@ startRouter({
   renderError,
 });
 
-// 6. Mode hors ligne et mises à jour (seulement dans la version construite :
+// 7. Mode hors ligne et mises à jour (seulement dans la version construite :
 //    en développement, le service worker gênerait le rechargement automatique).
 if (import.meta.env.PROD) {
   setupPwa({
