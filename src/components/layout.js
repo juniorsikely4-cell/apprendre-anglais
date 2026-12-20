@@ -75,7 +75,9 @@ export function createLayout() {
   const header = h('header', { class: 'header' },
     h('div', { class: 'header__inner' },
       h('a', { class: 'logo', href: href('/') },
-        h('img', { src: `${import.meta.env.BASE_URL}favicon.svg`, alt: '', width: 36, height: 36 }),
+        // Deux versions du logo : le CSS affiche celle qui convient au thème.
+        h('img', { class: 'logo__mark logo__mark--light', src: `${import.meta.env.BASE_URL}logo.svg`, alt: '', width: 40, height: 40 }),
+        h('img', { class: 'logo__mark logo__mark--dark', src: `${import.meta.env.BASE_URL}logo-dark.svg`, alt: '', width: 40, height: 40 }),
         h('span', { class: 'logo__text' }, t('app.name')),
       ),
       h('ul', { class: 'counters', 'aria-label': 'Mes compteurs' }, streak.el, tokens.el, xp.el),

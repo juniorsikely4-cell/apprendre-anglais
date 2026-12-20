@@ -26,7 +26,7 @@ export default defineConfig({
       // l'utilisateur de recharger au lieu de changer la page sous ses yeux
       // (il pourrait être au milieu d'un exercice).
       registerType: 'prompt',
-      includeAssets: ['favicon.svg', 'icons/apple-touch-icon.png'],
+      includeAssets: ['favicon.svg', 'logo.svg', 'logo-dark.svg', 'icons/apple-touch-icon.png'],
       manifest: {
         name: APP_NAME,
         short_name: 'Anglais',
@@ -37,7 +37,7 @@ export default defineConfig({
         scope: base,
         display: 'standalone',
         orientation: 'any',
-        background_color: '#f7f8fb',
+        background_color: '#ffffff',
         theme_color: '#2353a8',
         categories: ['education'],
         icons: [

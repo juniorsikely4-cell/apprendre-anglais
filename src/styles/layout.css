@@ -40,8 +40,23 @@
   min-height: var(--touch-target);
 }
 
-.logo img {
-  border-radius: 9px;
+.logo__mark {
+  flex-shrink: 0;
+}
+
+/* Logo foncé sur thème clair, logo clair sur thème sombre. */
+[data-theme='dark'] .logo__mark--light,
+[data-theme='light'] .logo__mark--dark {
+  display: none;
+}
+
+.logo__text {
+  color: var(--logo-text, var(--text));
+  letter-spacing: -0.01em;
+}
+
+[data-theme='light'] .logo {
+  --logo-text: #0d2a5e;
 }
 
 /* Sur petit écran, quand le texte est agrandi ou en police dyslexie, le nom
