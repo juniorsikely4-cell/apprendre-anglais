@@ -220,6 +220,7 @@
       "Le site ne contient ni publicité ni achat. Les jetons se gagnent uniquement en apprenant.",
       "**Licences**\n- Code : licence MIT.\n- Contenu pédagogique (leçons, textes, images de puzzle) : licence Creative Commons CC BY-SA 4.0.\n- Images de vocabulaire : OpenMoji (CC BY-SA 4.0).\n- Polices : Atkinson Hyperlegible et OpenDyslexic (SIL Open Font License).",
       "**Contribuer**\nUne erreur dans une leçon ? Une idée de leçon ? Le code et le contenu sont sur GitHub. Ajouter une leçon revient à ajouter un fichier : le guide CONTRIBUTING.md explique tout pas à pas.",
+      "**Accessibilité**\nLe site vise le niveau WCAG 2.1 AA : navigation au clavier, lecteurs d'écran, contrastes vérifiés, texte agrandissable, police adaptée à la dyslexie, et chaque exercice oral est faisable sans micro. Le détail et les limites connues sont dans le fichier docs/ACCESSIBILITE.md du dépôt GitHub. Un problème ? Signalez-le dans l'onglet « Issues » du dépôt.",
       "**Niveaux**\nLes niveaux indiqués (A1 à C1) suivent le Cadre européen commun de référence pour les langues (CECRL). Ce sont des repères : ce site ne délivre pas de certification."
     ],
     "sourceCode": "Voir le code source sur GitHub"

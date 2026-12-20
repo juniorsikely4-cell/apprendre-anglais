@@ -9,3 +9,7 @@ dev-dist/
 .env
 .env.*
 !.env.example
+
+# Rapports des tests de bout en bout
+playwright-report/
+test-results/

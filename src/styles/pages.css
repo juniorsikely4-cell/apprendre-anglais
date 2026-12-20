@@ -46,11 +46,8 @@
 
 /* ---------- Tableau de bord ---------- */
 .stat-grid {
-  grid-template-columns: repeat(2, 1fr);
-}
-
-@media (min-width: 40rem) {
-  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  /* 2 colonnes, ou 1 seule si les textes agrandis ne tiennent pas */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 }
 
 .stat {

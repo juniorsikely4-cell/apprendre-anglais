@@ -20,7 +20,7 @@ import { stopSpeaking } from '../voice/tts.js';
 
 /** Déplace le focus sur le titre de l'écran (utile au clavier et au lecteur d'écran). */
 function focusTitle(container) {
-  container.querySelector('h1, h2')?.focus();
+  container.querySelector('[tabindex="-1"]')?.focus();
 }
 
 /** Écran d'accueil du test. */

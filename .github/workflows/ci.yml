@@ -32,3 +32,35 @@ jobs:
 
       - name: Vérification du contenu et construction
         run: npm run build
+
+  # Tests de bout en bout dans un vrai navigateur (parcours, hors ligne,
+  # accessibilité WCAG 2.1 AA avec axe-core), sur mobile et sur ordinateur.
+  navigateur:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Installer le navigateur Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Tests de bout en bout et accessibilité
+        run: npm run test:e2e
+
+      - name: Garder le rapport en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-tests-navigateur
+          path: playwright-report/
+          retention-days: 7

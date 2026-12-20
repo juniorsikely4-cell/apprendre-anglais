@@ -7,6 +7,7 @@
 /* ---------- Page et cadre ---------- */
 .exercise-page__header {
   display: flex;
+  flex-wrap: wrap; /* le bouton « Quitter » passe à la ligne si le titre est long (texte agrandi) */
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -15,6 +16,8 @@
 
 .exercise-page__title {
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   font-size: 1.15rem;
   color: var(--text-muted);
 }

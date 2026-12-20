@@ -1,0 +1,33 @@
+/**
+ * Tests de bout en bout : un vrai navigateur (Chromium) ouvre le site
+ * construit, comme un visiteur. Lancement : npm run test:e2e
+ * (la première fois sur votre ordinateur : npx playwright install chromium).
+ */
+import { defineConfig, devices } from '@playwright/test';
+
+const PORT = 4173;
+
+export default defineConfig({
+  testDir: 'tests/e2e',
+  timeout: 60_000,
+  fullyParallel: true,
+  // Sur GitHub, une seconde chance en cas de lenteur passagère de la machine.
+  retries: process.env.CI ? 1 : 0,
+  reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : 'list',
+  use: {
+    baseURL: `http://localhost:${PORT}/apprendre-anglais/`,
+    locale: 'fr-FR',
+    trace: 'retain-on-failure',
+  },
+  projects: [
+    { name: 'mobile', use: { ...devices['Pixel 7'] } },
+    { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
+  ],
+  // Construit le site puis le sert localement, comme sur GitHub Pages.
+  webServer: {
+    command: `npm run build && npx vite preview --port ${PORT} --strictPort`,
+    url: `http://localhost:${PORT}/apprendre-anglais/`,
+    reuseExistingServer: !process.env.CI,
+    timeout: 120_000,
+  },
+});

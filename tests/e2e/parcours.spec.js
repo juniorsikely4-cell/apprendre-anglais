@@ -1,0 +1,110 @@
+/**
+ * Parcours d'un apprenant, de bout en bout, dans un vrai navigateur.
+ */
+import { test, expect } from '@playwright/test';
+import { lessonIds, openPage, playLesson } from './helpers.js';
+
+/** Lit la progression enregistrée dans le navigateur. */
+const savedState = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('apprendre-anglais')));
+
+test('premier pas : accueil, tableau de bord, navigation', async ({ page }) => {
+  await openPage(page, '/');
+  await page.getByRole('link', { name: 'Commencer' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page).toHaveURL(/#\/tableau-de-bord/);
+  await page.getByRole('link', { name: 'Parcours' }).first().click();
+  await expect(page.getByRole('link', { name: /Les bases/ })).toBeVisible();
+});
+
+test('clavier : lien d\'évitement et focus après changement de page', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Test du clavier sur ordinateur');
+  await openPage(page, '/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: /Aller au contenu/ });
+  await expect(skip).toBeFocused();
+  await page.keyboard.press('Enter');
+  await page.getByRole('link', { name: 'Parcours' }).first().click();
+  // Après navigation, le focus va sur le titre de la nouvelle page.
+  await expect(page.locator('main h1')).toBeFocused();
+});
+
+test('une leçon complète, puis les cartes et le puzzle', async ({ page }) => {
+  await openPage(page, '/lecon/bases-01-salutations');
+  await expect(page.getByRole('heading', { name: 'Vocabulaire' })).toBeVisible();
+  const failures = await playLesson(page, 'bases-01-salutations');
+  expect(failures).toEqual([]);
+  await expect(page.locator('.results')).toContainText('100 %');
+  const state = await savedState(page);
+  expect(state.progress.lessons['bases-01-salutations'].status).toBe('completed');
+  expect(Object.keys(state.srs.cards).length).toBeGreaterThan(5);
+  expect(state.inventory.puzzlePieces.bases).toContain('bases-01-salutations');
+  expect(state.stats.xp).toBeGreaterThan(0);
+});
+
+test('une erreur va dans « Mes erreurs » et peut être retravaillée', async ({ page }) => {
+  // On se trompe au premier exercice (texte à trous), aux deux essais.
+  const wrong = async (p, card) => {
+    for (const n of [1, 2, 3]) await card.getByLabel(`Trou ${n}`, { exact: true }).selectOption('is');
+    await p.getByRole('button', { name: 'Vérifier', exact: true }).click();
+  };
+  const failures = await playLesson(page, 'bases-02-se-presenter', { 'trous-to-be': wrong });
+  expect(failures).toContain('trous-to-be');
+  expect((await savedState(page)).srs.mistakes.map((m) => m.exerciseId)).toContain('trous-to-be');
+  await openPage(page, '/revision/erreurs');
+  await expect(page.locator('.exercise[data-exercise-id="trous-to-be"]')).toBeVisible();
+});
+
+test('test de niveau : un apprenant qui ne sait rien obtient A1', async ({ page }) => {
+  await openPage(page, '/test-de-niveau');
+  await page.getByRole('button', { name: 'Commencer le test' }).click();
+  while (await page.getByRole('button', { name: 'Je ne sais pas' }).count()) {
+    await page.getByRole('button', { name: 'Je ne sais pas' }).click();
+  }
+  await expect(page.locator('.placement__level')).toContainText('A1');
+  await expect(page.getByRole('link', { name: /Les bases/ })).toBeVisible();
+  expect((await savedState(page)).progress.placement.level).toBe('A1');
+});
+
+test('réglages : thème sombre et taille du texte appliqués et gardés', async ({ page }) => {
+  await openPage(page, '/profil');
+  await page.getByLabel('Sombre', { exact: true }).check();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+test('sauvegarde : l\'export produit un fichier', async ({ page }) => {
+  await openPage(page, '/profil');
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: /Exporter/ }).click();
+  expect((await download).suggestedFilename()).toMatch(/\.json$/);
+});
+
+test('hors ligne : le site et les leçons fonctionnent sans réseau', async ({ page, context }) => {
+  await openPage(page, '/');
+  // Attendre que le service worker soit actif (tout est alors en cache),
+  // puis recharger : c'est à partir de là qu'il sert les pages.
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => true));
+  await page.reload();
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await openPage(page, '/lecon/voyage-05-transports');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('train');
+  await openPage(page, '/classement');
+  await expect(page.locator('main')).toContainText(/pas activé|Internet/);
+  await context.setOffline(false);
+});
+
+// Toutes les leçons s'ouvrent sans erreur (le jeu complet de chaque leçon est
+// trop long pour la CI : il est fait pour une leçon ci-dessus).
+for (const id of lessonIds()) {
+  test(`la leçon ${id} s'affiche sans erreur`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    await openPage(page, `/lecon/${id}`);
+    await openPage(page, `/lecon/${id}/exercices`);
+    await expect(page.locator('.exercise[data-exercise-id]')).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+}

@@ -17,7 +17,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 | 5 | Gamification : XP et niveaux, jetons, série avec joker, puzzles, coffre, badges, boutique | ✅ |
 | 6 | Comptes Supabase (lien magique), synchronisation, classement | ✅ |
 | 7 | Contenu : modules Bases et Voyage complets (16 leçons), test de niveau adaptatif | ✅ |
-| 8 | Accessibilité, tests, déploiement, documentation | à venir |
+| 8 | Accessibilité WCAG 2.1 AA, tests de bout en bout, documentation | ✅ |
 
 ## Lancer le site sur son ordinateur
 
@@ -35,7 +35,8 @@ Le site se recharge tout seul à chaque modification d'un fichier, leçons compr
 | Commande | Rôle |
 |---|---|
 | `npm run check:content` | Vérifie toutes les leçons et tous les modules (format et cohérence) |
-| `npm test` | Lance les tests automatiques |
+| `npm test` | Lance les tests unitaires (quelques secondes) |
+| `npm run test:e2e` | Lance les tests dans un vrai navigateur : parcours, hors ligne, accessibilité (environ 2 minutes ; la première fois : `npx playwright install chromium`) |
 | `npm run build` | Vérifie le contenu puis construit le site final dans `dist/` |
 | `npm run preview` | Affiche le site construit, avec le mode hors ligne (http://localhost:4173/apprendre-anglais/) |
 
@@ -66,6 +67,8 @@ supabase/          base de données des comptes (script SQL, tests, guide)
 content/           le contenu pédagogique (licence CC BY-SA 4.0)
   modules/         un fichier par parcours (bases.json, voyage.json…)
   lessons/         un fichier par leçon (voyage-03-hotel.json…)
+  placement/       questions du test de niveau
+  gamification/    barèmes : XP, jetons, badges, boutique
   schemas/         description du format attendu (JSON Schema)
 public/            fichiers copiés tels quels : icônes, images, puzzles
 src/
@@ -79,8 +82,9 @@ src/
   i18n/fr.json     tous les textes de l'interface
   styles/          apparence (couleurs dans tokens.css)
 scripts/           vérification du contenu, plugin de découverte des leçons
-tests/unit/        tests automatiques
-docs/              documents de conception
+tests/unit/        tests unitaires (Vitest)
+tests/e2e/         tests dans un navigateur et audit d'accessibilité (Playwright, axe-core)
+docs/              cahier des charges, accessibilité, guide de maintenance
 ```
 
 ## Voix et micro selon le navigateur
@@ -97,13 +101,28 @@ Tout est gratuit et fourni par le navigateur (aucune API payante) :
 - Sans micro, chaque exercice oral reste faisable : écouter, répéter, s'enregistrer, se réécouter, s'auto-évaluer (ou dictée).
 - Les enregistrements restent sur l'appareil. Pour tester le micro en local, utilisez `http://localhost` (le micro exige localhost ou HTTPS).
 
+## Accessibilité
+
+Le site vise le niveau **WCAG 2.1 AA** : navigation complète au clavier,
+lecteurs d'écran, contrastes vérifiés en thème clair et sombre, textes
+agrandissables, police adaptée à la dyslexie, animations réductibles, et un
+mode sans micro pour chaque exercice oral. Un audit automatique (axe-core)
+tourne sur chaque page à chaque modification. Détails, limites connues et
+vérifications manuelles : [docs/ACCESSIBILITE.md](docs/ACCESSIBILITE.md).
+
+## Entretenir le projet
+
+Mettre à jour les outils, ajouter du contenu, comprendre une erreur de la CI,
+restaurer une version : voir [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
+
 ## Choix techniques
 
 - **JavaScript sans framework** (modules ES) et **Vite** pour le développement et la construction.
 - **vite-plugin-pwa** (Workbox) : application installable, fonctionnement hors ligne.
 - **localStorage** avec un numéro de version et des migrations : la progression survit aux mises à jour du site.
 - **Ajv** : validation du contenu avec des messages en français.
-- **Vitest** : tests unitaires.
+- **Vitest** : tests unitaires ; **Playwright** et **axe-core** : tests dans un navigateur et audit d'accessibilité.
+- **Supabase** (facultatif, plan gratuit) : comptes par lien magique, synchronisation, classement ; règles RLS et calcul des XP côté serveur.
 - Polices **Atkinson Hyperlegible** et **OpenDyslexic**, hébergées avec le site (aucun appel à un service externe).
 - Sécurité : aucun contenu n'est inséré comme HTML, et une politique de sécurité du contenu (CSP) bloque tout script externe.
 
