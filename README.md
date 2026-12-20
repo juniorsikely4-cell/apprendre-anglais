@@ -13,7 +13,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 | 1 | Cahier des charges, arborescence, schéma JSON ([docs](docs/PHASE-1-CAHIER-DES-CHARGES.md)) | ✅ |
 | 2 | Socle : structure, design, navigation, stockage local, PWA | ✅ |
 | 3 | Moteur d'exercices (tous les types), révision Leitner, « mes erreurs » | ✅ |
-| 4 | Voix : synthèse, reconnaissance, mode de secours | à venir |
+| 4 | Voix : synthèse, reconnaissance vocale avec score, enregistrement, mode sans micro | ✅ |
 | 5 | Gamification : jetons, puzzle, coffre, badges, boutique | à venir |
 | 6 | Comptes Supabase, synchronisation, classement | à venir |
 | 7 | Contenu : modules Bases et Voyage complets | à venir |
@@ -74,6 +74,20 @@ scripts/           vérification du contenu, plugin de découverte des leçons
 tests/unit/        tests automatiques
 docs/              documents de conception
 ```
+
+## Voix et micro selon le navigateur
+
+Tout est gratuit et fourni par le navigateur (aucune API payante) :
+
+| Navigateur | Lecture à voix haute | Reconnaissance vocale (score) | S'enregistrer |
+|---|---|---|---|
+| Chrome, Edge (ordinateur, Android) | ✅ | ✅ (en ligne, via Google ou Microsoft) | ✅ |
+| Safari (iPhone, iPad, Mac) | ✅ | ✅ (via Apple) | ✅ |
+| Firefox | ✅ | ❌ → mode sans micro | ✅ |
+
+- La reconnaissance vocale n'est utilisée qu'après l'accord de l'utilisateur (réglable dans le Profil).
+- Sans micro, chaque exercice oral reste faisable : écouter, répéter, s'enregistrer, se réécouter, s'auto-évaluer (ou dictée).
+- Les enregistrements restent sur l'appareil. Pour tester le micro en local, utilisez `http://localhost` (le micro exige localhost ou HTTPS).
 
 ## Choix techniques
 

@@ -394,3 +394,10 @@
 .page--text .rich-text p {
   margin-bottom: var(--space-4);
 }
+
+/* Réplique en cours de lecture (« Écouter tout le dialogue ») :
+   bordure épaisse, en plus du changement de fond. */
+.dialogue__line.is-speaking {
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow);
+}

@@ -122,7 +122,7 @@ function contrastRatio(hexA, hexB) {
 
 function checkImage(file, where, src) {
   if (!src) return;
-  if (!existsSync(join(PUBLIC, src))) error(file, `${where} : image introuvable « public/${src} »`);
+  if (!existsSync(join(PUBLIC, src))) error(file, `${where} : fichier introuvable « public/${src} »`);
 }
 
 /* ------------------------------------------------------------------ */

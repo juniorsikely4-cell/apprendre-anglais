@@ -68,10 +68,11 @@ export function href(path) {
  * @param {Array} options.routes liste de { path, load } où load() importe la page.
  * @param {object} options.notFound route utilisée si aucune ne correspond.
  * @param {HTMLElement} options.outlet élément où afficher les pages (<main>).
+ * @param {Function} [options.onBeforeNavigate] appelée avant chaque changement de page (couper le son…).
  * @param {Function} options.onNavigate appelée après chaque affichage (menu actif…).
  * @param {Function} options.renderError affiche une erreur si une page plante.
  */
-export function startRouter({ routes, notFound, outlet, announcer, appName, onNavigate, renderError }) {
+export function startRouter({ routes, notFound, outlet, announcer, appName, onBeforeNavigate, onNavigate, renderError }) {
   let cleanup = null;
   let navigationId = 0;
   let firstRender = true;
@@ -81,6 +82,7 @@ export function startRouter({ routes, notFound, outlet, announcer, appName, onNa
     const path = currentPath();
     const found = matchRoute(routes, path) ?? { route: notFound, params: {} };
 
+    onBeforeNavigate?.(path);
     // Laisse la page précédente se « ranger » (arrêter un son, un minuteur…).
     if (cleanup) {
       try {

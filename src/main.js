@@ -29,6 +29,9 @@ import { showToast } from './components/toast.js';
 import { t } from './i18n/i18n.js';
 import { startRouter } from './router.js';
 import { store } from './storage/index.js';
+import { stopSpeaking } from './voice/tts.js';
+import { stopListening } from './voice/stt.js';
+import { stopRecording } from './voice/recorder.js';
 
 /**
  * Liste des pages. Chaque page est chargée seulement quand on la visite
@@ -93,6 +96,13 @@ startRouter({
   outlet: layout.main,
   announcer: layout.announcer,
   appName: t('app.name'),
+  // En changeant de page, on coupe toute voix, écoute ou enregistrement en
+  // cours (et le voyant du micro s'éteint).
+  onBeforeNavigate: () => {
+    stopSpeaking();
+    stopListening();
+    stopRecording();
+  },
   onNavigate: layout.setActive,
   renderError,
 });

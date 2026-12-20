@@ -13,6 +13,10 @@ import { showToast } from '../components/toast.js';
 import { formatDate, t } from '../i18n/i18n.js';
 import { downloadBackup, parseBackup } from '../storage/backup.js';
 import { store } from '../storage/index.js';
+import { href } from '../router.js';
+import { getEnglishVoices, isTtsSupported, speak } from '../voice/tts.js';
+import { isSttSupported } from '../voice/stt.js';
+import { voiceLang } from '../voice/voices.js';
 
 /** Enregistre un réglage. */
 function setSetting(name, value) {
@@ -121,6 +125,49 @@ function displaySection(settings) {
 function learningSection(settings) {
   return h('section', { class: 'card', 'aria-labelledby': 'learning-title' },
     h('h2', { id: 'learning-title' }, t('profile.learningTitle')),
+    selectField({
+      label: t('profile.dailyGoal'), value: settings.dailyGoal,
+      options: DAILY_GOALS.map((xp) => ({ value: xp, label: t('profile.dailyGoalOption', { xp }) })),
+      onChange: (v) => setSetting('dailyGoal', Number(v)),
+    }),
+  );
+}
+
+/**
+ * Voix et micro : accent, vitesse, choix de la voix, reconnaissance vocale.
+ * La liste des voix dépend de l'appareil : elle est remplie dès qu'elle est
+ * connue (elle se charge un peu après la page dans Chrome).
+ */
+function voiceSection(settings) {
+  const voiceId = uid('voice');
+  const voiceSelect = h('select', {
+    id: voiceId,
+    onchange: (e) => setSetting('voiceName', e.target.value || null),
+  }, h('option', { value: '' }, t('profile.voiceAuto')));
+  const voiceHelp = h('p', { class: 'muted' });
+  const testButton = h('button', {
+    class: 'btn btn--secondary btn--small', type: 'button',
+    onclick: () => speak(t('voice.testSentence')),
+  }, icon('icons/ui/volume.svg'), t('voice.testVoice'));
+
+  if (isTtsSupported()) {
+    getEnglishVoices().then((voices) => {
+      // Voix de l'accent choisi d'abord, puis les autres voix anglaises.
+      const sorted = [...voices].sort((a, b) => Number(voiceLang(b) === settings.accent.toLowerCase()) - Number(voiceLang(a) === settings.accent.toLowerCase())
+        || a.name.localeCompare(b.name));
+      voiceSelect.append(...sorted.map((voice) => h('option', { value: voice.name, selected: voice.name === settings.voiceName },
+        `${voice.name} (${voice.lang})`)));
+      voiceHelp.textContent = voices.length ? t('profile.voiceHelp') : t('profile.voiceNone');
+    });
+  } else {
+    voiceSelect.disabled = true;
+    testButton.disabled = true;
+    voiceHelp.textContent = t('voice.noTts');
+  }
+
+  const sttSupported = isSttSupported();
+  return h('section', { class: 'card', 'aria-labelledby': 'voice-title' },
+    h('h2', { id: 'voice-title' }, t('profile.voiceTitle')),
     radioGroup({
       legend: t('profile.accent'), name: 'accent', value: settings.accent,
       options: [
@@ -134,11 +181,21 @@ function learningSection(settings) {
       options: SPEECH_RATES.map((v) => ({ value: v, label: v < 1 ? t('profile.speechRateSlow') : t('profile.speechRateNormal') })),
       onChange: (v) => setSetting('speechRate', v),
     }),
-    selectField({
-      label: t('profile.dailyGoal'), value: settings.dailyGoal,
-      options: DAILY_GOALS.map((xp) => ({ value: xp, label: t('profile.dailyGoalOption', { xp }) })),
-      onChange: (v) => setSetting('dailyGoal', Number(v)),
-    }),
+    h('div', { class: 'field' }, h('label', { for: voiceId }, t('profile.voiceName')), voiceSelect, voiceHelp),
+    h('p', {}, testButton),
+    sttSupported
+      ? radioGroup({
+        legend: t('profile.speechRecognition'), name: 'stt', value: settings.speechRecognition,
+        options: [
+          { value: 'ask', label: t('profile.sttAsk') },
+          { value: 'on', label: t('profile.sttOn') },
+          { value: 'off', label: t('profile.sttOff') },
+        ],
+        onChange: (v) => setSetting('speechRecognition', v),
+      })
+      : null,
+    h('p', { class: 'muted' }, sttSupported ? t('profile.sttHelp') : t('profile.sttUnsupported'),
+      ' ', h('a', { href: href('/confidentialite') }, t('voice.privacyLink'))),
   );
 }
 
@@ -247,6 +304,7 @@ export default {
       pseudoSection(state),
       displaySection(state.settings),
       learningSection(state.settings),
+      voiceSection(state.settings),
       dataSection(state),
       persistSection(),
       installSection(context),

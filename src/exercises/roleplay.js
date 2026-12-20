@@ -8,12 +8,17 @@
  * En cas d'échec, une réponse possible est montrée et la conversation
  * continue : on n'est jamais bloqué.
  *
- * Phase 3 : réponses écrites. Phase 4 : réponses au micro en plus.
+ * Réponse écrite, ou dictée au micro si la reconnaissance vocale est
+ * disponible : le texte reconnu est placé dans le champ, l'apprenant le
+ * vérifie (et le corrige si le navigateur s'est trompé) avant de l'envoyer.
  */
 import { h } from '../core/dom.js';
 import { checkAnswer, containsPattern, isSuccess, modelAnswer } from '../core/answer-matcher.js';
 import { t } from '../i18n/i18n.js';
 import { audioButton } from '../components/audio-button.js';
+import { micConsent, micNotice, speechButton } from '../components/voice-controls.js';
+import { micAvailability } from '../voice/stt.js';
+import { store } from '../storage/index.js';
 import { feedbackBox, instructionFor, textField } from './common.js';
 
 /** Une réplique est-elle acceptable ? */
@@ -74,6 +79,7 @@ export default function render(exercise, ctx) {
 
     turn.replaceChildren(
       h('p', { class: 'roleplay__goal' }, h('strong', {}, t('exercise.roleplay.goal')), ' ', step.goal),
+      micZone(input, message),
       field,
       h('div', { class: 'button-row' },
         h('button', { class: 'btn btn--primary', type: 'button', onclick: () => send() }, t('exercise.roleplay.send')),
@@ -83,6 +89,45 @@ export default function render(exercise, ctx) {
     );
     turn.send = send;
     input.focus();
+  }
+
+  /**
+   * Zone du micro au-dessus du champ : bouton « Répondre au micro » si la
+   * reconnaissance vocale est disponible, demande d'accord la première fois,
+   * rien sinon (on écrit simplement sa réponse).
+   */
+  function micZone(input, message) {
+    const zone = h('div', { class: 'roleplay__mic' });
+    const show = () => {
+      const availability = micAvailability();
+      if (availability === 'ask') {
+        zone.replaceChildren(micConsent(() => {
+          show();
+          (zone.querySelector('button') ?? input).focus();
+        }));
+      } else if (availability === 'ok') {
+        const speech = speechButton({
+          lang: store.get().settings.accent,
+          label: t('exercise.roleplay.speakReply'),
+          onResult: ({ transcripts }) => {
+            input.value = transcripts[0];
+            message.replaceChildren(h('p', {}, t('exercise.roleplay.heardReply')));
+            input.focus();
+          },
+          onError: (error) => {
+            // Problème de micro : on le dit et on continue à l'écrit.
+            message.replaceChildren(micNotice(error.code));
+            if (['denied', 'no-mic', 'network', 'unsupported'].includes(error.code)) zone.replaceChildren();
+            input.focus();
+          },
+        });
+        zone.replaceChildren(speech.element);
+      } else {
+        zone.replaceChildren();
+      }
+    };
+    show();
+    return zone;
   }
 
   function finish(skipped) {

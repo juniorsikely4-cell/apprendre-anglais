@@ -23,6 +23,8 @@ export function createDefaultState(now = new Date()) {
       reducedMotion: 'auto', // 'auto' | 'on' (animations activées) | 'off' (désactivées)
       accent: 'en-GB', // 'en-GB' | 'en-US'
       speechRate: 1, // 0.7 | 1
+      voiceName: null, // nom de la voix choisie (null = choix automatique)
+      speechRecognition: 'ask', // 'ask' (demander avant) | 'on' | 'off' : micro et reconnaissance vocale
       dailyGoal: 20, // XP par jour
     },
 

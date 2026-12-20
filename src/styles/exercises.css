@@ -577,3 +577,128 @@ input.gap-input {
   font-weight: 700;
   text-align: right;
 }
+
+/* ---------- Voix : micro, score, enregistrement (phase 4) ---------- */
+.mic-consent {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: 2px solid var(--primary);
+  border-radius: var(--radius);
+  background: var(--primary-soft);
+}
+
+.mic-consent__title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 0;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.mic-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-small);
+  background: var(--info-soft);
+}
+
+.mic-notice .icon {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+  color: var(--info);
+}
+
+.speech-input {
+  margin-block: var(--space-4);
+}
+
+/* Bouton « Parler » pendant l'écoute : couleur ET libellé changent
+   (« J'ai fini »), avec un halo animé si les animations sont permises. */
+.btn--mic.is-listening {
+  background: var(--danger);
+  border-color: var(--danger);
+  color: var(--on-primary);
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mic-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--danger) 45%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in srgb, var(--danger) 0%, transparent); }
+}
+
+.speech-status:empty {
+  display: none;
+}
+
+.speech-status {
+  margin-block: var(--space-2) 0;
+  font-weight: 700;
+}
+
+.speech-results:empty {
+  display: none;
+}
+
+.speech-results {
+  margin-block: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-alt);
+}
+
+.speech-results > :first-child {
+  margin-top: 0;
+}
+
+.speech-score {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.speech-score--ok .icon { color: var(--success); }
+.speech-score--low .icon { color: var(--warning); }
+
+.speech-words {
+  font-size: 1.2rem;
+  line-height: 1.9;
+}
+
+/* Mot mal reconnu : fond jaune + soulignement ondulé (pas la couleur seule)
+   + texte caché « (mal reconnu) » pour les lecteurs d'écran. */
+.word-missed {
+  padding: 0.05em 0.25em;
+  border-radius: 4px;
+  background: var(--warning-soft);
+  color: var(--text);
+  text-decoration: underline wavy var(--danger);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+.recorder {
+  margin-block: var(--space-4);
+}
+
+.btn--record .icon {
+  color: var(--danger);
+}
+
+.btn--record.is-recording {
+  border-color: var(--danger);
+  animation: mic-pulse 1.4s ease-in-out infinite;
+}
+
+.recorder__note {
+  font-size: 0.9rem;
+}
+
+.roleplay__mic:empty {
+  display: none;
+}

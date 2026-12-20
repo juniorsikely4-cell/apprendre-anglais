@@ -3,13 +3,19 @@
  *
  * Elle utilise l'API speechSynthesis, présente dans tous les navigateurs
  * récents et gratuite : les voix sont fournies par le système (Windows,
- * Android, iOS, macOS…). Leur qualité varie donc d'un appareil à l'autre.
+ * Android, iOS, macOS…). Leur qualité varie donc d'un appareil à l'autre ;
+ * voices.js choisit la meilleure disponible, et l'utilisateur peut en
+ * imposer une sur la page Profil.
  *
- * Version de base (phase 3). La phase 4 ajoutera : choix de la meilleure voix,
- * voix masculine ou féminine selon le personnage, surlignage du mot lu et
- * réglages avancés.
+ * Un enregistrement MP3 peut remplacer la synthèse (champ « audio » d'un mot
+ * dans le JSON). S'il est introuvable, on revient à la synthèse vocale.
+ *
+ * Fonctionne hors ligne avec les voix « locales » du système ; certaines voix
+ * en ligne (Google, Microsoft Online) demandent une connexion.
  */
+import { assetUrl } from '../core/content.js';
 import { store } from '../storage/index.js';
+import { englishVoices, pickBestVoice, splitSentences } from './voices.js';
 
 /** true si le navigateur sait lire du texte à voix haute. */
 export function isTtsSupported() {
@@ -21,7 +27,7 @@ export function isTtsSupported() {
  * au premier appel. On attend donc l'événement « voiceschanged ».
  */
 let voicesPromise = null;
-function loadVoices() {
+export function loadVoices() {
   if (!isTtsSupported()) return Promise.resolve([]);
   voicesPromise ??= new Promise((resolve) => {
     const voices = speechSynthesis.getVoices();
@@ -33,46 +39,118 @@ function loadVoices() {
     speechSynthesis.addEventListener('voiceschanged', done, { once: true });
     setTimeout(done, 1500); // certains navigateurs ne déclenchent jamais l'événement
   });
-  return voicesPromise;
+  return voicesPromise.then((voices) => {
+    // La liste peut s'être complétée entre-temps (voix en ligne de Chrome).
+    const fresh = speechSynthesis.getVoices();
+    return fresh.length >= voices.length ? fresh : voices;
+  });
 }
 
-/** Choisit une voix pour l'accent demandé : exacte (en-GB), sinon n'importe quel anglais. */
-async function pickVoice(lang) {
-  const voices = await loadVoices();
-  const normalized = (v) => v.lang.replace('_', '-').toLowerCase();
-  return voices.find((v) => normalized(v) === lang.toLowerCase() && v.localService)
-    ?? voices.find((v) => normalized(v) === lang.toLowerCase())
-    ?? voices.find((v) => normalized(v).startsWith('en'))
-    ?? null;
+/** Voix anglaises du système, pour la liste de la page Profil. */
+export async function getEnglishVoices() {
+  return englishVoices(await loadVoices());
 }
 
 /**
- * Lit un texte. Renvoie une promesse résolue à la fin de la lecture
- * (ou immédiatement si la synthèse n'est pas disponible).
- * @param {string} text
- * @param {object} [options]
- * @param {string} [options.lang] 'en-GB' ou 'en-US' (sinon réglage de l'utilisateur)
- * @param {number} [options.rate] vitesse (sinon réglage de l'utilisateur)
+ * Chaque nouvelle lecture reçoit un numéro. Quand on arrête ou qu'on lance
+ * une autre lecture, le numéro change et la lecture précédente s'interrompt
+ * (y compris au milieu d'une suite de phrases ou d'un dialogue).
  */
-export async function speak(text, { lang, rate } = {}) {
-  if (!isTtsSupported() || !text) return;
-  const settings = store.get().settings;
-  const finalLang = lang ?? settings.accent;
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = finalLang;
-  utterance.rate = rate ?? settings.speechRate;
-  const voice = await pickVoice(finalLang);
-  if (voice) utterance.voice = voice;
-  // Une nouvelle lecture remplace la précédente (pas de file d'attente qui s'allonge).
-  speechSynthesis.cancel();
+let generation = 0;
+let currentAudio = null;
+
+/** Arrête toute lecture en cours (en quittant une page, par exemple). */
+export function stopSpeaking() {
+  generation += 1;
+  if (currentAudio) {
+    currentAudio.pause();
+    currentAudio = null;
+  }
+  if (isTtsSupported()) speechSynthesis.cancel();
+}
+
+/** Lit un fichier audio. Renvoie false s'il n'a pas pu être lu. */
+function playFile(path, rate, token) {
   return new Promise((resolve) => {
+    const audio = new Audio(assetUrl(path));
+    audio.playbackRate = rate;
+    audio.preservesPitch = true; // ralentir sans rendre la voix grave
+    currentAudio = audio;
+    // Si une autre lecture démarre, on arrête celle-ci.
+    const watcher = setInterval(() => {
+      if (token !== generation) finish(true);
+    }, 200);
+    function finish(ok) {
+      clearInterval(watcher);
+      if (!ok || token !== generation) audio.pause();
+      resolve(ok);
+    }
+    audio.onended = () => finish(true);
+    audio.onerror = () => finish(false);
+    audio.play().catch(() => finish(false));
+  });
+}
+
+/** Lit une phrase avec la synthèse vocale. */
+function speakChunk(text, { lang, rate, voice }) {
+  return new Promise((resolve) => {
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = voice?.lang ?? lang;
+    utterance.rate = rate;
+    if (voice) utterance.voice = voice;
     utterance.onend = resolve;
     utterance.onerror = resolve;
     speechSynthesis.speak(utterance);
   });
 }
 
-/** Arrête toute lecture en cours (en quittant une page, par exemple). */
-export function stopSpeaking() {
-  if (isTtsSupported()) speechSynthesis.cancel();
+/** Lit un élément sans interrompre la suite (utilisé par speak et speakSequence). */
+async function playItem({ text, lang, rate, gender, audio }, token) {
+  const settings = store.get().settings;
+  const finalRate = rate ?? settings.speechRate;
+  if (audio && (await playFile(audio, finalRate, token))) return;
+  if (token !== generation || !isTtsSupported() || !text) return;
+  const finalLang = lang ?? settings.accent;
+  const voice = pickBestVoice(await loadVoices(), { lang: finalLang, gender, preferredName: settings.voiceName });
+  for (const chunk of splitSentences(text)) {
+    if (token !== generation) return;
+    await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+  }
+}
+
+/**
+ * Lit un texte. Renvoie une promesse résolue à la fin de la lecture
+ * (ou immédiatement si rien ne peut être lu).
+ * @param {string} text
+ * @param {object} [options]
+ * @param {string} [options.lang] 'en-GB' ou 'en-US' (sinon réglage de l'utilisateur)
+ * @param {number} [options.rate] vitesse (sinon réglage de l'utilisateur)
+ * @param {string} [options.gender] 'female' | 'male' : voix préférée pour un personnage
+ * @param {string} [options.audio] chemin d'un enregistrement MP3 (prioritaire)
+ */
+export function speak(text, options = {}) {
+  stopSpeaking(); // une nouvelle lecture remplace la précédente
+  return playItem({ text, ...options }, generation);
+}
+
+/**
+ * Lit plusieurs textes à la suite (un dialogue entier, par exemple).
+ * @param {object[]} items [{ text, lang, gender, audio }]
+ * @param {object} [options]
+ * @param {Function} [options.onItem] appelée avec l'index de l'élément lu (-1 à la fin)
+ * @returns {Promise<boolean>} true si tout a été lu, false si la lecture a été arrêtée
+ */
+export async function speakSequence(items, { onItem } = {}) {
+  stopSpeaking();
+  const token = generation;
+  for (let i = 0; i < items.length; i++) {
+    if (token !== generation) break;
+    onItem?.(i);
+    await playItem(items[i], token);
+    // Petite pause entre deux répliques, comme dans une vraie conversation.
+    if (token === generation) await new Promise((r) => setTimeout(r, 350));
+  }
+  const complete = token === generation;
+  onItem?.(-1);
+  return complete;
 }

@@ -2,12 +2,15 @@
  * Répétition (shadowing) : écouter une phrase, la répéter à voix haute en
  * même temps ou juste après, puis s'auto-évaluer. Une phrase après l'autre.
  *
- * Phase 4 : ajout de l'enregistrement de sa propre voix (qui reste sur
- * l'appareil) pour comparer avec le modèle.
+ * Pour comparer, l'apprenant peut s'enregistrer et se réécouter (si le
+ * navigateur le permet). L'enregistrement reste sur l'appareil. Le shadowing
+ * travaille le rythme et la mélodie de la phrase, que la reconnaissance
+ * vocale ne sait pas noter : l'auto-évaluation est donc le bon outil ici.
  */
 import { h } from '../core/dom.js';
 import { t } from '../i18n/i18n.js';
 import { audioButton } from '../components/audio-button.js';
+import { voiceRecorder } from '../components/voice-controls.js';
 import { feedbackBox, instructionFor, selfAssessment } from './common.js';
 
 export default function render(exercise, ctx) {
@@ -31,6 +34,7 @@ export default function render(exercise, ctx) {
         audioButton(line.en, { compact: false, slow: rate === 0.7 }),
         rate === 0.7 ? null : audioButton(line.en, { compact: false, slow: true }),
       ),
+      voiceRecorder(),
       assess,
     );
     if (index > 0) stage.querySelector('button')?.focus();
@@ -51,7 +55,7 @@ export default function render(exercise, ctx) {
   return {
     element: h('div', { class: 'exercise-shadowing' },
       h('h2', { class: 'exercise__instruction' }, instructionFor(exercise, 'shadowing')),
-      h('p', { class: 'muted' }, t('exercise.selfAssess.noMicNote')),
+      h('p', { class: 'muted' }, t('exercise.shadowing.note')),
       stage,
     ),
     giveUp: () => finish(true),

@@ -12,6 +12,7 @@ import { assetUrl, getModule, loadLesson } from '../core/content.js';
 import { renderRichText } from '../core/rich-text.js';
 import { lessonStatus } from '../core/progress.js';
 import { audioButton } from '../components/audio-button.js';
+import { isTtsSupported, speakSequence, stopSpeaking } from '../voice/tts.js';
 import { t } from '../i18n/i18n.js';
 import { href } from '../router.js';
 import { store } from '../storage/index.js';
@@ -36,7 +37,7 @@ function vocabularySection(lesson) {
           ? h('img', { class: 'vocab__image', src: assetUrl(word.image.src), alt: word.image.alt, width: 56, height: 56, loading: 'lazy' })
           : null,
         h('div', { class: 'vocab__body' },
-          h('p', { class: 'vocab__en' }, h('span', { lang: 'en' }, word.en), ' ', audioButton(word.en.replace(/^…\s*/, ''), { lang: lesson.accent })),
+          h('p', { class: 'vocab__en' }, h('span', { lang: 'en' }, word.en), ' ', audioButton(word.en.replace(/^…\s*/, ''), { lang: lesson.accent, audio: word.audio })),
           word.ipa ? h('p', { class: 'vocab__ipa' }, word.ipa) : null,
           h('p', { class: 'vocab__fr' }, word.fr),
           word.variant
@@ -63,7 +64,7 @@ function dialogueSection(dialogue, lessonAccent) {
       return h('li', { class: ['dialogue__line', `dialogue__line--${side}`], dataset: { index: i } },
         h('p', { class: 'dialogue__speaker' }, speakers[line.speaker]?.name ?? line.speaker),
         h('p', { class: 'dialogue__en' }, h('span', { lang: 'en' }, line.en), ' ',
-          audioButton(line.en, { lang: speakers[line.speaker]?.accent ?? lessonAccent })),
+          audioButton(line.en, { lang: speakers[line.speaker]?.accent ?? lessonAccent, gender: speakers[line.speaker]?.voice })),
         h('p', { class: 'dialogue__fr' }, line.fr),
         line.note ? h('p', { class: 'dialogue__note' }, icon('icons/ui/info.svg'), line.note) : null,
       );
@@ -81,10 +82,46 @@ function dialogueSection(dialogue, lessonAccent) {
     },
   }, t('lesson.showTranslation'));
 
+  // « Écouter tout le dialogue » : chaque personnage avec sa voix ; la
+  // réplique en cours de lecture est mise en évidence.
+  const items = dialogue.lines.map((line) => ({
+    text: line.en,
+    lang: speakers[line.speaker]?.accent ?? lessonAccent,
+    gender: speakers[line.speaker]?.voice,
+  }));
+  const playText = h('span', {}, t('voice.playDialogue'));
+  let playing = false;
+  const playAll = isTtsSupported()
+    ? h('button', {
+      class: 'btn btn--primary btn--small', type: 'button', 'aria-pressed': 'false',
+      onclick: async () => {
+        if (playing) {
+          stopSpeaking();
+          return;
+        }
+        playing = true;
+        playAll.setAttribute('aria-pressed', 'true');
+        playAll.replaceChildren(icon('icons/ui/stop.svg'), playText);
+        playText.textContent = t('voice.stopDialogue');
+        const lines = list.querySelectorAll('.dialogue__line');
+        await speakSequence(items, {
+          onItem: (index) => lines.forEach((li, i) => {
+            li.classList.toggle('is-speaking', i === index);
+            if (i === index) li.scrollIntoView({ block: 'nearest' });
+          }),
+        });
+        playing = false;
+        playAll.setAttribute('aria-pressed', 'false');
+        playAll.replaceChildren(icon('icons/ui/volume.svg'), playText);
+        playText.textContent = t('voice.playDialogue');
+      },
+    }, icon('icons/ui/volume.svg'), playText)
+    : null;
+
   return h('section', { class: 'lesson-section', 'aria-labelledby': 'dialogue-title' },
     h('h2', { id: 'dialogue-title' }, t('lesson.dialogue'), dialogue.title ? ` : ${dialogue.title}` : ''),
     h('p', { class: 'lead' }, dialogue.context),
-    h('p', {}, toggle),
+    h('div', { class: 'button-row' }, playAll, toggle),
     list,
   );
 }

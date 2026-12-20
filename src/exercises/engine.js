@@ -17,6 +17,8 @@ import { emit } from '../core/events.js';
 import { progressBar } from '../components/progress-bar.js';
 import { t } from '../i18n/i18n.js';
 import { stopSpeaking } from '../voice/tts.js';
+import { stopListening } from '../voice/stt.js';
+import { stopRecording } from '../voice/recorder.js';
 import { EXERCISE_TYPES } from './registry.js';
 
 /** Attend un clic sur un bouton (renvoie une promesse). */
@@ -47,6 +49,8 @@ export function playExercise(container, exercise, { lesson, position, total, ret
         if (completed) return; // sécurité : un exercice ne se termine qu'une fois
         completed = true;
         stopSpeaking();
+        stopListening();
+        stopRecording();
         const continueButton = h('button', { class: 'btn btn--primary btn--large', type: 'button' },
           t('exercise.continue'), icon('icons/ui/arrow-right.svg'));
         actions.replaceChildren(continueButton);

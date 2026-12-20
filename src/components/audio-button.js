@@ -15,8 +15,10 @@ import { isTtsSupported, speak } from '../voice/tts.js';
  * @param {boolean} [options.compact] icône seule (le libellé reste lu par les lecteurs d'écran)
  * @param {string} [options.lang] accent imposé
  * @param {Function} [options.onPlay] appelée à chaque lecture (compteur d'écoutes)
+ * @param {string} [options.gender] voix féminine ou masculine (personnage d'un dialogue)
+ * @param {string} [options.audio] enregistrement MP3 à lire à la place de la synthèse
  */
-export function audioButton(text, { label, slow = false, compact = true, lang, onPlay } = {}) {
+export function audioButton(text, { label, slow = false, compact = true, lang, onPlay, gender, audio } = {}) {
   if (!isTtsSupported()) return null;
   const visible = slow ? t('voice.listenSlow') : t('voice.listen');
   const accessibleLabel = label ?? `${visible} : ${text}`;
@@ -27,7 +29,7 @@ export function audioButton(text, { label, slow = false, compact = true, lang, o
     title: compact ? visible : null,
     onclick: () => {
       if (onPlay && onPlay() === false) return; // nombre d'écoutes épuisé
-      speak(text, { lang, rate: slow ? 0.7 : undefined });
+      speak(text, { lang, gender, audio, rate: slow ? 0.7 : undefined });
     },
   },
   icon(slow ? 'icons/ui/volume-slow.svg' : 'icons/ui/volume.svg'),

@@ -220,7 +220,18 @@
     "resetText": "Supprime définitivement toute votre progression de cet appareil.",
     "resetButton": "Effacer ma progression",
     "resetConfirm": "Êtes-vous sûr ? Toute votre progression sur cet appareil sera supprimée. Pensez à l'exporter avant.",
-    "resetDone": "Progression effacée."
+    "resetDone": "Progression effacée.",
+    "voiceTitle": "Voix et micro",
+    "voiceName": "Voix anglaise",
+    "voiceAuto": "Automatique (la meilleure voix disponible)",
+    "voiceHelp": "Les voix proposées dépendent de votre appareil. Les voix « Natural », « Neural », « Enhanced » ou « Google » sont souvent les plus agréables.",
+    "voiceNone": "Aucune voix anglaise n'est installée sur cet appareil. Vous pouvez en ajouter une dans les réglages de langue de votre système.",
+    "speechRecognition": "Reconnaissance vocale (micro)",
+    "sttAsk": "Me demander avant la première utilisation",
+    "sttOn": "Activée",
+    "sttOff": "Désactivée (exercices oraux sans micro)",
+    "sttHelp": "Avec la reconnaissance vocale, votre voix est transcrite par le service de votre navigateur (Google, Microsoft ou Apple). Ce site ne reçoit que le texte. Les enregistrements « M'enregistrer » restent toujours sur votre appareil.",
+    "sttUnsupported": "Votre navigateur ne propose pas la reconnaissance vocale : les exercices oraux se font sans micro (écouter, répéter, s'enregistrer, s'auto-évaluer)."
   },
   "about": {
     "title": "À propos",
@@ -238,8 +249,8 @@
     "body": [
       "**En résumé** : sans compte, aucune donnée ne quitte votre appareil. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.",
       "**Sans compte**\nVotre progression (leçons, jetons, réglages) est enregistrée dans le stockage local de votre navigateur (localStorage). Elle n'est envoyée à personne. Vous pouvez l'exporter, l'importer ou l'effacer depuis la page Profil.",
-      "**Reconnaissance vocale**\nLes exercices de prononciation utilisent la reconnaissance vocale de votre navigateur. Dans Chrome et Edge, le son de votre voix est envoyé aux serveurs de Google ou de Microsoft pour être transcrit, selon leurs propres conditions. Ce site ne reçoit ni ne conserve aucun enregistrement. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
-      "**Enregistrements de votre voix**\nLes exercices de répétition enregistrent votre voix pour que vous puissiez vous réécouter. Cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
+      "**Reconnaissance vocale**\nLes exercices oraux peuvent utiliser la reconnaissance vocale de votre navigateur, seulement si vous l'acceptez (une question vous est posée la première fois, et le choix se modifie dans votre profil). Dans Chrome et Edge, le son de votre voix est alors envoyé aux serveurs de Google ou de Microsoft pour être transcrit ; dans Safari, à ceux d'Apple, selon leurs propres conditions. Ce site ne reçoit que le texte reconnu, le temps de calculer un score, et n'en conserve rien. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
+      "**Enregistrements de votre voix**\nLe bouton « M'enregistrer » enregistre votre voix pour que vous puissiez vous réécouter. Rien n'est envoyé : cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
       "**Avec un compte (facultatif)**\nLe compte sera proposé dans une prochaine version. Il ne demandera que votre adresse e-mail (pour la connexion) et un pseudo. Votre adresse ne sera jamais affichée ni partagée. Vous pourrez supprimer votre compte et toutes vos données à tout moment, en un clic.",
       "**Hébergement**\nLe site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub peut enregistrer temporairement l'adresse IP des visiteurs pour des raisons de sécurité.",
       "**Vos droits**\nConformément au RGPD, vous pouvez accéder à vos données, les corriger ou les supprimer. Sans compte, vous les contrôlez entièrement depuis la page Profil. Pour toute question, ouvrez un ticket sur le dépôt GitHub du projet."
@@ -255,7 +266,42 @@
     "listenSlow": "Écouter lentement",
     "noTts": "Votre navigateur ne sait pas lire le texte à voix haute. Le texte est affiché à la place.",
     "playsLeft": "Écoutes restantes : {count}",
-    "noPlaysLeft": "Plus d'écoute disponible."
+    "noPlaysLeft": "Plus d'écoute disponible.",
+    "speak": "Parler",
+    "speakAgain": "Parler à nouveau",
+    "stopListening": "J'ai fini",
+    "listening": "Je vous écoute… Parlez maintenant, puis appuyez sur « J'ai fini » (ou taisez-vous quelques secondes).",
+    "cantSpeakNow": "Je ne peux pas parler maintenant",
+    "micConsentTitle": "Utiliser le micro ?",
+    "micConsentText": "Pour noter votre prononciation, le site utilise la reconnaissance vocale de votre navigateur. Dans Chrome et Edge, votre voix est envoyée aux serveurs de Google ou de Microsoft pour être transcrite ; dans Safari, à ceux d'Apple. Ce site ne reçoit que le texte reconnu, et n'en garde rien.",
+    "micConsentNote": "Sans micro, vous pouvez toujours écouter, répéter et vous évaluer vous-même. Vous pourrez changer d'avis à tout moment dans votre profil.",
+    "micAccept": "Activer le micro",
+    "micDecline": "Continuer sans micro",
+    "privacyLink": "En savoir plus sur la confidentialité",
+    "noMicUnsupported": "Votre navigateur ne propose pas la reconnaissance vocale (c'est le cas de Firefox) : exercice en mode sans micro.",
+    "noMicOff": "Micro désactivé dans votre profil : exercice en mode sans micro.",
+    "noMicOffline": "Hors connexion, la reconnaissance vocale ne fonctionne pas : exercice en mode sans micro.",
+    "errors": {
+      "denied": "L'accès au micro a été refusé. Pour l'autoriser, touchez le cadenas à côté de l'adresse du site. En attendant : mode sans micro.",
+      "no-speech": "Je n'ai rien entendu. Vérifiez que votre micro fonctionne, puis réessayez.",
+      "no-mic": "Aucun micro n'a été trouvé sur cet appareil : mode sans micro.",
+      "network": "La reconnaissance vocale a besoin d'une connexion internet : mode sans micro.",
+      "unsupported": "La reconnaissance vocale de l'anglais n'est pas disponible sur cet appareil : mode sans micro.",
+      "aborted": "Écoute interrompue.",
+      "unknown": "La reconnaissance vocale n'a pas fonctionné. Réessayez, ou choisissez « Je ne peux pas parler maintenant »."
+    },
+    "record": "M'enregistrer",
+    "recordAgain": "Me réenregistrer",
+    "stopRecord": "Arrêter l'enregistrement",
+    "playRecord": "Réécouter ma voix",
+    "recording": "Enregistrement en cours (15 secondes au maximum)…",
+    "recordReady": "Enregistrement prêt : réécoutez-vous, puis comparez avec le modèle.",
+    "recordError": "Impossible d'utiliser le micro pour vous enregistrer. Vous pouvez continuer sans.",
+    "recordNote": "Votre enregistrement reste sur cet appareil : il n'est envoyé nulle part et disparaît quand vous quittez l'exercice.",
+    "playDialogue": "Écouter tout le dialogue",
+    "stopDialogue": "Arrêter la lecture",
+    "testVoice": "Essayer la voix",
+    "testSentence": "Hello! Welcome to your English lesson. Let's practise together."
   },
   "exercise": {
     "progress": "Exercice {current} sur {total}",
@@ -347,14 +393,23 @@
       "good": "Bien réussi",
       "medium": "Hésitant",
       "bad": "À retravailler",
-      "noMicNote": "Le micro sera utilisé à partir de la phase 4. Pour l'instant : écoutez, répétez à voix haute, puis évaluez-vous honnêtement."
+      "noMicNote": "Écoutez le modèle, répétez à voix haute (enregistrez-vous si vous le souhaitez), puis évaluez-vous honnêtement."
     },
     "pronunciation": {
-      "tips": "Conseils"
+      "tips": "Conseils",
+      "score": "Score : {score} %",
+      "heard": "Le navigateur a compris :",
+      "missed": "mal reconnu",
+      "legend": "Mots surlignés : mal reconnus. La reconnaissance vocale n'est pas parfaite : un mot mal reconnu n'est pas forcément mal prononcé (bruit, micro…).",
+      "passed": "Bravo, objectif atteint ({pass} %) !",
+      "notYet": "Objectif : {pass} %. Réécoutez le modèle, en lent si besoin, puis réessayez.",
+      "keepBest": "Continuer avec mon meilleur score ({score} %)",
+      "fallbackDictation": "Sans micro, cet exercice devient une dictée : écrivez la phrase que vous entendez."
     },
     "shadowing": {
       "line": "Phrase {current} sur {total}",
-      "focus": "Point d'attention :"
+      "focus": "Point d'attention :",
+      "note": "Écoutez chaque phrase, répétez-la à voix haute en imitant le rythme et la mélodie. Enregistrez-vous pour comparer, puis évaluez-vous."
     },
     "roleplay": {
       "you": "Vous",
@@ -364,7 +419,9 @@
       "help": "Afficher une réponse possible",
       "accepted": "Réplique comprise.",
       "notAccepted": "Pas tout à fait : la phrase ci-dessus est une réponse possible. Vous aviez écrit :",
-      "finished": "Fin de la conversation."
+      "finished": "Fin de la conversation.",
+      "speakReply": "Répondre au micro",
+      "heardReply": "Voici ce que le navigateur a compris : vérifiez (corrigez si besoin), puis appuyez sur « Répondre »."
     },
     "comprehension": {
       "showText": "Afficher la transcription",
