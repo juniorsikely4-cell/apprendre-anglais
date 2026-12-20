@@ -22,3 +22,9 @@ export function daysBetween(keyA, keyB) {
   };
   return Math.round((toUtc(keyB) - toUtc(keyA)) / 86_400_000);
 }
+
+/** Ajoute des jours à une clé AAAA-MM-JJ : addDays('2027-01-31', 1) → '2027-02-01'. */
+export function addDays(key, days) {
+  const [y, m, d] = key.split('-').map(Number);
+  return localDateKey(new Date(y, m - 1, d + days));
+}

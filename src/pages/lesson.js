@@ -4,12 +4,14 @@
  *
  * Les textes anglais portent l'attribut lang="en" : un lecteur d'écran les
  * lit alors avec une prononciation anglaise, et non française.
- * Les boutons d'écoute (synthèse vocale) arriveront à la phase 4.
+ * Chaque mot, exemple et réplique peut être écouté (synthèse vocale).
  */
 import { REPOSITORY_URL } from '../config.js';
 import { h, icon, uid } from '../core/dom.js';
 import { assetUrl, getModule, loadLesson } from '../core/content.js';
 import { renderRichText } from '../core/rich-text.js';
+import { lessonStatus } from '../core/progress.js';
+import { audioButton } from '../components/audio-button.js';
 import { t } from '../i18n/i18n.js';
 import { href } from '../router.js';
 import { store } from '../storage/index.js';
@@ -34,7 +36,7 @@ function vocabularySection(lesson) {
           ? h('img', { class: 'vocab__image', src: assetUrl(word.image.src), alt: word.image.alt, width: 56, height: 56, loading: 'lazy' })
           : null,
         h('div', { class: 'vocab__body' },
-          h('p', { class: 'vocab__en', lang: 'en' }, word.en),
+          h('p', { class: 'vocab__en' }, h('span', { lang: 'en' }, word.en), ' ', audioButton(word.en.replace(/^…\s*/, ''), { lang: lesson.accent })),
           word.ipa ? h('p', { class: 'vocab__ipa' }, word.ipa) : null,
           h('p', { class: 'vocab__fr' }, word.fr),
           word.variant
@@ -42,7 +44,8 @@ function vocabularySection(lesson) {
             : null,
           word.example
             ? h('p', { class: 'vocab__example' },
-              h('span', { lang: 'en' }, word.example.en), h('br'), h('span', { class: 'muted' }, word.example.fr))
+              h('span', { lang: 'en' }, word.example.en), ' ', audioButton(word.example.en, { lang: lesson.accent }),
+              h('br'), h('span', { class: 'muted' }, word.example.fr))
             : null,
         ),
       )),
@@ -50,7 +53,7 @@ function vocabularySection(lesson) {
   );
 }
 
-function dialogueSection(dialogue) {
+function dialogueSection(dialogue, lessonAccent) {
   const speakers = Object.fromEntries(dialogue.speakers.map((s) => [s.id, s]));
   const listId = uid('dialogue');
   const list = h('ol', { class: 'dialogue', id: listId },
@@ -59,7 +62,8 @@ function dialogueSection(dialogue) {
       const side = dialogue.speakers.findIndex((s) => s.id === line.speaker) % 2 === 0 ? 'left' : 'right';
       return h('li', { class: ['dialogue__line', `dialogue__line--${side}`], dataset: { index: i } },
         h('p', { class: 'dialogue__speaker' }, speakers[line.speaker]?.name ?? line.speaker),
-        h('p', { class: 'dialogue__en', lang: 'en' }, line.en),
+        h('p', { class: 'dialogue__en' }, h('span', { lang: 'en' }, line.en), ' ',
+          audioButton(line.en, { lang: speakers[line.speaker]?.accent ?? lessonAccent })),
         h('p', { class: 'dialogue__fr' }, line.fr),
         line.note ? h('p', { class: 'dialogue__note' }, icon('icons/ui/info.svg'), line.note) : null,
       );
@@ -116,6 +120,8 @@ export default {
     });
 
     const exerciseCount = lesson.exercises.length + lesson.checkpoint.exercises.length;
+    const progress = store.get().progress.lessons[lesson.id] ?? {};
+    const completed = lessonStatus(store.get(), lesson.id) === 'completed';
 
     return h('article', { class: 'page lesson', style: { '--module-color': module?.color ?? 'var(--primary)' } },
       h('p', { class: 'breadcrumb' },
@@ -135,14 +141,17 @@ export default {
       ),
 
       vocabularySection(lesson),
-      lesson.dialogue ? dialogueSection(lesson.dialogue) : null,
+      lesson.dialogue ? dialogueSection(lesson.dialogue, lesson.accent) : null,
       lesson.grammar ? grammarSection(lesson.grammar) : null,
 
       h('section', { class: 'card lesson__cta', 'aria-labelledby': 'exercises-title' },
         h('h2', { id: 'exercises-title' }, t('lesson.exercises')),
         h('p', {}, t('lesson.exercisesCount', { count: exerciseCount })),
+        completed
+          ? h('p', { class: 'tag tag--completed' }, icon('icons/ui/check.svg'), t('lesson.completed', { score: progress.bestScore ?? 0 }))
+          : null,
         h('a', { class: 'btn btn--primary btn--large', href: href(`/lecon/${lesson.id}/exercices`) },
-          t('lesson.startExercises'), icon('icons/ui/arrow-right.svg')),
+          completed ? t('lesson.restartExercises') : t('lesson.startExercises'), icon('icons/ui/arrow-right.svg')),
       ),
 
       h('p', { class: 'lesson__report' },

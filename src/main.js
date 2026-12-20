@@ -19,6 +19,7 @@ import './styles/base.css';
 import './styles/layout.css';
 import './styles/components.css';
 import './styles/pages.css';
+import './styles/exercises.css';
 
 import { h } from './core/dom.js';
 import { setupPwa } from './core/pwa.js';
@@ -42,7 +43,10 @@ const routes = [
   { path: '/parcours/:module', load: () => import('./pages/module.js') },
   { path: '/lecon/:id', load: () => import('./pages/lesson.js') },
   { path: '/lecon/:id/exercices', load: () => import('./pages/exercise.js') },
+  { path: '/lecon/:id/bilan', load: () => import('./pages/exercise.js') },
   { path: '/revision', load: () => import('./pages/review.js') },
+  { path: '/revision/cartes', load: () => import('./pages/review.js') },
+  { path: '/revision/erreurs', load: () => import('./pages/review.js') },
   { path: '/coffre', load: () => import('./pages/chest.js') },
   { path: '/boutique', load: () => import('./pages/shop.js') },
   { path: '/classement', load: () => import('./pages/leaderboard.js') },

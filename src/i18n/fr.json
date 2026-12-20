@@ -117,7 +117,9 @@
     "variantUK": "anglais britannique",
     "variantUS": "anglais américain",
     "reportError": "Signaler une erreur dans cette leçon",
-    "imageCredit": "Image : {credit}"
+    "imageCredit": "Image : {credit}",
+    "restartExercises": "Refaire les exercices",
+    "completed": "Leçon terminée (meilleur score : {score} %)"
   },
   "placeholder": {
     "title": "Bientôt disponible",
@@ -127,29 +129,11 @@
   "pages": {
     "placement": {
       "title": "Test de niveau",
-      "phase": "3 et 7",
+      "phase": "7",
       "items": [
         "répondre à 20 à 30 questions qui s'adaptent à vos réponses",
         "obtenir une estimation de votre niveau (A1 à C1)",
         "savoir par quel parcours commencer"
-      ]
-    },
-    "exercise": {
-      "title": "Exercices",
-      "phase": "3",
-      "items": [
-        "faire les exercices de la leçon (QCM, traduction, dictée, prononciation…)",
-        "voir la correction et les explications",
-        "gagner des jetons et des XP"
-      ]
-    },
-    "review": {
-      "title": "Révision",
-      "phase": "3",
-      "items": [
-        "réviser le vocabulaire avec des flashcards",
-        "revoir les mots au bon moment grâce à la répétition espacée",
-        "retravailler vos erreurs"
       ]
     },
     "chest": {
@@ -265,5 +249,173 @@
     "title": "Page introuvable",
     "text": "Cette adresse ne correspond à aucune page du site.",
     "home": "Retour à l'accueil"
+  },
+  "voice": {
+    "listen": "Écouter",
+    "listenSlow": "Écouter lentement",
+    "noTts": "Votre navigateur ne sait pas lire le texte à voix haute. Le texte est affiché à la place.",
+    "playsLeft": "Écoutes restantes : {count}",
+    "noPlaysLeft": "Plus d'écoute disponible."
+  },
+  "exercise": {
+    "progress": "Exercice {current} sur {total}",
+    "progressLabel": "Avancement de la leçon",
+    "check": "Vérifier",
+    "continue": "Continuer",
+    "skip": "Je ne sais pas",
+    "hint": "Indice",
+    "hintTitle": "Indice",
+    "correct": "Bonne réponse !",
+    "almost": "Presque juste !",
+    "almostTypo": "Attention à l'orthographe.",
+    "almostAccents": "Attention aux accents.",
+    "wrong": "Pas tout à fait.",
+    "skipped": "Voici la réponse.",
+    "modelAnswer": "Réponse attendue :",
+    "yourAnswer": "Votre réponse :",
+    "acceptedToo": "Réponse acceptée :",
+    "emptyAnswer": "Écrivez une réponse, ou choisissez « Je ne sais pas ».",
+    "secondChance": "Deuxième chance",
+    "secondChanceText": "On reprend les exercices ratés. Ils ne changent plus le score, mais ils aident à retenir.",
+    "checkpointTitle": "Mini-bilan",
+    "checkpointText": "Dernière étape : réussissez au moins {score} % du bilan pour terminer la leçon.",
+    "startCheckpoint": "Commencer le bilan",
+    "quit": "Quitter",
+    "quitConfirm": "Quitter les exercices ? Votre avancement dans cette série sera perdu.",
+    "diffLegend": "Mots en trop barrés, mots manquants soulignés.",
+    "missingWord": "mot manquant : {word}",
+    "extraWord": "mot en trop : {word}",
+    "defaultInstructions": {
+      "mcq": "Choisissez la bonne réponse.",
+      "mcqMultiple": "Cochez toutes les bonnes réponses.",
+      "gap_fill": "Complétez la phrase.",
+      "translation_fr-en": "Traduisez en anglais.",
+      "translation_en-fr": "Traduisez en français.",
+      "word_order": "Remettez les mots dans l'ordre.",
+      "matching_translation": "Associez chaque mot anglais à sa traduction.",
+      "matching_image": "Associez chaque mot anglais à son image.",
+      "dictation": "Écoutez, puis écrivez ce que vous entendez.",
+      "pronunciation": "Lisez la phrase à voix haute.",
+      "shadowing": "Écoutez, répétez, puis évaluez-vous.",
+      "roleplay": "Jouez votre rôle dans la conversation.",
+      "comprehension_reading": "Lisez le texte, puis répondez aux questions.",
+      "comprehension_listening": "Écoutez, puis répondez aux questions.",
+      "flashcards": "Retournez chaque carte et dites si vous connaissiez le mot."
+    },
+    "mcq": {
+      "yourChoice": "votre choix",
+      "rightChoice": "bonne réponse"
+    },
+    "gap": {
+      "label": "Trou {number}",
+      "choose": "Choisir…"
+    },
+    "translation": {
+      "source": "Texte à traduire",
+      "answerLabel": "Votre traduction",
+      "keyPointsTitle": "Points clés",
+      "keyPointsText": "Le site a coché les points qu'il a reconnus. Comparez avec le modèle et cochez aussi ceux que vous avez traduits autrement, mais correctement.",
+      "validateSelf": "Valider mon auto-évaluation",
+      "selfScore": "Points clés réussis : {done} sur {total}."
+    },
+    "wordOrder": {
+      "bank": "Mots disponibles",
+      "answer": "Votre phrase",
+      "emptyAnswer": "Touchez les mots dans l'ordre pour construire la phrase.",
+      "remove": "Retirer « {word} »",
+      "add": "Ajouter « {word} »",
+      "reset": "Tout effacer"
+    },
+    "matching": {
+      "left": "Anglais",
+      "right": "Traduction",
+      "rightImage": "Image",
+      "selected": "sélectionné",
+      "matched": "associé",
+      "instructionsKeyboard": "Choisissez un élément à gauche, puis l'élément correspondant à droite.",
+      "wrongPair": "« {left} » ne va pas avec « {right} ».",
+      "goodPair": "Bien : « {left} » = « {right} ».",
+      "mistakes": "Erreurs : {count}"
+    },
+    "dictation": {
+      "answerLabel": "Ce que vous entendez",
+      "words": "{count} mot(s)",
+      "transcript": "Texte lu :"
+    },
+    "selfAssess": {
+      "question": "Comment s'est passé cet essai ?",
+      "good": "Bien réussi",
+      "medium": "Hésitant",
+      "bad": "À retravailler",
+      "noMicNote": "Le micro sera utilisé à partir de la phase 4. Pour l'instant : écoutez, répétez à voix haute, puis évaluez-vous honnêtement."
+    },
+    "pronunciation": {
+      "tips": "Conseils"
+    },
+    "shadowing": {
+      "line": "Phrase {current} sur {total}",
+      "focus": "Point d'attention :"
+    },
+    "roleplay": {
+      "you": "Vous",
+      "goal": "À vous :",
+      "answerLabel": "Votre réplique",
+      "send": "Répondre",
+      "help": "Afficher une réponse possible",
+      "accepted": "Réplique comprise.",
+      "notAccepted": "Pas tout à fait : la phrase ci-dessus est une réponse possible. Vous aviez écrit :",
+      "finished": "Fin de la conversation."
+    },
+    "comprehension": {
+      "showText": "Afficher la transcription",
+      "hideText": "Masquer la transcription",
+      "transcriptNote": "La transcription reste disponible à tout moment (accessibilité). Essayez d'abord sans !",
+      "glossary": "Lexique",
+      "true": "Vrai",
+      "false": "Faux",
+      "question": "Question {number}",
+      "shortLabel": "Votre réponse",
+      "justification": "Dans le texte :"
+    },
+    "flashcards": {
+      "card": "Carte {current} sur {total}",
+      "flip": "Retourner la carte",
+      "known": "Je savais",
+      "unknown": "Je ne savais pas",
+      "front": "Recto",
+      "back": "Verso"
+    }
+  },
+  "results": {
+    "title": "Résultats",
+    "score": "Score : {score} %",
+    "firstTry": "{count} exercice(s) réussi(s) du premier coup sur {total}",
+    "checkpointPassed": "Mini-bilan réussi ({score} %) : leçon terminée !",
+    "checkpointFailed": "Mini-bilan : {score} %. Il faut {pass} % pour terminer la leçon.",
+    "retryCheckpoint": "Recommencer le bilan",
+    "retryLesson": "Refaire toute la leçon",
+    "backToLesson": "Revoir la leçon",
+    "nextLesson": "Leçon suivante : {title}",
+    "backToModule": "Retour au parcours",
+    "summaryTitle": "À retenir"
+  },
+  "review": {
+    "title": "Révision",
+    "intro": "Les mots des leçons terminées reviennent ici au bon moment : un mot bien connu revient de plus en plus tard (1, 2, 4, 8 puis 16 jours).",
+    "dueTitle": "Flashcards du jour",
+    "dueCount": "{count} carte(s) à réviser aujourd'hui.",
+    "noDue": "Aucune carte à réviser aujourd'hui. Revenez demain !",
+    "noCards": "Terminez une leçon pour remplir votre paquet de flashcards.",
+    "start": "Réviser maintenant",
+    "boxes": "Répartition par boîte",
+    "box": "Boîte {number}",
+    "boxHelp": "Boîte 1 : mots nouveaux ou oubliés. Boîte 5 : mots bien installés.",
+    "mistakesTitle": "Mes erreurs",
+    "mistakesCount": "{count} exercice(s) à retravailler.",
+    "mistakesDone": "Séance terminée : {solved} exercice(s) réussi(s) sur {total}. Ceux qui sont réussis sortent de la liste.",
+    "noMistakes": "Aucune erreur en attente. Bravo !",
+    "startMistakes": "Retravailler mes erreurs",
+    "sessionDone": "Révision terminée : {known} carte(s) sue(s) sur {total}.",
+    "back": "Retour à la révision"
   }
 }

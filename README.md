@@ -12,7 +12,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 |---|---|---|
 | 1 | Cahier des charges, arborescence, schéma JSON ([docs](docs/PHASE-1-CAHIER-DES-CHARGES.md)) | ✅ |
 | 2 | Socle : structure, design, navigation, stockage local, PWA | ✅ |
-| 3 | Moteur d'exercices (tous les types) | à venir |
+| 3 | Moteur d'exercices (tous les types), révision Leitner, « mes erreurs » | ✅ |
 | 4 | Voix : synthèse, reconnaissance, mode de secours | à venir |
 | 5 | Gamification : jetons, puzzle, coffre, badges, boutique | à venir |
 | 6 | Comptes Supabase, synchronisation, classement | à venir |
