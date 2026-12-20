@@ -1,0 +1,197 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-07-achats",
+  "module": "voyage",
+  "order": 7,
+  "level": "A2",
+  "title": "Faire des achats",
+  "titleEn": "Going shopping",
+  "duration": 20,
+  "objectives": [
+    "Demander un article, une taille et un prix",
+    "Essayer un vêtement et dire s'il me va",
+    "Payer par carte ou en espèces et demander un remboursement",
+    "Utiliser this / that / these / those et « too » (trop)"
+  ],
+  "vocabulary": [
+    { "id": "t-shirt", "en": "a T-shirt", "fr": "un tee-shirt", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F455.svg", "alt": "un tee-shirt", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "trousers", "en": "trousers", "fr": "un pantalon", "pos": "noun", "variant": "UK", "image": { "src": "images/vocab/openmoji/1F456.svg", "alt": "un pantalon", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "pants", "en": "pants", "fr": "un pantalon (US) / un slip (UK)", "pos": "noun", "variant": "US" },
+    { "id": "dress", "en": "a dress", "fr": "une robe", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F457.svg", "alt": "une robe", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "shoes", "en": "shoes", "fr": "des chaussures", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F45F.svg", "alt": "une chaussure de sport", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "size", "en": "a size", "fr": "une taille, une pointure", "pos": "noun", "example": { "en": "Have you got this in a smaller size?", "fr": "Vous l'avez dans une taille plus petite ?" } },
+    { "id": "try-on", "en": "to try on", "fr": "essayer (un vêtement)", "pos": "verb", "example": { "en": "Can I try it on?", "fr": "Je peux l'essayer ?" } },
+    { "id": "fitting-room", "en": "the fitting room", "fr": "la cabine d'essayage", "pos": "noun" },
+    { "id": "too-big", "en": "too big / too small", "fr": "trop grand / trop petit", "pos": "phrase" },
+    { "id": "cheap", "en": "cheap", "fr": "bon marché, pas cher", "ipa": "/tʃiːp/", "pos": "adjective" },
+    { "id": "expensive", "en": "expensive", "fr": "cher", "ipa": "/ɪkˈspensɪv/", "pos": "adjective" },
+    { "id": "on-sale", "en": "in the sale", "fr": "en soldes", "pos": "phrase", "variant": "UK" },
+    { "id": "cash", "en": "cash", "fr": "des espèces, du liquide", "pos": "noun" },
+    { "id": "by-card", "en": "by card", "fr": "par carte", "pos": "phrase", "example": { "en": "Can I pay by card?", "fr": "Je peux payer par carte ?" } },
+    { "id": "receipt", "en": "a receipt", "fr": "un ticket de caisse, un reçu", "ipa": "/rɪˈsiːt/", "pos": "noun" },
+    { "id": "refund", "en": "a refund", "fr": "un remboursement", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "Dans un magasin de vêtements",
+    "context": "Zoé cherche un pull dans un magasin de Covent Garden, à Londres.",
+    "speakers": [
+      { "id": "assistant", "name": "Shop assistant", "voice": "male", "accent": "en-GB" },
+      { "id": "zoe", "name": "Zoé", "voice": "female" }
+    ],
+    "lines": [
+      { "speaker": "assistant", "en": "Hi there. Can I help you?", "fr": "Bonjour. Je peux vous aider ?" },
+      { "speaker": "zoe", "en": "Yes, please. How much is this jumper?", "fr": "Oui, s'il vous plaît. Combien coûte ce pull ?", "note": "« jumper » (UK) = « sweater » (US) = un pull." },
+      { "speaker": "assistant", "en": "It's thirty-five pounds, but it's in the sale today: twenty-five.", "fr": "Il coûte 35 livres, mais il est en soldes aujourd'hui : 25." },
+      { "speaker": "zoe", "en": "Great! Can I try it on?", "fr": "Super ! Je peux l'essayer ?" },
+      { "speaker": "assistant", "en": "Of course. The fitting rooms are over there.", "fr": "Bien sûr. Les cabines d'essayage sont là-bas." },
+      { "speaker": "zoe", "en": "It's too big. Have you got it in a small?", "fr": "Il est trop grand. Vous l'avez en S ?" },
+      { "speaker": "assistant", "en": "Here you are. Is that better?", "fr": "Tenez. C'est mieux ?" },
+      { "speaker": "zoe", "en": "Yes, it's perfect. I'll take it. Can I pay by card?", "fr": "Oui, c'est parfait. Je le prends. Je peux payer par carte ?" },
+      { "speaker": "assistant", "en": "Sure. Would you like the receipt in the bag?", "fr": "Bien sûr. Je mets le ticket dans le sac ?" }
+    ]
+  },
+  "grammar": {
+    "title": "this, that, these, those et « too »",
+    "explanation": "Pour montrer quelque chose :\n- **this** (ce…-ci) : singulier, **près** de moi — *this jumper*\n- **that** (ce…-là) : singulier, **loin** de moi — *that dress over there*\n- **these** (ces…-ci) : pluriel, près — *these shoes*\n- **those** (ces…-là) : pluriel, loin — *those trousers*\n\nAttention : *trousers*, *jeans*, *shorts* et *glasses* sont **toujours au pluriel** : *These trousers **are** too long.*\n\n**too + adjectif** = trop : *too big*, *too expensive*. Ne pas confondre avec **very** (très) : *very nice*.\n\n**How much…?** pour le prix : *How much **is** this?* / *How much **are** these?*",
+    "examples": [
+      { "en": "How much are those shoes?", "fr": "Combien coûtent ces chaussures-là ?" },
+      { "en": "This T-shirt is too small for me.", "fr": "Ce tee-shirt est trop petit pour moi." },
+      { "en": "These jeans are very comfortable.", "fr": "Ce jean est très confortable." }
+    ],
+    "pitfalls": [
+      "« un pantalon » = « (a pair of) trousers », toujours au pluriel.",
+      "« Ça me va » = « It fits » (taille) ou « It suits me » (style).",
+      "« trop » = « too » devant un adjectif ; « too much » devant un nom : « too much money »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-vetements",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "a T-shirt", "image": { "src": "images/vocab/openmoji/1F455.svg", "alt": "un tee-shirt" } },
+        { "en": "trousers", "image": { "src": "images/vocab/openmoji/1F456.svg", "alt": "un pantalon" } },
+        { "en": "a dress", "image": { "src": "images/vocab/openmoji/1F457.svg", "alt": "une robe" } },
+        { "en": "shoes", "image": { "src": "images/vocab/openmoji/1F45F.svg", "alt": "une chaussure de sport" } },
+        { "en": "a cap", "image": { "src": "images/vocab/openmoji/1F9E2.svg", "alt": "une casquette" } },
+        { "en": "a handbag", "image": { "src": "images/vocab/openmoji/1F45C.svg", "alt": "un sac à main" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-demonstratifs",
+      "type": "gap_fill",
+      "instruction": "Choisissez le bon démonstratif.",
+      "text": "How much is ___ jumper (ici, dans ma main)? I like ___ shoes over there. ___ trousers are too long.",
+      "gaps": [
+        { "answers": ["this"], "options": ["this", "these", "those"] },
+        { "answers": ["those"], "options": ["this", "these", "those"] },
+        { "answers": ["These", "Those"], "options": ["This", "These", "That"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-too",
+      "type": "mcq",
+      "prompt": "Le pull coûte 200 livres. Vous trouvez que c'est trop cher.",
+      "choices": [
+        { "text": "It's too expensive.", "correct": true },
+        { "text": "It's very cheap.", "correct": false, "feedback": "« cheap » = pas cher : c'est le contraire." },
+        { "text": "It's too much expensive.", "correct": false, "feedback": "Devant un adjectif, « too » seul : « too expensive »." }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ordre-essayer",
+      "type": "word_order",
+      "words": ["Can", "I", "try", "it", "on"],
+      "alternatives": [["Can", "I", "try", "on", "it"]],
+      "translation": "Je peux l'essayer ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "lecture-retour",
+      "type": "comprehension",
+      "mode": "reading",
+      "title": "Returns policy",
+      "text": "You can return any item within 28 days for a full refund. Please bring your receipt and the item in its original condition. Sale items can be exchanged but not refunded. Underwear cannot be returned.",
+      "glossary": [ { "en": "item", "fr": "article" }, { "en": "within", "fr": "dans un délai de" }, { "en": "exchanged", "fr": "échangé" } ],
+      "questions": [
+        { "kind": "short", "prompt": "Combien de jours a-t-on pour rendre un article ? (un nombre)", "answers": ["28", "twenty-eight", "28 days"] },
+        { "kind": "true_false", "statement": "Un article soldé peut être remboursé.", "answer": false, "justification": "« exchanged but not refunded » : échangé, pas remboursé." },
+        { "kind": "mcq", "prompt": "Que faut-il apporter ?", "choices": [ { "text": "Le ticket de caisse", "correct": true }, { "text": "Son passeport", "correct": false }, { "text": "Une carte de fidélité", "correct": false } ] }
+      ],
+      "skills": ["reading"]
+    },
+    {
+      "id": "traduire-taille",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Vous l'avez dans une taille plus grande ?",
+      "answers": ["Have you got this in a bigger size?", "Do you have this in a bigger size?", "Have you got it in a [bigger|larger] size?", "Do you have it in a [bigger|larger] size?", "Do you have this in a larger size?", "Have you got this in a larger size?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "shadowing-caisse",
+      "type": "shadowing",
+      "lines": [
+        { "en": "How much is this?", "fr": "Combien ça coûte ?" },
+        { "en": "I'll take it.", "fr": "Je le prends.", "focus": "« I'll » se prononce comme « aïl »." },
+        { "en": "Can I pay by card?", "fr": "Je peux payer par carte ?" }
+      ],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-chaussures",
+      "type": "roleplay",
+      "scenario": "Vous essayez des chaussures, mais elles sont trop petites.",
+      "userRole": "Le client / la cliente",
+      "npcRole": "Shop assistant",
+      "steps": [
+        { "who": "npc", "en": "How are the shoes?", "fr": "Comment sont les chaussures ?" },
+        { "who": "user", "goal": "Dites qu'elles sont trop petites et demandez une pointure plus grande.", "answers": ["They're too small. Have you got a bigger size?", "They're too small. Do you have them in a bigger size?"], "keywords": ["too small", "[bigger|larger]"] },
+        { "who": "npc", "en": "Here you are, a size forty-two.", "fr": "Tenez, une pointure 42." },
+        { "who": "user", "goal": "Elles sont parfaites, vous les prenez. Demandez si vous pouvez payer en espèces.", "answers": ["They're perfect. I'll take them. Can I pay in cash?", "Perfect, I'll take them. Can I pay cash?"], "keywords": ["take", "cash"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "this / that (singulier) ; these / those (pluriel) ; this, these = près.",
+      "trousers, jeans, shoes : toujours au pluriel.",
+      "too + adjectif = trop : too big, too expensive.",
+      "Can I try it on? — Can I pay by card / in cash? — a receipt, a refund."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "How much ___ these shoes? This dress is ___ small for me.",
+        "gaps": [
+          { "answers": ["are"], "options": ["is", "are"] },
+          { "answers": ["too"], "options": ["too", "very", "much"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« un ticket de caisse »",
+        "choices": [
+          { "text": "a receipt", "correct": true },
+          { "text": "a recipe", "correct": false, "feedback": "« a recipe » = une recette de cuisine." },
+          { "text": "a ticket", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Je peux payer par carte ?",
+        "answers": ["Can I pay by card?", "Could I pay by card?", "Can I pay with a card?"]
+      }
+    ]
+  }
+}

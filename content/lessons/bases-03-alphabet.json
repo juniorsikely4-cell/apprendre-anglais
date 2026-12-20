@@ -1,0 +1,186 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-03-alphabet",
+  "module": "bases",
+  "order": 3,
+  "level": "A1",
+  "title": "L'alphabet : épeler son nom",
+  "titleEn": "The alphabet: spelling your name",
+  "duration": 15,
+  "objectives": [
+    "Réciter l'alphabet anglais",
+    "Épeler mon nom et mon adresse e-mail",
+    "Distinguer les lettres pièges pour un francophone (E/I, G/J, A/R)",
+    "Demander à quelqu'un d'épeler un mot"
+  ],
+  "vocabulary": [
+    { "id": "letter-a", "en": "A", "fr": "la lettre A (se dit « éï »)", "ipa": "/eɪ/", "pos": "other" },
+    { "id": "letter-e", "en": "E", "fr": "la lettre E (se dit « ii »)", "ipa": "/iː/", "pos": "other" },
+    { "id": "letter-i", "en": "I", "fr": "la lettre I (se dit « aï »)", "ipa": "/aɪ/", "pos": "other" },
+    { "id": "letter-g", "en": "G", "fr": "la lettre G (se dit « dji »)", "ipa": "/dʒiː/", "pos": "other" },
+    { "id": "letter-j", "en": "J", "fr": "la lettre J (se dit « djéï »)", "ipa": "/dʒeɪ/", "pos": "other" },
+    { "id": "letter-r", "en": "R", "fr": "la lettre R (se dit « aar »)", "ipa": "/ɑː/", "pos": "other" },
+    { "id": "letter-w", "en": "W", "fr": "la lettre W (« double you »)", "ipa": "/ˈdʌbəl juː/", "pos": "other" },
+    { "id": "letter-y", "en": "Y", "fr": "la lettre Y (se dit « ouaï »)", "ipa": "/waɪ/", "pos": "other" },
+    { "id": "how-spell", "en": "How do you spell that?", "fr": "Comment ça s'écrit ?", "pos": "phrase" },
+    { "id": "spell", "en": "to spell", "fr": "épeler", "ipa": "/spel/", "pos": "verb", "example": { "en": "Can you spell your surname, please?", "fr": "Pouvez-vous épeler votre nom de famille, s'il vous plaît ?" } },
+    { "id": "surname", "en": "a surname", "fr": "un nom de famille", "ipa": "/ˈsɜːneɪm/", "pos": "noun" },
+    { "id": "first-name", "en": "a first name", "fr": "un prénom", "pos": "noun" },
+    { "id": "double-letter", "en": "double…", "fr": "deux fois la même lettre (double L = LL)", "pos": "phrase", "example": { "en": "Double L, E.", "fr": "Deux L, E." } },
+    { "id": "at-sign", "en": "at", "fr": "arobase (@)", "pos": "other", "example": { "en": "julie at example dot com", "fr": "julie arobase example point com" } },
+    { "id": "dot", "en": "dot", "fr": "point (dans une adresse)", "pos": "other" }
+  ],
+  "dialogue": {
+    "title": "Une inscription au club de sport",
+    "context": "Bastien s'inscrit dans une salle de sport à Dublin. La réceptionniste remplit sa fiche.",
+    "speakers": [
+      { "id": "receptionist", "name": "Receptionist", "voice": "female" },
+      { "id": "bastien", "name": "Bastien", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "receptionist", "en": "What's your first name, please?", "fr": "Quel est votre prénom, s'il vous plaît ?" },
+      { "speaker": "bastien", "en": "Bastien.", "fr": "Bastien." },
+      { "speaker": "receptionist", "en": "How do you spell that?", "fr": "Comment ça s'écrit ?" },
+      { "speaker": "bastien", "en": "B, A, S, T, I, E, N.", "fr": "B, A, S, T, I, E, N.", "note": "Écoutez bien : le A anglais se dit « éï », le I se dit « aï » et le E se dit « ii »." },
+      { "speaker": "receptionist", "en": "Thank you. And your surname?", "fr": "Merci. Et votre nom de famille ?" },
+      { "speaker": "bastien", "en": "Girard. G, I, R, A, R, D.", "fr": "Girard. G, I, R, A, R, D." },
+      { "speaker": "receptionist", "en": "And your email address?", "fr": "Et votre adresse e-mail ?" },
+      { "speaker": "bastien", "en": "bastien dot girard at example dot com.", "fr": "bastien point girard arobase example point com." }
+    ]
+  },
+  "grammar": {
+    "title": "Les lettres qui piègent les francophones",
+    "explanation": "Plusieurs lettres anglaises ressemblent à d'**autres** lettres françaises. C'est la source d'erreurs la plus courante :\n- **A** se dit « éï » (comme dans *day*).\n- **E** se dit « ii » : un francophone l'entend comme un I !\n- **I** se dit « aï » (comme dans *my*).\n- **G** se dit « dji » et **J** se dit « djéï » : les deux sont inversés par rapport au français.\n- **R** se dit « aar ».\n- **U** se dit « you », **W** se dit « double you », **Y** se dit « ouaï ».\n- **Z** se dit « zed » au Royaume-Uni et « zii » aux États-Unis.\n\nPour deux lettres identiques qui se suivent, on dit **double** : *Anne* → *A, double N, E*.",
+    "examples": [
+      { "en": "Emma: E, double M, A.", "fr": "Emma : E, deux M, A." },
+      { "en": "Jules: J, U, L, E, S.", "fr": "Jules : J, U, L, E, S." },
+      { "en": "Could you spell your surname, please?", "fr": "Pourriez-vous épeler votre nom de famille, s'il vous plaît ?" }
+    ],
+    "pitfalls": [
+      "Quand un anglophone dit « ii », il veut dire E, pas I.",
+      "G et J sont inversés : G = « dji », J = « djéï ».",
+      "On dit « double S » plutôt que « S, S »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "qcm-lettre-e",
+      "type": "mcq",
+      "prompt": "Vous entendez « ii ». Quelle lettre est-ce ?",
+      "choices": [
+        { "text": "E", "correct": true },
+        { "text": "I", "correct": false, "feedback": "Le I anglais se dit « aï »." },
+        { "text": "Y", "correct": false, "feedback": "Le Y se dit « ouaï »." }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "qcm-lettre-g",
+      "type": "mcq",
+      "prompt": "Vous entendez « dji ». Quelle lettre est-ce ?",
+      "choices": [
+        { "text": "G", "correct": true },
+        { "text": "J", "correct": false, "feedback": "Le J se dit « djéï »." },
+        { "text": "Z", "correct": false }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "associer-lettres",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "A", "fr": "« éï »" },
+        { "en": "I", "fr": "« aï »" },
+        { "en": "R", "fr": "« aar »" },
+        { "en": "W", "fr": "« double you »" },
+        { "en": "Y", "fr": "« ouaï »" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "dictee-nom",
+      "type": "dictation",
+      "instruction": "Écoutez le nom épelé, puis écrivez le mot (sans virgules).",
+      "text": "H, A, R, R, Y. Harry.",
+      "answers": ["Harry", "H A R R Y Harry", "HARRY Harry"],
+      "showWordCount": false,
+      "skills": ["listening"]
+    },
+    {
+      "id": "trous-epeler",
+      "type": "gap_fill",
+      "text": "How do you ___ that? — Anne: A, ___ N, E.",
+      "gaps": [
+        { "answers": ["spell"] },
+        { "answers": ["double"], "options": ["double", "two", "twice"] }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "traduire-epeler",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Pouvez-vous épeler votre nom de famille, s'il vous plaît ?",
+      "answers": ["Can you spell your surname, please?", "Could you spell your [surname|last name|family name](, please)?", "Can you spell your [last name|family name](, please)?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-alphabet",
+      "type": "pronunciation",
+      "text": "A, E, I, O, U",
+      "translation": "Les cinq voyelles",
+      "passScore": 60,
+      "tips": ["A = « éï », E = « ii », I = « aï », O = « ôou », U = « you »."],
+      "fallback": "self-assess",
+      "skills": ["speaking"]
+    },
+    {
+      "id": "shadowing-email",
+      "type": "shadowing",
+      "lines": [
+        { "en": "My name is Julie Martin.", "fr": "Je m'appelle Julie Martin." },
+        { "en": "That's J, U, L, I, E.", "fr": "Ça s'écrit J, U, L, I, E.", "focus": "J = « djéï », I = « aï », E = « ii »." },
+        { "en": "My email is julie at example dot com.", "fr": "Mon e-mail est julie arobase example point com." }
+      ],
+      "skills": ["speaking", "listening"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "A = « éï », E = « ii », I = « aï » : ne pas les confondre.",
+      "G = « dji », J = « djéï ».",
+      "Deux lettres identiques : « double » (double L).",
+      "@ = « at », . = « dot »."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm-j",
+        "type": "mcq",
+        "prompt": "Comment se prononce la lettre J en anglais ?",
+        "choices": [
+          { "text": "« djéï »", "correct": true },
+          { "text": "« dji »", "correct": false },
+          { "text": "« ji »", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-dictee",
+        "type": "dictation",
+        "text": "Spell it: B, E, N. Ben.",
+        "answers": ["Ben", "B E N Ben", "Spell it B E N Ben"],
+        "showWordCount": false
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "My email is tom ___ example ___ com.",
+        "gaps": [
+          { "answers": ["at"] },
+          { "answers": ["dot"] }
+        ]
+      }
+    ]
+  }
+}

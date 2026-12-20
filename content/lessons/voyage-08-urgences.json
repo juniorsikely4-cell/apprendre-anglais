@@ -1,0 +1,200 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-08-urgences",
+  "module": "voyage",
+  "order": 8,
+  "level": "A2",
+  "title": "Santé et urgences en voyage",
+  "titleEn": "Health and emergencies abroad",
+  "duration": 22,
+  "objectives": [
+    "Décrire un problème de santé simple à un pharmacien ou un médecin",
+    "Appeler les secours et donner les informations essentielles",
+    "Signaler un vol ou une perte (passeport, téléphone)",
+    "Utiliser « I've lost… », « I need… » et « My … hurts »"
+  ],
+  "vocabulary": [
+    { "id": "help", "en": "Help!", "fr": "Au secours !", "pos": "phrase" },
+    { "id": "emergency", "en": "an emergency", "fr": "une urgence", "ipa": "/ɪˈmɜːdʒənsi/", "pos": "noun", "example": { "en": "It's an emergency!", "fr": "C'est une urgence !" } },
+    { "id": "ambulance", "en": "an ambulance", "fr": "une ambulance", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F691.svg", "alt": "une ambulance", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "hospital", "en": "a hospital", "fr": "un hôpital", "ipa": "/ˈhɒspɪtəl/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F3E5.svg", "alt": "un hôpital", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "pharmacy", "en": "a pharmacy / a chemist's", "fr": "une pharmacie", "pos": "noun", "example": { "en": "Is there a chemist's near here?", "fr": "Y a-t-il une pharmacie près d'ici ?" } },
+    { "id": "medicine", "en": "medicine", "fr": "un médicament, des médicaments", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F48A.svg", "alt": "une gélule", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "headache", "en": "a headache", "fr": "un mal de tête", "ipa": "/ˈhedeɪk/", "pos": "noun", "example": { "en": "I've got a headache.", "fr": "J'ai mal à la tête." } },
+    { "id": "temperature", "en": "a temperature / a fever", "fr": "de la fièvre", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F321.svg", "alt": "un thermomètre", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "hurt", "en": "to hurt", "fr": "faire mal", "pos": "verb", "example": { "en": "My back hurts.", "fr": "J'ai mal au dos." } },
+    { "id": "sick", "en": "to feel sick", "fr": "avoir la nausée", "pos": "phrase", "variant": "UK" },
+    { "id": "lost", "en": "I've lost…", "fr": "J'ai perdu…", "pos": "phrase", "example": { "en": "I've lost my passport.", "fr": "J'ai perdu mon passeport." } },
+    { "id": "stolen", "en": "stolen", "fr": "volé", "ipa": "/ˈstəʊlən/", "pos": "adjective", "example": { "en": "My phone has been stolen.", "fr": "On m'a volé mon téléphone." } },
+    { "id": "police-station", "en": "a police station", "fr": "un commissariat", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F46E.svg", "alt": "un policier", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "embassy", "en": "an embassy", "fr": "une ambassade", "pos": "noun" },
+    { "id": "insurance", "en": "insurance", "fr": "une assurance", "ipa": "/ɪnˈʃʊərəns/", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "À la pharmacie, à Liverpool",
+    "context": "Antoine a mal à la tête et de la fièvre depuis hier. Il entre dans une pharmacie.",
+    "speakers": [
+      { "id": "pharmacist", "name": "Pharmacist", "voice": "female", "accent": "en-GB" },
+      { "id": "antoine", "name": "Antoine", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "pharmacist", "en": "Hello, what can I do for you?", "fr": "Bonjour, que puis-je faire pour vous ?" },
+      { "speaker": "antoine", "en": "I don't feel well. I've got a headache and a temperature.", "fr": "Je ne me sens pas bien. J'ai mal à la tête et de la fièvre." },
+      { "speaker": "pharmacist", "en": "How long have you had it?", "fr": "Depuis combien de temps ?" },
+      { "speaker": "antoine", "en": "Since yesterday. My throat hurts too.", "fr": "Depuis hier. J'ai mal à la gorge aussi." },
+      { "speaker": "pharmacist", "en": "Are you allergic to anything?", "fr": "Êtes-vous allergique à quelque chose ?" },
+      { "speaker": "antoine", "en": "No, I'm not.", "fr": "Non." },
+      { "speaker": "pharmacist", "en": "Take one of these tablets every six hours. If you don't feel better in three days, see a doctor.", "fr": "Prenez un de ces comprimés toutes les six heures. Si ça ne va pas mieux dans trois jours, consultez un médecin.", "note": "En Europe, gardez votre carte européenne d'assurance maladie. Ailleurs, vérifiez votre assurance voyage avant de partir." },
+      { "speaker": "antoine", "en": "Thank you. How much is it?", "fr": "Merci. Combien est-ce ?" }
+    ]
+  },
+  "grammar": {
+    "title": "Dire où on a mal, et « I've lost » (le present perfect, en expression)",
+    "explanation": "**Avoir mal** se dit de plusieurs façons :\n- **I've got a…ache** pour quelques parties du corps : *a headache* (tête), *a stomach ache* (ventre), *a toothache* (dents), *a backache* (dos).\n- **My + partie du corps + hurts** : *My leg hurts.* *My eyes hurt.* (pluriel : pas de -s).\n- **I've got a sore throat** : j'ai mal à la gorge.\n\n**I've lost…** (j'ai perdu) est au **present perfect** (*have + participe passé*). On l'emploie pour un événement passé dont la conséquence est **présente** : je n'ai plus mon passeport maintenant. Retenez-le comme une expression : *I've lost my wallet.* *My bag has been stolen.*\n\n**I need…** (j'ai besoin de…) : *I need a doctor.* *I need to call my embassy.*\n\n**Numéros d'urgence** : **112** fonctionne dans toute l'Europe, **999** au Royaume-Uni, **911** aux États-Unis et au Canada.",
+    "examples": [
+      { "en": "I've got a stomach ache.", "fr": "J'ai mal au ventre." },
+      { "en": "I've lost my phone. Can I use yours?", "fr": "J'ai perdu mon téléphone. Je peux utiliser le vôtre ?" },
+      { "en": "I need an ambulance at 12 High Street.", "fr": "J'ai besoin d'une ambulance au 12 High Street." }
+    ],
+    "pitfalls": [
+      "« J'ai mal à la tête » = « I've got a headache », pas « I have bad at the head ».",
+      "« un médicament » = « a medicine » ou « some medicine » ; « drugs » désigne surtout la drogue.",
+      "Au Royaume-Uni, la pharmacie s'appelle souvent « the chemist's »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-urgences",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "an ambulance", "image": { "src": "images/vocab/openmoji/1F691.svg", "alt": "une ambulance" } },
+        { "en": "a hospital", "image": { "src": "images/vocab/openmoji/1F3E5.svg", "alt": "un hôpital" } },
+        { "en": "medicine", "image": { "src": "images/vocab/openmoji/1F48A.svg", "alt": "une gélule" } },
+        { "en": "a police officer", "image": { "src": "images/vocab/openmoji/1F46E.svg", "alt": "un policier" } },
+        { "en": "a thermometer", "image": { "src": "images/vocab/openmoji/1F321.svg", "alt": "un thermomètre" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "qcm-mal-tete",
+      "type": "mcq",
+      "prompt": "« J'ai mal à la tête. »",
+      "choices": [
+        { "text": "I've got a headache.", "correct": true },
+        { "text": "I have bad to the head.", "correct": false, "feedback": "Calque du français, incompréhensible en anglais." },
+        { "text": "My head is bad.", "correct": false, "feedback": "On dirait plutôt « My head hurts »." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-hurt",
+      "type": "gap_fill",
+      "text": "My back ___. My feet ___. I've got a sore ___.",
+      "gaps": [
+        { "answers": ["hurts"], "options": ["hurt", "hurts"] },
+        { "answers": ["hurt"], "options": ["hurt", "hurts"] },
+        { "answers": ["throat"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ecoute-appel",
+      "type": "comprehension",
+      "mode": "listening",
+      "text": "Emergency, which service? — Ambulance, please. A man has fallen in the street. He can't stand up and his leg is bleeding. — Where are you? — Outside the train station, on Lime Street. — Is he conscious? — Yes, he is. — OK, an ambulance is on its way.",
+      "glossary": [ { "en": "fallen", "fr": "tombé" }, { "en": "bleeding", "fr": "qui saigne" }, { "en": "conscious", "fr": "conscient" }, { "en": "on its way", "fr": "en route" } ],
+      "questions": [
+        { "kind": "mcq", "prompt": "Quel service est demandé ?", "choices": [ { "text": "Une ambulance", "correct": true }, { "text": "La police", "correct": false }, { "text": "Les pompiers", "correct": false } ] },
+        { "kind": "true_false", "statement": "L'homme est inconscient.", "answer": false, "justification": "« Is he conscious? — Yes, he is »." },
+        { "kind": "short", "prompt": "Where are they? (devant quel bâtiment ?)", "answers": ["outside the train station", "the train station", "the station", "train station"] }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "ordre-perdu",
+      "type": "word_order",
+      "words": ["I've", "lost", "my", "passport"],
+      "distractors": ["losed"],
+      "translation": "J'ai perdu mon passeport.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-vol",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "On m'a volé mon sac. Où est le commissariat ?",
+      "answers": ["My bag has been stolen. Where is the police station?", "Someone has stolen my bag. Where's the police station?", "My bag was stolen. Where is the police station?", "Someone stole my bag. Where is the police station?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "dictee-adresse-urgence",
+      "type": "dictation",
+      "text": "I need an ambulance at 15 Church Street, please.",
+      "answers": ["I need an ambulance at 15 Church Street, please.", "I need an ambulance at fifteen Church Street, please."],
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "prononcer-urgence",
+      "type": "pronunciation",
+      "text": "I need a doctor, please. It's an emergency.",
+      "translation": "J'ai besoin d'un médecin, s'il vous plaît. C'est une urgence.",
+      "passScore": 75,
+      "tips": ["« doctor » : accent sur « DOC ».", "« emergency » : « i-MEUR-djen-si »."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-pharmacie",
+      "type": "roleplay",
+      "scenario": "Vous avez mal au ventre depuis ce matin. Vous allez à la pharmacie.",
+      "userRole": "Le patient / la patiente",
+      "npcRole": "Pharmacist",
+      "steps": [
+        { "who": "npc", "en": "Hi, can I help you?", "fr": "Bonjour, je peux vous aider ?" },
+        { "who": "user", "goal": "Dites que vous avez mal au ventre.", "answers": ["Yes, I've got a stomach ache.", "I have a stomach ache.", "My stomach hurts."], "keywords": ["[stomach|tummy|belly]"] },
+        { "who": "npc", "en": "Since when?", "fr": "Depuis quand ?" },
+        { "who": "user", "goal": "Depuis ce matin.", "answers": ["Since this morning.", "Since this morning, I think."], "keywords": ["since this morning"] },
+        { "who": "npc", "en": "Are you allergic to any medicine?", "fr": "Êtes-vous allergique à un médicament ?" },
+        { "who": "user", "goal": "Non, vous n'êtes allergique à rien.", "answers": ["No, I'm not.", "No, I'm not allergic to anything."], "keywords": ["no"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "I've got a headache / a stomach ache / a sore throat ; My leg hurts.",
+      "I've lost my passport. — My phone has been stolen.",
+      "I need a doctor / an ambulance.",
+      "Urgences : 112 (Europe), 999 (Royaume-Uni), 911 (États-Unis, Canada)."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm-numero",
+        "type": "mcq",
+        "prompt": "Quel numéro appeler en urgence à Londres ?",
+        "choices": [
+          { "text": "999 (ou 112)", "correct": true },
+          { "text": "911 seulement", "correct": false, "feedback": "911 : États-Unis et Canada." },
+          { "text": "15", "correct": false, "feedback": "Le 15 est le SAMU en France." }
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "I've ___ my wallet. I ___ to call my bank.",
+        "gaps": [
+          { "answers": ["lost"], "options": ["lost", "losed", "lose"] },
+          { "answers": ["need"], "options": ["need", "must", "have"] }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Où est la pharmacie la plus proche ?",
+        "answers": ["Where is the nearest pharmacy?", "Where's the nearest [pharmacy|chemist's|chemist|drugstore]?", "Where is the nearest [chemist's|chemist|drugstore]?"]
+      }
+    ]
+  }
+}

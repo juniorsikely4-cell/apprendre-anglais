@@ -1,0 +1,192 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-07-famille",
+  "module": "bases",
+  "order": 7,
+  "level": "A1",
+  "title": "La famille",
+  "titleEn": "Family",
+  "duration": 18,
+  "objectives": [
+    "Nommer les membres de ma famille",
+    "Utiliser les possessifs my, your, his, her, our, their",
+    "Exprimer la possession avec « 's » (Tom's sister)",
+    "Dire combien j'ai de frères, sœurs ou enfants avec « have got »"
+  ],
+  "vocabulary": [
+    { "id": "mother", "en": "a mother / mum", "fr": "une mère / maman", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F469.svg", "alt": "une femme", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "father", "en": "a father / dad", "fr": "un père / papa", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F468.svg", "alt": "un homme", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "parents", "en": "parents", "fr": "les parents (père et mère)", "ipa": "/ˈpeərənts/", "pos": "noun" },
+    { "id": "brother", "en": "a brother", "fr": "un frère", "ipa": "/ˈbrʌðə/", "pos": "noun" },
+    { "id": "sister", "en": "a sister", "fr": "une sœur", "pos": "noun" },
+    { "id": "son", "en": "a son", "fr": "un fils", "ipa": "/sʌn/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F466.svg", "alt": "un garçon", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "daughter", "en": "a daughter", "fr": "une fille (enfant)", "ipa": "/ˈdɔːtə/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F467.svg", "alt": "une fille", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "baby", "en": "a baby", "fr": "un bébé", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F476.svg", "alt": "un bébé", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "grandmother", "en": "a grandmother / grandma", "fr": "une grand-mère / mamie", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F475.svg", "alt": "une femme âgée", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "grandfather", "en": "a grandfather / grandpa", "fr": "un grand-père / papi", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F474.svg", "alt": "un homme âgé", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "husband", "en": "a husband", "fr": "un mari", "pos": "noun" },
+    { "id": "wife", "en": "a wife", "fr": "une épouse", "pos": "noun" },
+    { "id": "partner", "en": "a partner", "fr": "un(e) conjoint(e), compagnon / compagne", "pos": "noun" },
+    { "id": "children", "en": "children (one child)", "fr": "des enfants (un enfant)", "ipa": "/ˈtʃɪldrən/", "pos": "noun" },
+    { "id": "only-child", "en": "an only child", "fr": "un enfant unique", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "Une photo de famille",
+    "context": "Ryan montre une photo de famille sur son téléphone à sa collègue Camille.",
+    "speakers": [
+      { "id": "camille", "name": "Camille", "voice": "female" },
+      { "id": "ryan", "name": "Ryan", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "camille", "en": "Is this your family?", "fr": "C'est ta famille ?" },
+      { "speaker": "ryan", "en": "Yes. This is my wife, Priya, and these are our children.", "fr": "Oui. Voici ma femme, Priya, et voici nos enfants." },
+      { "speaker": "camille", "en": "How old are they?", "fr": "Quel âge ont-ils ?" },
+      { "speaker": "ryan", "en": "My son is eight and my daughter is five.", "fr": "Mon fils a huit ans et ma fille cinq ans." },
+      { "speaker": "camille", "en": "And who's this?", "fr": "Et qui est-ce ?" },
+      { "speaker": "ryan", "en": "That's my sister, Kate. Her husband is French!", "fr": "C'est ma sœur, Kate. Son mari est français !", "note": "« Her husband » : le mari DE Kate. En anglais, le possessif s'accorde avec le possesseur, pas avec l'objet possédé." },
+      { "speaker": "camille", "en": "Have you got any brothers?", "fr": "Tu as des frères ?" },
+      { "speaker": "ryan", "en": "No, I haven't. Just one sister.", "fr": "Non. Juste une sœur." }
+    ]
+  },
+  "grammar": {
+    "title": "Les possessifs et le « 's »",
+    "explanation": "**Les adjectifs possessifs** :\n- **my** (mon, ma, mes), **your** (ton, ta, tes / votre, vos)\n- **his** (son, sa, ses : à un homme), **her** (son, sa, ses : à une femme), **its** (à une chose ou un animal)\n- **our** (notre, nos), **their** (leur, leurs)\n\n**La règle d'or** : en français, « sa » s'accorde avec l'objet (*sa* sœur). En anglais, on regarde **le possesseur** : la sœur de Tom = ***his** sister* ; la sœur de Léa = ***her** sister*.\n\n**Le « 's »** remplace « de » : *la sœur de Tom* = ***Tom's** sister*. Pour un pluriel en -s, seulement l'apostrophe : *my parents' house*.\n\n**Have got** (UK) sert à dire ce qu'on a : *I've got two brothers.* Question : *Have you got…?* Négation : *I haven't got…*",
+    "examples": [
+      { "en": "Léa loves her brother.", "fr": "Léa aime son frère." },
+      { "en": "Tom and his sister live in Leeds.", "fr": "Tom et sa sœur habitent à Leeds." },
+      { "en": "This is my mum's car.", "fr": "C'est la voiture de ma mère." }
+    ],
+    "pitfalls": [
+      "« Tom et sa mère » = « Tom and his mother » (pas « her »).",
+      "« Les enfants de Paul » = « Paul's children » (pas « the children of Paul »).",
+      "« children » est déjà un pluriel : pas de « childrens »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-famille-images",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "a baby", "image": { "src": "images/vocab/openmoji/1F476.svg", "alt": "un bébé" } },
+        { "en": "a grandmother", "image": { "src": "images/vocab/openmoji/1F475.svg", "alt": "une femme âgée" } },
+        { "en": "a grandfather", "image": { "src": "images/vocab/openmoji/1F474.svg", "alt": "un homme âgé" } },
+        { "en": "a son", "image": { "src": "images/vocab/openmoji/1F466.svg", "alt": "un garçon" } },
+        { "en": "a daughter", "image": { "src": "images/vocab/openmoji/1F467.svg", "alt": "une fille" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-his-her",
+      "type": "gap_fill",
+      "instruction": "Choisissez le bon possessif.",
+      "text": "Paul lives with ___ mother. Julie loves ___ brother. My parents sold ___ car.",
+      "gaps": [
+        { "answers": ["his"], "options": ["his", "her", "their"] },
+        { "answers": ["her"], "options": ["his", "her", "their"] },
+        { "answers": ["their"], "options": ["his", "her", "their"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-genitif",
+      "type": "mcq",
+      "prompt": "« La fille de Sarah »",
+      "choices": [
+        { "text": "Sarah's daughter", "correct": true },
+        { "text": "the daughter of Sarah", "correct": false, "feedback": "Compréhensible, mais pas naturel : on préfère le « 's » pour les personnes." },
+        { "text": "Sarah daughter's", "correct": false }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ordre-have-got",
+      "type": "word_order",
+      "words": ["I've", "got", "two", "sisters", "and", "a", "brother"],
+      "translation": "J'ai deux sœurs et un frère.",
+      "alternatives": [["I've", "got", "a", "brother", "and", "two", "sisters"]],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-famille",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Mon frère et sa femme ont trois enfants.",
+      "answers": ["My brother and his wife have three children.", "My brother and his wife have got three children.", "My brother and his wife have three kids."],
+      "explanation": "« sa femme » : la femme de mon frère → **his** wife.",
+      "skills": ["translation", "grammar"]
+    },
+    {
+      "id": "lecture-famille",
+      "type": "comprehension",
+      "mode": "reading",
+      "text": "My name is Hannah. I'm thirty and I live in Cardiff with my partner, Owen. We've got one daughter, Mia. She's two. My parents live in a small village near the sea. My brother Daniel is a teacher in London. His wife, Aisha, is a doctor. They haven't got any children.",
+      "questions": [
+        { "kind": "true_false", "statement": "Hannah a deux enfants.", "answer": false, "justification": "« We've got one daughter »." },
+        { "kind": "mcq", "prompt": "Que fait Aisha ?", "choices": [ { "text": "Elle est médecin.", "correct": true }, { "text": "Elle est professeure.", "correct": false }, { "text": "Elle est infirmière.", "correct": false } ] },
+        { "kind": "short", "prompt": "What's the name of Hannah's daughter?", "answers": ["Mia", "Her name is Mia", "Her daughter is Mia"] }
+      ],
+      "skills": ["reading"]
+    },
+    {
+      "id": "prononcer-famille",
+      "type": "pronunciation",
+      "text": "This is my mother and my brother.",
+      "translation": "Voici ma mère et mon frère.",
+      "passScore": 70,
+      "tips": ["« th » de « this », « mother », « brother » : langue entre les dents, mais avec la voix (comme un « z » zézayé)."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-famille",
+      "type": "roleplay",
+      "scenario": "Une collègue anglaise vous pose des questions sur votre famille.",
+      "userRole": "Vous",
+      "npcRole": "Colleague",
+      "steps": [
+        { "who": "npc", "en": "Have you got any brothers or sisters?", "fr": "Tu as des frères et sœurs ?" },
+        { "who": "user", "goal": "Répondez (par exemple : un frère et une sœur, ou enfant unique).", "answers": ["Yes, I've got a brother and a sister.", "No, I'm an only child.", "Yes, I have [a brother|a sister|two brothers|two sisters]."], "keywords": ["[brother|sister|only child|brothers|sisters]"] },
+        { "who": "npc", "en": "And have you got children?", "fr": "Et tu as des enfants ?" },
+        { "who": "user", "goal": "Répondez (oui, avec le nombre, ou non).", "answers": ["Yes, I've got two children.", "No, I haven't.", "Yes, I have [a son|a daughter|one child|two children]."], "keywords": ["[yes|no]"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "my, your, his (à lui), her (à elle), its, our, their.",
+      "Le possessif dépend du possesseur : Tom and his sister.",
+      "« de » entre personnes = 's : Tom's car.",
+      "I've got = j'ai ; Have you got…? = as-tu… ?"
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "Emma and ___ husband live in York. Our neighbours love ___ dog.",
+        "gaps": [
+          { "answers": ["her"], "options": ["his", "her", "their"] },
+          { "answers": ["their"], "options": ["his", "her", "their"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« la maison de mes parents »",
+        "choices": [
+          { "text": "my parents' house", "correct": true },
+          { "text": "my parent's house", "correct": false, "feedback": "Un seul parent." },
+          { "text": "the house my parents", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Je suis enfant unique.",
+        "answers": ["I'm an only child."]
+      }
+    ]
+  }
+}

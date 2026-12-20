@@ -139,22 +139,6 @@
     "restartExercises": "Refaire les exercices",
     "completed": "Leçon terminée (meilleur score : {score} %)"
   },
-  "placeholder": {
-    "title": "Bientôt disponible",
-    "text": "Cette page sera construite pendant la phase {phase} du projet.",
-    "willDo": "Elle permettra de :"
-  },
-  "pages": {
-    "placement": {
-      "title": "Test de niveau",
-      "phase": "7",
-      "items": [
-        "répondre à 20 à 30 questions qui s'adaptent à vos réponses",
-        "obtenir une estimation de votre niveau (A1 à C1)",
-        "savoir par quel parcours commencer"
-      ]
-    }
-  },
   "profile": {
     "title": "Profil et réglages",
     "pseudoTitle": "Pseudo",
@@ -610,5 +594,45 @@
     "you": "vous",
     "xp": "{xp} XP",
     "rules": "Les XP sont recalculés par le serveur : réussir un exercice rapporte 10 XP (5 au second essai), terminer une leçon 30 XP, réviser une carte 2 XP. Maximum 500 XP par jour. La semaine commence le lundi."
+  },
+  "placement": {
+    "title": "Test de niveau",
+    "intro": "15 à 20 questions pour estimer votre niveau d'anglais, de A1 (débutant) à C1 (avancé), et savoir par quel parcours commencer.",
+    "rules": [
+      "Les questions s'adaptent : plus difficiles quand vous réussissez, plus faciles sinon.",
+      "Environ 10 minutes. Certaines questions sont à écouter : montez le son.",
+      "Ne devinez pas au hasard : le bouton « Je ne sais pas » donne un résultat plus juste.",
+      "Pas de correction pendant le test : le bilan s'affiche à la fin."
+    ],
+    "previous": "Votre dernier résultat : {level}, le {date}.",
+    "start": "Commencer le test",
+    "restart": "Refaire le test",
+    "progress": "Avancement du test",
+    "questionNumber": "Question {number} (sur {max} au plus)",
+    "listenFirst": "Écoutez d'abord la phrase (vous pouvez la réécouter).",
+    "listen": "Écouter la phrase",
+    "chooseOne": "Choisissez une réponse, ou cliquez sur « Je ne sais pas ».",
+    "next": "Valider",
+    "dontKnow": "Je ne sais pas",
+    "resultTitle": "Votre résultat",
+    "yourLevel": "Niveau estimé :",
+    "score": "{correct} bonne(s) réponse(s) sur {total} questions.",
+    "levels": {
+      "A1": "Débutant : vous comprenez et utilisez des expressions familières et des phrases très simples (se présenter, compter, demander quelque chose).",
+      "A2": "Élémentaire : vous vous débrouillez dans les situations courantes (voyage, achats, transports) avec des phrases simples.",
+      "B1": "Intermédiaire : vous comprenez l'essentiel d'une conversation claire et vous savez raconter, expliquer, donner votre avis simplement.",
+      "B2": "Intermédiaire avancé : vous comprenez des textes complexes et vous échangez avec aisance, y compris au travail.",
+      "C1": "Avancé : vous vous exprimez couramment et avec nuance, à l'écrit comme à l'oral, dans des contextes professionnels exigeants."
+    },
+    "recommendTitle": "Par où commencer ?",
+    "recommend": "Le parcours conseillé pour votre niveau : « {module} ».",
+    "comingSoon": "Ce parcours est encore en préparation. En attendant, consolidez vos acquis avec « {fallback} ».",
+    "goTo": "Aller au parcours « {module} »",
+    "seeAll": "Voir tous les parcours",
+    "detailTitle": "Détail par niveau",
+    "colLevel": "Niveau",
+    "colResult": "Bonnes réponses",
+    "cell": "{correct} sur {asked}",
+    "disclaimer": "Ce test donne une estimation, pas une certification officielle. Vous pouvez suivre n'importe quel parcours, quel que soit le résultat."
   }
 }

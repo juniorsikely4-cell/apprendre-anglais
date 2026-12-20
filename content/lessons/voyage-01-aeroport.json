@@ -1,0 +1,194 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-01-aeroport",
+  "module": "voyage",
+  "order": 1,
+  "level": "A1",
+  "title": "À l'aéroport : l'enregistrement",
+  "titleEn": "At the airport: checking in",
+  "duration": 18,
+  "accent": "en-GB",
+  "objectives": [
+    "Enregistrer mes bagages et choisir ma place",
+    "Comprendre ma carte d'embarquement (porte, heure d'embarquement)",
+    "Comprendre les annonces les plus courantes",
+    "Demander où se trouve un lieu avec « Where is… ? » et « Where are… ? »"
+  ],
+  "vocabulary": [
+    { "id": "flight", "en": "a flight", "fr": "un vol", "ipa": "/flaɪt/", "pos": "noun", "image": { "src": "images/vocab/openmoji/2708.svg", "alt": "un avion", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "passport", "en": "a passport", "fr": "un passeport", "ipa": "/ˈpɑːspɔːt/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F6C2.svg", "alt": "un contrôle des passeports", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "boarding-pass", "en": "a boarding pass", "fr": "une carte d'embarquement", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F3AB.svg", "alt": "un billet", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "suitcase", "en": "a suitcase", "fr": "une valise", "ipa": "/ˈsuːtkeɪs/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F9F3.svg", "alt": "une valise", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "hand-luggage", "en": "hand luggage", "fr": "un bagage à main", "pos": "noun", "variant": "UK" },
+    { "id": "carry-on", "en": "a carry-on", "fr": "un bagage à main", "pos": "noun", "variant": "US" },
+    { "id": "gate", "en": "a gate", "fr": "une porte d'embarquement", "ipa": "/ɡeɪt/", "pos": "noun", "example": { "en": "Your flight leaves from gate 23.", "fr": "Votre vol part de la porte 23." } },
+    { "id": "boarding-time", "en": "boarding time", "fr": "l'heure d'embarquement", "pos": "noun" },
+    { "id": "window-seat", "en": "a window seat", "fr": "une place côté hublot", "pos": "noun" },
+    { "id": "aisle-seat", "en": "an aisle seat", "fr": "une place côté couloir", "ipa": "/aɪl/", "pos": "noun", "example": { "en": "Can I have an aisle seat, please?", "fr": "Puis-je avoir une place côté couloir ?" } },
+    { "id": "delayed", "en": "delayed", "fr": "retardé", "ipa": "/dɪˈleɪd/", "pos": "adjective", "example": { "en": "Flight BA304 is delayed.", "fr": "Le vol BA304 est retardé." } },
+    { "id": "cancelled", "en": "cancelled", "fr": "annulé", "pos": "adjective" },
+    { "id": "departures", "en": "departures", "fr": "les départs", "pos": "noun" },
+    { "id": "arrivals", "en": "arrivals", "fr": "les arrivées", "pos": "noun" },
+    { "id": "security", "en": "security", "fr": "le contrôle de sécurité", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "Au comptoir d'enregistrement",
+    "context": "Margaux part de Londres pour Dublin. Elle se présente au comptoir de la compagnie aérienne.",
+    "speakers": [
+      { "id": "agent", "name": "Check-in agent", "voice": "male", "accent": "en-GB" },
+      { "id": "margaux", "name": "Margaux", "voice": "female" }
+    ],
+    "lines": [
+      { "speaker": "agent", "en": "Good morning. Where are you flying to today?", "fr": "Bonjour. Où allez-vous aujourd'hui ?" },
+      { "speaker": "margaux", "en": "To Dublin. Here's my passport.", "fr": "À Dublin. Voici mon passeport." },
+      { "speaker": "agent", "en": "Thank you. Are you checking in any bags?", "fr": "Merci. Vous enregistrez des bagages ?" },
+      { "speaker": "margaux", "en": "Yes, one suitcase. And I have this hand luggage.", "fr": "Oui, une valise. Et j'ai ce bagage à main." },
+      { "speaker": "agent", "en": "Would you like a window seat or an aisle seat?", "fr": "Vous préférez une place côté hublot ou côté couloir ?" },
+      { "speaker": "margaux", "en": "A window seat, please.", "fr": "Côté hublot, s'il vous plaît." },
+      { "speaker": "agent", "en": "Here's your boarding pass. Boarding time is ten fifteen, at gate twelve.", "fr": "Voici votre carte d'embarquement. L'embarquement est à 10 h 15, porte 12.", "note": "La porte d'embarquement est souvent affichée tard : surveillez les écrans « Departures »." },
+      { "speaker": "margaux", "en": "Thank you. Where is security?", "fr": "Merci. Où est le contrôle de sécurité ?" },
+      { "speaker": "agent", "en": "It's over there, on the right. Have a good flight!", "fr": "C'est là-bas, sur la droite. Bon vol !" }
+    ]
+  },
+  "grammar": {
+    "title": "« Where is… ? » / « Where are… ? » et « There is / There are »",
+    "explanation": "Pour demander où se trouve **une** chose : **Where is…?** (souvent *Where's…?*) : *Where's gate 12?*\nPour **plusieurs** choses : **Where are…?** : *Where are the toilets?*\n\nPour dire **qu'il y a** quelque chose :\n- **There is** (*there's*) + singulier : *There's a café near gate 5.*\n- **There are** + pluriel : *There are shops after security.*\n- Question : *Is there a pharmacy?* / *Are there any toilets here?*\n\nAttention, en anglais britannique, **the toilets** est souvent au pluriel : *Where are the toilets?*",
+    "examples": [
+      { "en": "Where's the check-in desk for Air France?", "fr": "Où est le comptoir d'enregistrement d'Air France ?" },
+      { "en": "Is there a cash machine in the airport?", "fr": "Y a-t-il un distributeur de billets dans l'aéroport ?" },
+      { "en": "There are two flights to Dublin today.", "fr": "Il y a deux vols pour Dublin aujourd'hui." }
+    ],
+    "pitfalls": [
+      "« Il y a » ne se traduit pas par « it has » ni « he has » : on dit « there is / there are ».",
+      "« porte » d'embarquement = « gate », pas « door ».",
+      "« baggage » et « luggage » ne prennent jamais de « s » : « two pieces of luggage », « my luggage is heavy »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-aeroport",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "a flight", "image": { "src": "images/vocab/openmoji/2708.svg", "alt": "un avion" } },
+        { "en": "a suitcase", "image": { "src": "images/vocab/openmoji/1F9F3.svg", "alt": "une valise" } },
+        { "en": "a boarding pass", "image": { "src": "images/vocab/openmoji/1F3AB.svg", "alt": "un billet" } },
+        { "en": "passport control", "image": { "src": "images/vocab/openmoji/1F6C2.svg", "alt": "un contrôle des passeports" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-where",
+      "type": "gap_fill",
+      "text": "Where ___ the toilets? Where ___ gate 12? ___ there a café here?",
+      "gaps": [
+        { "answers": ["are"], "options": ["is", "are"] },
+        { "answers": ["is"], "options": ["is", "are"] },
+        { "answers": ["Is"], "options": ["Is", "Are", "Has"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-il-y-a",
+      "type": "mcq",
+      "prompt": "« Il y a des magasins après le contrôle. »",
+      "choices": [
+        { "text": "There are shops after security.", "correct": true },
+        { "text": "It has shops after security.", "correct": false, "feedback": "Calque du français : « il y a » = « there is / there are »." },
+        { "text": "There is shops after security.", "correct": false, "feedback": "« shops » est au pluriel : « there are »." }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ecoute-annonce",
+      "type": "comprehension",
+      "mode": "listening",
+      "text": "Attention please. Flight EI 155 to Dublin is now boarding at gate twelve. Passengers with children, please come to the gate first. Flight BA 402 to Edinburgh is delayed. The new departure time is eleven forty.",
+      "glossary": [ { "en": "boarding", "fr": "en cours d'embarquement" }, { "en": "departure time", "fr": "heure de départ" } ],
+      "questions": [
+        { "kind": "short", "prompt": "Quelle est la porte du vol pour Dublin ? (un nombre)", "answers": ["12", "twelve", "gate 12", "gate twelve"] },
+        { "kind": "mcq", "prompt": "Que se passe-t-il pour le vol vers Édimbourg ?", "choices": [ { "text": "Il est retardé.", "correct": true }, { "text": "Il est annulé.", "correct": false }, { "text": "Il embarque maintenant.", "correct": false } ] },
+        { "kind": "true_false", "statement": "Les passagers avec enfants embarquent en premier.", "answer": true }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "ordre-place",
+      "type": "word_order",
+      "words": ["Can", "I", "have", "an", "aisle", "seat", "please"],
+      "distractors": ["a"],
+      "translation": "Puis-je avoir une place côté couloir, s'il vous plaît ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-bagage",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "J'ai une valise et un bagage à main.",
+      "answers": ["I have a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag].", "I've got a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag]."],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-aisle",
+      "type": "pronunciation",
+      "text": "An aisle seat, please.",
+      "translation": "Une place côté couloir, s'il vous plaît.",
+      "passScore": 70,
+      "tips": ["« aisle » se prononce « aïl » : le « s » est muet !"],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-comptoir",
+      "type": "roleplay",
+      "scenario": "Vous enregistrez votre valise pour un vol vers Édimbourg.",
+      "userRole": "Le passager / la passagère",
+      "npcRole": "Check-in agent",
+      "steps": [
+        { "who": "npc", "en": "Hello. Can I see your passport, please?", "fr": "Bonjour. Puis-je voir votre passeport ?" },
+        { "who": "user", "goal": "Donnez-le : « Bien sûr, le voici. »", "answers": ["Of course, here you are.", "Sure, here it is.", "Here you are."], "keywords": ["here"] },
+        { "who": "npc", "en": "How many bags are you checking in?", "fr": "Combien de bagages enregistrez-vous ?" },
+        { "who": "user", "goal": "Une valise.", "answers": ["One suitcase.", "Just one suitcase(, please).", "One bag."], "keywords": ["[one|a] [suitcase|bag]"] },
+        { "who": "npc", "en": "Window or aisle?", "fr": "Hublot ou couloir ?" },
+        { "who": "user", "goal": "Demandez une place côté hublot.", "answers": ["Window, please.", "A window seat, please."], "keywords": ["window"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Where is (Where's) + singulier ; Where are + pluriel.",
+      "There is / there are = il y a ; Is there…? / Are there…?",
+      "gate = porte d'embarquement ; boarding pass = carte d'embarquement.",
+      "delayed = retardé ; cancelled = annulé."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "My flight is ___ : it leaves at 11 instead of 10. ___ there a pharmacy here?",
+        "gaps": [
+          { "answers": ["delayed", "late"], "options": ["delayed", "cancelled", "boarding"] },
+          { "answers": ["Is"], "options": ["Is", "Are", "Has"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« la porte d'embarquement »",
+        "choices": [
+          { "text": "the gate", "correct": true },
+          { "text": "the door", "correct": false },
+          { "text": "the port", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Où sont les toilettes ?",
+        "answers": ["Where are the toilets?", "Where is the toilet?", "Where's the toilet?", "Where are the restrooms?", "Where is the restroom?", "Where's the bathroom?"]
+      }
+    ]
+  }
+}

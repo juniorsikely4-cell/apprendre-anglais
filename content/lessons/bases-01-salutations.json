@@ -1,0 +1,195 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-01-salutations",
+  "module": "bases",
+  "order": 1,
+  "level": "A1",
+  "title": "Dire bonjour et au revoir",
+  "titleEn": "Saying hello and goodbye",
+  "duration": 12,
+  "objectives": [
+    "Saluer quelqu'un selon le moment de la journée",
+    "Demander « Comment ça va ? » et répondre",
+    "Prendre congé poliment",
+    "Choisir entre un ton familier et un ton poli"
+  ],
+  "vocabulary": [
+    { "id": "hello", "en": "hello", "fr": "bonjour (à toute heure)", "ipa": "/həˈləʊ/", "pos": "phrase", "example": { "en": "Hello, I'm Sam.", "fr": "Bonjour, je suis Sam." } },
+    { "id": "hi", "en": "hi", "fr": "salut", "ipa": "/haɪ/", "pos": "phrase", "example": { "en": "Hi, Tom!", "fr": "Salut, Tom !" } },
+    { "id": "good-morning", "en": "good morning", "fr": "bonjour (le matin)", "pos": "phrase", "example": { "en": "Good morning, everyone.", "fr": "Bonjour à tous." } },
+    { "id": "good-afternoon", "en": "good afternoon", "fr": "bonjour (l'après-midi)", "pos": "phrase" },
+    { "id": "good-evening", "en": "good evening", "fr": "bonsoir", "pos": "phrase", "example": { "en": "Good evening, madam.", "fr": "Bonsoir, madame." } },
+    { "id": "good-night", "en": "good night", "fr": "bonne nuit (en partant le soir)", "pos": "phrase", "example": { "en": "Good night, sleep well.", "fr": "Bonne nuit, dors bien." } },
+    { "id": "goodbye", "en": "goodbye", "fr": "au revoir", "ipa": "/ɡʊdˈbaɪ/", "pos": "phrase" },
+    { "id": "bye", "en": "bye", "fr": "salut, au revoir (familier)", "pos": "phrase" },
+    { "id": "see-you-later", "en": "see you later", "fr": "à plus tard", "pos": "phrase", "example": { "en": "Bye, see you later!", "fr": "Salut, à plus tard !" } },
+    { "id": "how-are-you", "en": "How are you?", "fr": "Comment allez-vous ? / Comment vas-tu ?", "pos": "phrase" },
+    { "id": "fine-thanks", "en": "I'm fine, thanks.", "fr": "Je vais bien, merci.", "pos": "phrase" },
+    { "id": "and-you", "en": "And you?", "fr": "Et vous ? / Et toi ?", "pos": "phrase" },
+    { "id": "please", "en": "please", "fr": "s'il vous plaît / s'il te plaît", "ipa": "/pliːz/", "pos": "adverb" },
+    { "id": "thank-you", "en": "thank you", "fr": "merci", "ipa": "/ˈθæŋk juː/", "pos": "phrase", "example": { "en": "Thank you very much.", "fr": "Merci beaucoup." } }
+  ],
+  "dialogue": {
+    "title": "Au bureau, le matin",
+    "context": "Emma arrive au travail à 9 heures. Elle croise Mr Brown, son collègue, puis son ami Jack.",
+    "speakers": [
+      { "id": "emma", "name": "Emma", "voice": "female" },
+      { "id": "brown", "name": "Mr Brown", "voice": "male" },
+      { "id": "jack", "name": "Jack", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "emma", "en": "Good morning, Mr Brown.", "fr": "Bonjour, monsieur Brown.", "note": "« Mr » se prononce « mister » et s'écrit sans point en anglais britannique." },
+      { "speaker": "brown", "en": "Good morning, Emma. How are you?", "fr": "Bonjour, Emma. Comment allez-vous ?" },
+      { "speaker": "emma", "en": "I'm fine, thank you. And you?", "fr": "Je vais bien, merci. Et vous ?" },
+      { "speaker": "brown", "en": "Very well, thanks.", "fr": "Très bien, merci." },
+      { "speaker": "jack", "en": "Hi, Emma!", "fr": "Salut, Emma !" },
+      { "speaker": "emma", "en": "Hi, Jack! How are you doing?", "fr": "Salut, Jack ! Comment ça va ?", "note": "« How are you doing? » est une version plus détendue de « How are you? »." },
+      { "speaker": "jack", "en": "Not bad. See you later!", "fr": "Pas mal. À plus tard !" },
+      { "speaker": "emma", "en": "Bye!", "fr": "Salut !" }
+    ]
+  },
+  "grammar": {
+    "title": "« Hello », « Good morning » ou « Hi » ? Choisir le bon ton",
+    "explanation": "En français, « bonjour » sert toute la journée. En anglais, on a le choix :\n- **Hello** : neutre, à toute heure, avec tout le monde.\n- **Hi** : familier, entre amis ou collègues proches.\n- **Good morning** (jusqu'à midi), **good afternoon** (jusqu'à 18 h environ), **good evening** (le soir) : plus poli, au travail ou avec des inconnus.\n\n**Attention** : *good night* ne sert pas à saluer en arrivant ! On le dit seulement en partant le soir ou avant d'aller dormir.\n\nÀ *How are you?*, on répond presque toujours brièvement et positivement : *I'm fine, thanks* ou *Very well, thank you*, puis on retourne la question : *And you?*",
+    "examples": [
+      { "en": "Good afternoon, can I help you?", "fr": "Bonjour, je peux vous aider ?" },
+      { "en": "Hi! How are you?", "fr": "Salut ! Comment ça va ?" },
+      { "en": "Good night, see you tomorrow.", "fr": "Bonne nuit, à demain." }
+    ],
+    "pitfalls": [
+      "Ne pas dire « Good night » en arrivant le soir : on dit « Good evening ».",
+      "« How are you? » n'est souvent qu'une formule : inutile de raconter sa journée.",
+      "Le « h » de « hello » et de « how » se prononce (on souffle légèrement)."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "qcm-soir",
+      "type": "mcq",
+      "prompt": "Il est 20 h. Vous entrez dans un restaurant. Que dites-vous ?",
+      "choices": [
+        { "text": "Good evening.", "correct": true },
+        { "text": "Good night.", "correct": false, "feedback": "« Good night » se dit en partant, pas en arrivant." },
+        { "text": "Good morning.", "correct": false, "feedback": "« Good morning » se dit le matin, jusqu'à midi." }
+      ],
+      "explanation": "Le soir, en arrivant : **Good evening**. En partant : **Good night** ou **Goodbye**.",
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "associer-salutations",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "goodbye", "fr": "au revoir" },
+        { "en": "see you later", "fr": "à plus tard" },
+        { "en": "thank you", "fr": "merci" },
+        { "en": "please", "fr": "s'il vous plaît" },
+        { "en": "good afternoon", "fr": "bonjour (l'après-midi)" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-reponse",
+      "type": "gap_fill",
+      "instruction": "Complétez la réponse.",
+      "text": "— How are you? — I'm ___, thanks. And ___?",
+      "translation": "— Comment allez-vous ? — Je vais bien, merci. Et vous ?",
+      "gaps": [
+        { "answers": ["fine", "well", "good", "OK"] },
+        { "answers": ["you"], "options": ["you", "your", "me"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-familier",
+      "type": "mcq",
+      "prompt": "Quelle salutation est familière (entre amis) ?",
+      "choices": [
+        { "text": "Hi!", "correct": true },
+        { "text": "Good afternoon.", "correct": false, "feedback": "C'est une formule polie." },
+        { "text": "How do you do?", "correct": false, "feedback": "Très formel, et assez rare aujourd'hui." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ordre-salut",
+      "type": "word_order",
+      "words": ["I'm", "fine", "thank", "you"],
+      "translation": "Je vais bien, merci.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "dictee-bonjour",
+      "type": "dictation",
+      "text": "Good morning. How are you?",
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "traduire-merci",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Merci beaucoup. À plus tard !",
+      "answers": ["Thank you very much. See you later!", "Thanks a lot. See you later!", "Thank you so much. See you later!", "Thanks very much. See you later!"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-hello",
+      "type": "pronunciation",
+      "text": "Hello, how are you?",
+      "translation": "Bonjour, comment allez-vous ?",
+      "passScore": 70,
+      "tips": ["Soufflez légèrement le « h » de « hello » et de « how ».", "« how » rime avec « ciao »."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-collegue",
+      "type": "roleplay",
+      "scenario": "Vous arrivez au travail le matin et vous croisez votre responsable.",
+      "userRole": "Vous",
+      "npcRole": "Manager",
+      "steps": [
+        { "who": "npc", "en": "Good morning! How are you?", "fr": "Bonjour ! Comment allez-vous ?" },
+        { "who": "user", "goal": "Dites que vous allez bien, remerciez et retournez la question.", "answers": ["I'm fine, thank you. And you?", "Very well, thanks. And you?", "I'm [good|well|fine], thanks. [And you|How about you]?"], "keywords": ["[fine|well|good|ok|okay]", "[thank|thanks]", "you"] },
+        { "who": "npc", "en": "Very well, thank you. Have a nice day!", "fr": "Très bien, merci. Bonne journée !" },
+        { "who": "user", "goal": "Remerciez et dites « vous aussi ».", "answers": ["Thank you, you too!", "Thanks, you too!"], "keywords": ["[thank|thanks]", "you too"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Hello = neutre ; Hi = familier ; Good morning / afternoon / evening = poli.",
+      "Good night se dit seulement en partant le soir.",
+      "À « How are you? », répondre « I'm fine, thanks. And you? »."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm-arrivee",
+        "type": "mcq",
+        "prompt": "Il est 15 h. Vous saluez poliment une cliente.",
+        "choices": [
+          { "text": "Good afternoon.", "correct": true },
+          { "text": "Good night.", "correct": false },
+          { "text": "Bye!", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "— Goodbye! See you ___! — ___, see you!",
+        "gaps": [
+          { "answers": ["later", "tomorrow", "soon"] },
+          { "answers": ["Bye", "Goodbye"] }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Bonsoir, comment allez-vous ?",
+        "answers": ["Good evening, how are you?"]
+      }
+    ]
+  }
+}

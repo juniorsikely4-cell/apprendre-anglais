@@ -1,0 +1,190 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-02-frontiere",
+  "module": "voyage",
+  "order": 2,
+  "level": "A2",
+  "title": "Passer la frontière",
+  "titleEn": "Going through passport control",
+  "duration": 18,
+  "accent": "en-GB",
+  "objectives": [
+    "Répondre aux questions de l'agent de contrôle des passeports",
+    "Expliquer le but et la durée de mon séjour",
+    "Parler de mes projets proches avec le présent continu (I'm staying…)",
+    "Comprendre les questions de la douane sur les bagages"
+  ],
+  "vocabulary": [
+    { "id": "purpose", "en": "the purpose of your visit", "fr": "le but de votre séjour", "ipa": "/ˈpɜːpəs/", "pos": "phrase" },
+    { "id": "holiday", "en": "on holiday", "fr": "en vacances", "pos": "phrase", "variant": "UK", "example": { "en": "I'm here on holiday.", "fr": "Je suis ici en vacances." } },
+    { "id": "vacation", "en": "on vacation", "fr": "en vacances", "pos": "phrase", "variant": "US" },
+    { "id": "business-trip", "en": "a business trip", "fr": "un voyage d'affaires", "pos": "noun" },
+    { "id": "stay", "en": "to stay", "fr": "séjourner, rester", "pos": "verb", "example": { "en": "I'm staying for ten days.", "fr": "Je reste dix jours." } },
+    { "id": "how-long", "en": "How long…?", "fr": "Combien de temps… ?", "pos": "phrase", "example": { "en": "How long are you staying?", "fr": "Combien de temps restez-vous ?" } },
+    { "id": "return-ticket", "en": "a return ticket", "fr": "un billet aller-retour", "pos": "noun", "variant": "UK" },
+    { "id": "address", "en": "an address", "fr": "une adresse", "ipa": "/əˈdres/", "pos": "noun" },
+    { "id": "visa", "en": "a visa", "fr": "un visa", "pos": "noun" },
+    { "id": "customs", "en": "customs", "fr": "la douane", "pos": "noun" },
+    { "id": "anything-to-declare", "en": "Anything to declare?", "fr": "Quelque chose à déclarer ?", "pos": "phrase" },
+    { "id": "nothing-to-declare", "en": "nothing to declare", "fr": "rien à déclarer", "pos": "phrase" },
+    { "id": "relatives", "en": "relatives", "fr": "de la famille (des proches)", "pos": "noun", "example": { "en": "I'm visiting relatives.", "fr": "Je rends visite à de la famille." } },
+    { "id": "queue", "en": "a queue", "fr": "une file d'attente", "ipa": "/kjuː/", "pos": "noun", "variant": "UK" }
+  ],
+  "dialogue": {
+    "title": "Au contrôle des passeports",
+    "context": "Thomas arrive à l'aéroport de Heathrow. Il présente son passeport à l'agente de la police aux frontières.",
+    "speakers": [
+      { "id": "officer", "name": "Border officer", "voice": "female", "accent": "en-GB" },
+      { "id": "thomas", "name": "Thomas", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "officer", "en": "Good afternoon. Passport, please.", "fr": "Bonjour. Votre passeport, s'il vous plaît." },
+      { "speaker": "thomas", "en": "Here you are.", "fr": "Le voici." },
+      { "speaker": "officer", "en": "What's the purpose of your visit?", "fr": "Quel est le but de votre séjour ?" },
+      { "speaker": "thomas", "en": "I'm here on holiday. I'm visiting friends.", "fr": "Je suis en vacances. Je rends visite à des amis." },
+      { "speaker": "officer", "en": "How long are you staying in the UK?", "fr": "Combien de temps restez-vous au Royaume-Uni ?" },
+      { "speaker": "thomas", "en": "For two weeks. I'm flying back on the fifteenth.", "fr": "Deux semaines. Je rentre le 15." },
+      { "speaker": "officer", "en": "Where are you staying?", "fr": "Où logez-vous ?" },
+      { "speaker": "thomas", "en": "With my friends, in Brighton. I have the address here.", "fr": "Chez mes amis, à Brighton. J'ai l'adresse ici.", "note": "Gardez l'adresse de votre hébergement et votre billet retour à portée de main : on peut vous les demander." },
+      { "speaker": "officer", "en": "That's fine. Enjoy your stay.", "fr": "C'est bon. Bon séjour." }
+    ]
+  },
+  "grammar": {
+    "title": "Le présent continu pour un projet déjà organisé",
+    "explanation": "Le **présent continu** se forme avec **be + verbe en -ing** : *I'm staying*, *she's visiting*, *we're leaving*.\n\nIl sert à parler de ce qui se passe **en ce moment** (*I'm waiting for my bag*), mais aussi d'un **projet déjà organisé**, souvent avec une indication de temps :\n- *I'**m staying** for two weeks.* (je reste deux semaines)\n- *We'**re flying** back on Sunday.* (nous rentrons dimanche)\n- *How long **are** you **staying**?*\n\nC'est exactement le temps utilisé à la frontière. Pour dire la durée, on utilise **for** : *for ten days*, *for a month*.",
+    "examples": [
+      { "en": "I'm visiting my sister in Leeds.", "fr": "Je rends visite à ma sœur à Leeds." },
+      { "en": "We're leaving on the 3rd of August.", "fr": "Nous partons le 3 août." },
+      { "en": "Are you travelling alone?", "fr": "Voyagez-vous seul ?" }
+    ],
+    "pitfalls": [
+      "« Je reste deux semaines » = « I'm staying for two weeks » (avec « for »), pas « since ».",
+      "N'oubliez pas le verbe « be » : « I'm staying », pas « I staying ».",
+      "« visiter un ami » = « to visit a friend » ; « visiter un musée » = « to visit a museum » aussi, mais « visiter une maison à vendre » = « to view a house »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "trous-present-continu",
+      "type": "gap_fill",
+      "instruction": "Mettez le verbe au présent continu.",
+      "text": "I ___ (stay) at a hotel. We ___ (fly) back on Monday. ___ you ___ (travel) alone?",
+      "gaps": [
+        { "answers": ["'m staying", "am staying"] },
+        { "answers": ["'re flying", "are flying"] },
+        { "answers": ["Are"] },
+        { "answers": ["travelling", "traveling"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-but",
+      "type": "mcq",
+      "prompt": "« What's the purpose of your visit? » Quelle réponse convient ?",
+      "choices": [
+        { "text": "Business. I'm going to a conference.", "correct": true },
+        { "text": "For two weeks.", "correct": false, "feedback": "C'est la réponse à « How long…? »." },
+        { "text": "At the Hilton hotel.", "correct": false, "feedback": "C'est la réponse à « Where are you staying? »." }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "associer-questions",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "How long are you staying?", "fr": "Combien de temps restez-vous ?" },
+        { "en": "Where are you staying?", "fr": "Où logez-vous ?" },
+        { "en": "Are you travelling alone?", "fr": "Voyagez-vous seul ?" },
+        { "en": "Anything to declare?", "fr": "Quelque chose à déclarer ?" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ordre-sejour",
+      "type": "word_order",
+      "words": ["I'm", "staying", "for", "ten", "days"],
+      "distractors": ["since"],
+      "translation": "Je reste dix jours.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "dictee-adresse",
+      "type": "dictation",
+      "text": "I'm staying at 24 Park Road, in Brighton.",
+      "answers": ["I'm staying at 24 Park Road, in Brighton.", "I'm staying at twenty-four Park Road, in Brighton."],
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "traduire-vacances",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Je suis ici en vacances. Je rends visite à ma famille.",
+      "answers": ["I'm here on holiday. I'm visiting my family.", "I'm here on [holiday|vacation]. I'm visiting [my family|my relatives|relatives]."],
+      "skills": ["translation"]
+    },
+    {
+      "id": "shadowing-frontiere",
+      "type": "shadowing",
+      "lines": [
+        { "en": "I'm here on holiday.", "fr": "Je suis ici en vacances.", "focus": "« holiday » : accent sur la première syllabe, « HO-li-day »." },
+        { "en": "I'm staying for two weeks.", "fr": "Je reste deux semaines." },
+        { "en": "I have nothing to declare.", "fr": "Je n'ai rien à déclarer." }
+      ],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-frontiere",
+      "type": "roleplay",
+      "scenario": "Vous arrivez à New York pour un voyage d'affaires de cinq jours.",
+      "userRole": "Le voyageur / la voyageuse",
+      "npcRole": "Border officer",
+      "steps": [
+        { "who": "npc", "en": "What's the purpose of your trip?", "fr": "Quel est le but de votre voyage ?" },
+        { "who": "user", "goal": "Dites que c'est un voyage d'affaires.", "answers": ["It's a business trip.", "Business.", "I'm here on business."], "keywords": ["business"] },
+        { "who": "npc", "en": "How long are you staying?", "fr": "Combien de temps restez-vous ?" },
+        { "who": "user", "goal": "Cinq jours.", "answers": ["For five days.", "Five days.", "I'm staying for five days."], "keywords": ["[five|5] days"] },
+        { "who": "npc", "en": "And where are you staying?", "fr": "Et où logez-vous ?" },
+        { "who": "user", "goal": "Dans un hôtel près de Central Park.", "answers": ["At a hotel near Central Park.", "I'm staying at a hotel near Central Park.", "In a hotel near Central Park."], "keywords": ["hotel"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Présent continu (be + -ing) pour un projet organisé : I'm staying for a week.",
+      "Durée : for + durée (for two weeks).",
+      "on holiday (UK) / on vacation (US) ; on business.",
+      "customs = douane ; nothing to declare = rien à déclarer."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« Je reste une semaine. »",
+        "choices": [
+          { "text": "I'm staying for a week.", "correct": true },
+          { "text": "I stay since a week.", "correct": false },
+          { "text": "I staying for a week.", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "I'm here ___ holiday. I have nothing to ___.",
+        "gaps": [
+          { "answers": ["on"], "options": ["on", "in", "for"] },
+          { "answers": ["declare"] }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "en-fr",
+        "source": "How long are you staying?",
+        "answers": ["Combien de temps restez-vous ?", "Combien de temps restes-tu ?", "Vous restez combien de temps ?", "Tu restes combien de temps ?"]
+      }
+    ]
+  }
+}

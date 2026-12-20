@@ -107,6 +107,8 @@ function checkAnswerPattern(file, where, pattern) {
   if (square !== 0) error(file, `${where} : crochets [ ] mal fermés ou imbriqués dans « ${pattern} »`);
   if (round !== 0) error(file, `${where} : parenthèses ( ) mal fermées dans « ${pattern} »`);
   if (/\[[^\]]*\|\s*\]|\[\s*\|/.test(pattern)) error(file, `${where} : choix vide dans « ${pattern} »`);
+  // « twelve( years old) » collerait les mots (« twelveyears old ») : l'espace va AVANT la parenthèse.
+  if (/\w\(\s/.test(pattern)) error(file, `${where} : écrivez « mot (facultatif) » avec l'espace avant la parenthèse, dans « ${pattern} »`);
 }
 
 /** Contraste entre deux couleurs selon WCAG 2.1 (texte normal : 4,5 minimum). */
@@ -368,6 +370,35 @@ function checkRules() {
   if (!chest || !(chest.min >= 0 && chest.max >= chest.min)) error(file, 'tokens.dailyChest doit avoir min ≥ 0 et max ≥ min');
 }
 
+/** Test de niveau : content/placement/questions.json. */
+function checkPlacement() {
+  const file = 'content/placement/questions.json';
+  const path = join(ROOT, file);
+  if (!existsSync(path)) return;
+  const data = readJson(path);
+  if (!data) return;
+  if (!Array.isArray(data.questions)) {
+    error(file, 'la liste « questions » est manquante');
+    return;
+  }
+  const levels = ['A1', 'A2', 'B1', 'B2', 'C1'];
+  const ids = new Set();
+  data.questions.forEach((q, i) => {
+    const where = `questions[${i}]${q.id ? ` (${q.id})` : ''}`;
+    if (!q.id || ids.has(q.id)) error(file, `${where} : id manquant ou en double`);
+    ids.add(q.id);
+    if (!levels.includes(q.level)) error(file, `${where} : level doit être l'un de ${levels.join(', ')}`);
+    if (typeof q.prompt !== 'string' || !q.prompt) error(file, `${where} : prompt manquant`);
+    if (!Array.isArray(q.choices) || q.choices.length < 2) error(file, `${where} : il faut au moins 2 choix`);
+    else if (q.choices.filter((c) => c.correct === true).length !== 1) error(file, `${where} : il faut exactement une bonne réponse`);
+  });
+  for (const level of levels) {
+    const count = data.questions.filter((q) => q.level === level).length;
+    // L'algorithme peut poser jusqu'à 6 questions à un même niveau.
+    if (count < 6) warn(file, `seulement ${count} question(s) de niveau ${level} (6 au moins conseillées)`);
+  }
+}
+
 async function checkBadges() {
   const file = 'content/gamification/badges.json';
   const data = readJson(join(GAMIFICATION, 'badges.json'));
@@ -452,6 +483,7 @@ function checkShop() {
 checkRules();
 await checkBadges();
 checkShop();
+checkPlacement();
 
 /* ------------------------------------------------------------------ */
 /* Bilan                                                               */

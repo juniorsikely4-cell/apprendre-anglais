@@ -81,3 +81,21 @@ Tout se trouve dans `content/gamification/`, sans toucher au code :
 - Images : uniquement libres de droits, avec leur licence dans le champ `credit` et une description dans `alt` (obligatoire, pour les personnes aveugles).
 - En contribuant, vous acceptez que votre contenu soit publié sous licence **CC BY-SA 4.0** (et votre code sous licence MIT).
 - Indiquez votre pseudo GitHub dans `authors`. Une personne qui relit une leçon ajoute le sien dans `reviewedBy`.
+
+## Ajouter des questions au test de niveau
+
+Les questions sont dans [`content/placement/questions.json`](content/placement/questions.json).
+Chaque question a un `id` unique, un `level` (A1 à C1), un `prompt` et des
+`choices` avec **une seule** bonne réponse (`"correct": true`). Pour une
+question d'écoute, ajoutez `"listen": "phrase lue à voix haute"`.
+
+Le test pose au plus 20 questions et s'arrête plus tôt s'il n'y a plus de
+question disponible au niveau voulu : prévoir **au moins 6 questions par
+niveau** (plus il y en a, plus l'estimation est fiable). `npm run check:content`
+vérifie le fichier.
+
+## Réponses acceptées : attention aux espaces
+
+Dans une réponse, la partie facultative s'écrit avec l'espace **avant** la
+parenthèse : `My daughter is twelve (years old).` Écrire `twelve( years old)`
+collerait les mots ; `check:content` signale cette erreur.

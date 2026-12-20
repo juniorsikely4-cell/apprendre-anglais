@@ -1,0 +1,182 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-08-comprendre",
+  "module": "bases",
+  "order": 8,
+  "level": "A1",
+  "title": "Quand on ne comprend pas",
+  "titleEn": "When you don't understand",
+  "duration": 15,
+  "objectives": [
+    "Dire que je ne comprends pas, sans paniquer",
+    "Demander de répéter ou de parler plus lentement",
+    "Demander ce que veut dire un mot ou comment on dit quelque chose",
+    "Faire une phrase négative et une question au présent avec « do »"
+  ],
+  "vocabulary": [
+    { "id": "sorry", "en": "Sorry?", "fr": "Pardon ? (je n'ai pas entendu)", "pos": "phrase" },
+    { "id": "pardon", "en": "Pardon?", "fr": "Pardon ? (poli)", "ipa": "/ˈpɑːdən/", "pos": "phrase" },
+    { "id": "dont-understand", "en": "I don't understand.", "fr": "Je ne comprends pas.", "pos": "phrase" },
+    { "id": "could-you-repeat", "en": "Could you repeat that, please?", "fr": "Pourriez-vous répéter, s'il vous plaît ?", "pos": "phrase" },
+    { "id": "more-slowly", "en": "more slowly", "fr": "plus lentement", "pos": "adverb", "example": { "en": "Can you speak more slowly, please?", "fr": "Pouvez-vous parler plus lentement, s'il vous plaît ?" } },
+    { "id": "what-does-mean", "en": "What does … mean?", "fr": "Que veut dire… ?", "pos": "phrase", "example": { "en": "What does \"queue\" mean?", "fr": "Que veut dire « queue » ?" } },
+    { "id": "how-do-you-say", "en": "How do you say … in English?", "fr": "Comment dit-on… en anglais ?", "pos": "phrase" },
+    { "id": "dont-know", "en": "I don't know.", "fr": "Je ne sais pas.", "pos": "phrase" },
+    { "id": "a-little", "en": "a little / a bit", "fr": "un peu", "pos": "adverb", "example": { "en": "I speak a little English.", "fr": "Je parle un peu anglais." } },
+    { "id": "word", "en": "a word", "fr": "un mot", "ipa": "/wɜːd/", "pos": "noun" },
+    { "id": "write-it-down", "en": "Could you write it down?", "fr": "Pourriez-vous l'écrire ?", "pos": "phrase" },
+    { "id": "excuse-me", "en": "Excuse me", "fr": "Excusez-moi (pour interpeller)", "pos": "phrase" }
+  ],
+  "dialogue": {
+    "title": "À la pharmacie",
+    "context": "Lucas, en voyage à Glasgow, ne comprend pas bien la pharmacienne, qui parle vite avec un accent écossais.",
+    "speakers": [
+      { "id": "pharmacist", "name": "Pharmacist", "voice": "female", "accent": "en-GB" },
+      { "id": "lucas", "name": "Lucas", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "pharmacist", "en": "Take two tablets three times a day after meals, and don't drive.", "fr": "Prenez deux comprimés trois fois par jour après les repas, et ne conduisez pas." },
+      { "speaker": "lucas", "en": "Sorry, I don't understand. Could you speak more slowly, please?", "fr": "Pardon, je ne comprends pas. Pourriez-vous parler plus lentement, s'il vous plaît ?" },
+      { "speaker": "pharmacist", "en": "Of course. Two tablets. Three times a day.", "fr": "Bien sûr. Deux comprimés. Trois fois par jour." },
+      { "speaker": "lucas", "en": "What does \"tablet\" mean?", "fr": "Que veut dire « tablet » ?" },
+      { "speaker": "pharmacist", "en": "It's a pill. Like this.", "fr": "C'est une pilule. Comme ceci." },
+      { "speaker": "lucas", "en": "Ah, OK! Could you write it down, please?", "fr": "Ah, d'accord ! Pourriez-vous l'écrire, s'il vous plaît ?", "note": "Demander d'écrire est très courant et bien accepté : n'hésitez pas, surtout pour les chiffres et les noms." },
+      { "speaker": "pharmacist", "en": "Sure, no problem.", "fr": "Bien sûr, pas de problème." }
+    ]
+  },
+  "grammar": {
+    "title": "Le présent simple : négation et question avec « do »",
+    "explanation": "Avec la plupart des verbes (sauf *to be* et *can*), on a besoin de l'auxiliaire **do** pour la négation et la question.\n\n**Négation** : **don't** (= do not) + verbe : *I **don't** understand.* *We **don't** know.* Avec *he*, *she*, *it*, on utilise **doesn't** : *She **doesn't** speak French.*\n\n**Question** : **Do** + sujet + verbe : ***Do** you speak English?* Avec *he*, *she*, *it* : ***Does** he live here?*\n\n**Que veut dire… ?** se construit aussi avec *does* : *What **does** this word mean?*\n\nAttention : après *doesn't* ou *does*, le verbe perd son **-s** : *She doesn't speak* (et non ~~doesn't speaks~~).",
+    "examples": [
+      { "en": "Do you speak French?", "fr": "Parlez-vous français ?" },
+      { "en": "I don't know the answer.", "fr": "Je ne connais pas la réponse." },
+      { "en": "What does \"cheap\" mean?", "fr": "Que veut dire « cheap » ?" }
+    ],
+    "pitfalls": [
+      "« I not understand » est faux : il faut « I don't understand ».",
+      "« Sorry? » avec une intonation montante = « pardon, je n'ai pas entendu ».",
+      "Ne dites pas « Repeat! » seul : c'est un ordre. Dites « Could you repeat that, please? »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "qcm-repeter",
+      "type": "mcq",
+      "prompt": "Vous n'avez pas entendu ce qu'on vous a dit. Que dites-vous ?",
+      "choices": [
+        { "text": "Sorry, could you repeat that, please?", "correct": true },
+        { "text": "Repeat!", "correct": false, "feedback": "C'est un ordre : impoli." },
+        { "text": "I not understand.", "correct": false, "feedback": "Il manque « don't » : I don't understand." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-do",
+      "type": "gap_fill",
+      "instruction": "Complétez avec do, don't, does ou doesn't.",
+      "text": "I ___ understand. ___ you speak French? What ___ this word mean? She ___ speak English.",
+      "gaps": [
+        { "answers": ["don't", "do not"], "options": ["don't", "doesn't", "do"] },
+        { "answers": ["Do"], "options": ["Do", "Does", "Are"] },
+        { "answers": ["does"], "options": ["do", "does", "is"] },
+        { "answers": ["doesn't", "does not"], "options": ["don't", "doesn't", "isn't"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ordre-lentement",
+      "type": "word_order",
+      "words": ["Can", "you", "speak", "more", "slowly", "please"],
+      "translation": "Pouvez-vous parler plus lentement, s'il vous plaît ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "associer-survie",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "I don't know.", "fr": "Je ne sais pas." },
+        { "en": "I don't understand.", "fr": "Je ne comprends pas." },
+        { "en": "Could you write it down?", "fr": "Pourriez-vous l'écrire ?" },
+        { "en": "a little", "fr": "un peu" },
+        { "en": "Excuse me", "fr": "Excusez-moi" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "traduire-comment-dit-on",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Comment dit-on « fourchette » en anglais ?",
+      "answers": ["How do you say \"fourchette\" in English?", "How do you say fourchette in English?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "dictee-parler",
+      "type": "dictation",
+      "text": "I speak a little English.",
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "shadowing-survie",
+      "type": "shadowing",
+      "lines": [
+        { "en": "Sorry, I don't understand.", "fr": "Pardon, je ne comprends pas." },
+        { "en": "Could you repeat that, please?", "fr": "Pourriez-vous répéter, s'il vous plaît ?", "focus": "Faites monter la voix à la fin : c'est une question polie." },
+        { "en": "Can you speak more slowly?", "fr": "Pouvez-vous parler plus lentement ?" }
+      ],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-guichet",
+      "type": "roleplay",
+      "scenario": "Au guichet d'une gare, l'employé parle très vite.",
+      "userRole": "Vous",
+      "npcRole": "Ticket officer",
+      "steps": [
+        { "who": "npc", "en": "That's platform nine, change at Crewe, the train's in twelve minutes.", "fr": "C'est le quai 9, changement à Crewe, le train part dans douze minutes." },
+        { "who": "user", "goal": "Dites que vous ne comprenez pas et demandez de parler plus lentement.", "answers": ["Sorry, I don't understand. Could you speak more slowly, please?", "Sorry, can you speak more slowly(, please)?"], "keywords": ["[don't understand|do not understand|sorry|pardon]", "[slowly|repeat]"] },
+        { "who": "npc", "en": "Of course. Platform nine.", "fr": "Bien sûr. Quai 9." },
+        { "who": "user", "goal": "Demandez-lui d'écrire l'information.", "answers": ["Could you write it down, please?", "Can you write it down(, please)?"], "keywords": ["write"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Sorry? / Pardon? pour faire répéter.",
+      "I don't understand. Could you speak more slowly / write it down, please?",
+      "What does … mean? — How do you say … in English?",
+      "Négation : don't / doesn't + verbe ; question : Do / Does + sujet + verbe."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "What ___ \"queue\" mean? I ___ know.",
+        "gaps": [
+          { "answers": ["does"], "options": ["do", "does", "is"] },
+          { "answers": ["don't", "do not"], "options": ["don't", "doesn't", "not"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« Je parle un peu anglais. »",
+        "choices": [
+          { "text": "I speak a little English.", "correct": true },
+          { "text": "I speak a few English.", "correct": false },
+          { "text": "I am speak a little English.", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Pourriez-vous répéter, s'il vous plaît ?",
+        "answers": ["Could you repeat that, please?", "Could you repeat(, please)?", "Can you repeat that(, please)?", "Could you say that again(, please)?"]
+      }
+    ]
+  }
+}

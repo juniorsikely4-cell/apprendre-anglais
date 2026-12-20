@@ -1,0 +1,204 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-02-se-presenter",
+  "module": "bases",
+  "order": 2,
+  "level": "A1",
+  "title": "Se présenter",
+  "titleEn": "Introducing yourself",
+  "duration": 15,
+  "objectives": [
+    "Dire mon nom, ma nationalité et d'où je viens",
+    "Dire où j'habite et quel est mon métier",
+    "Poser les mêmes questions à quelqu'un",
+    "Utiliser le verbe « to be » au présent (am, is, are)"
+  ],
+  "vocabulary": [
+    { "id": "my-name-is", "en": "My name is…", "fr": "Je m'appelle…", "pos": "phrase", "example": { "en": "My name is Julie.", "fr": "Je m'appelle Julie." } },
+    { "id": "whats-your-name", "en": "What's your name?", "fr": "Comment vous appelez-vous ?", "pos": "phrase" },
+    { "id": "nice-to-meet-you", "en": "Nice to meet you.", "fr": "Enchanté(e).", "pos": "phrase" },
+    { "id": "where-from", "en": "Where are you from?", "fr": "D'où venez-vous ?", "pos": "phrase" },
+    { "id": "im-from", "en": "I'm from…", "fr": "Je viens de…", "pos": "phrase", "example": { "en": "I'm from Lyon, in France.", "fr": "Je viens de Lyon, en France." } },
+    { "id": "french", "en": "French", "fr": "français(e)", "ipa": "/frentʃ/", "pos": "adjective", "example": { "en": "I'm French.", "fr": "Je suis français(e)." } },
+    { "id": "belgian", "en": "Belgian", "fr": "belge", "pos": "adjective" },
+    { "id": "swiss", "en": "Swiss", "fr": "suisse", "pos": "adjective" },
+    { "id": "canadian", "en": "Canadian", "fr": "canadien(ne)", "pos": "adjective" },
+    { "id": "i-live-in", "en": "I live in…", "fr": "J'habite à / en…", "pos": "phrase", "example": { "en": "I live in Brussels.", "fr": "J'habite à Bruxelles." } },
+    { "id": "job", "en": "a job", "fr": "un travail, un métier", "ipa": "/dʒɒb/", "pos": "noun", "example": { "en": "What's your job?", "fr": "Quel est votre métier ?" } },
+    { "id": "student", "en": "a student", "fr": "un(e) étudiant(e)", "ipa": "/ˈstjuːdənt/", "pos": "noun" },
+    { "id": "nurse", "en": "a nurse", "fr": "un(e) infirmier(ère)", "pos": "noun" },
+    { "id": "engineer", "en": "an engineer", "fr": "un(e) ingénieur(e)", "ipa": "/ˌendʒɪˈnɪə/", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "Une soirée entre voisins",
+    "context": "Karim vient d'emménager à Manchester. Il rencontre sa voisine, Olivia.",
+    "speakers": [
+      { "id": "olivia", "name": "Olivia", "voice": "female" },
+      { "id": "karim", "name": "Karim", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "olivia", "en": "Hi! I'm Olivia. I live at number 12.", "fr": "Salut ! Je suis Olivia. J'habite au numéro 12." },
+      { "speaker": "karim", "en": "Hello, Olivia. My name is Karim. Nice to meet you.", "fr": "Bonjour, Olivia. Je m'appelle Karim. Enchanté." },
+      { "speaker": "olivia", "en": "Nice to meet you too. Where are you from?", "fr": "Enchantée aussi. D'où viens-tu ?" },
+      { "speaker": "karim", "en": "I'm French. I'm from Marseille.", "fr": "Je suis français. Je viens de Marseille.", "note": "Les nationalités prennent toujours une majuscule en anglais : French, Belgian, Canadian." },
+      { "speaker": "olivia", "en": "Oh, lovely! What's your job?", "fr": "Oh, super ! Quel est ton métier ?" },
+      { "speaker": "karim", "en": "I'm an engineer. And you?", "fr": "Je suis ingénieur. Et toi ?" },
+      { "speaker": "olivia", "en": "I'm a nurse. I work at the hospital.", "fr": "Je suis infirmière. Je travaille à l'hôpital." }
+    ]
+  },
+  "grammar": {
+    "title": "Le verbe « to be » (être) au présent",
+    "explanation": "Le verbe **to be** a trois formes au présent :\n- **I am** (I'm) : je suis\n- **you are** (you're) : tu es / vous êtes\n- **he is** (he's), **she is** (she's), **it is** (it's) : il / elle est\n- **we are** (we're), **they are** (they're) : nous sommes, ils / elles sont\n\nÀ l'oral, on utilise presque toujours les **formes contractées** : *I'm*, *you're*, *she's*.\n\n**Question** : on inverse le sujet et le verbe : *You are French.* → *Are you French?*\n**Négation** : on ajoute **not** : *I'm not Swiss.* / *She isn't a student.*\n\n**Métier** : on met toujours **a** ou **an** devant : *I'm **a** nurse*, *She's **an** engineer* (*an* devant un son de voyelle).",
+    "examples": [
+      { "en": "I'm Belgian and my husband is Canadian.", "fr": "Je suis belge et mon mari est canadien." },
+      { "en": "Are you a student?", "fr": "Êtes-vous étudiant ?" },
+      { "en": "We aren't from London.", "fr": "Nous ne venons pas de Londres." }
+    ],
+    "pitfalls": [
+      "On dit « I'm a nurse » (avec « a ») et non « I'm nurse ».",
+      "« an » devant une voyelle : « an engineer », « an artist ».",
+      "Les nationalités ont une majuscule : « French », pas « french ».",
+      "On dit « I'm from France » : « from » est obligatoire pour l'origine."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "trous-to-be",
+      "type": "gap_fill",
+      "instruction": "Complétez avec am, is ou are.",
+      "text": "I ___ Karim. Olivia ___ a nurse. We ___ neighbours.",
+      "translation": "Je suis Karim. Olivia est infirmière. Nous sommes voisins.",
+      "gaps": [
+        { "answers": ["am"], "options": ["am", "is", "are"] },
+        { "answers": ["is"], "options": ["am", "is", "are"] },
+        { "answers": ["are"], "options": ["am", "is", "are"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-metier",
+      "type": "mcq",
+      "prompt": "Comment dit-on « Je suis ingénieur » ?",
+      "choices": [
+        { "text": "I'm an engineer.", "correct": true },
+        { "text": "I'm engineer.", "correct": false, "feedback": "Il faut un article devant le métier." },
+        { "text": "I'm a engineer.", "correct": false, "feedback": "Devant un son de voyelle, « a » devient « an »." },
+        { "text": "I have engineer.", "correct": false, "feedback": "On utilise le verbe « to be » (être)." }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "associer-nationalites",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "French", "fr": "français" },
+        { "en": "Belgian", "fr": "belge" },
+        { "en": "Swiss", "fr": "suisse" },
+        { "en": "Canadian", "fr": "canadien" },
+        { "en": "a student", "fr": "un étudiant" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ordre-question",
+      "type": "word_order",
+      "words": ["Where", "are", "you", "from"],
+      "distractors": ["is"],
+      "translation": "D'où venez-vous ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "trous-negation",
+      "type": "gap_fill",
+      "instruction": "Mettez à la forme négative.",
+      "text": "I'm Swiss. → I'm ___ Swiss. She's a student. → She ___ a student.",
+      "gaps": [
+        { "answers": ["not"] },
+        { "answers": ["isn't", "is not"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-presentation",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Je m'appelle Léa. Je suis française et j'habite à Paris.",
+      "answers": ["My name is Léa. I'm French and I live in Paris.", "I'm Léa. I'm French and I live in Paris.", "My name's Léa. I'm French and I live in Paris."],
+      "skills": ["translation", "writing"]
+    },
+    {
+      "id": "lecture-profil",
+      "type": "comprehension",
+      "mode": "reading",
+      "title": "Un profil sur un site d'échange linguistique",
+      "text": "Hi! My name is Sofia. I'm 24 and I'm from Montreal, in Canada. I'm a student at university. I speak French and English, and I want to learn Spanish. My brother Marco is a nurse. He lives in Toronto.",
+      "questions": [
+        { "kind": "true_false", "statement": "Sofia est canadienne.", "answer": true, "justification": "« I'm from Montreal, in Canada »." },
+        { "kind": "mcq", "prompt": "Que fait Sofia ?", "choices": [ { "text": "Elle est étudiante.", "correct": true }, { "text": "Elle est infirmière.", "correct": false }, { "text": "Elle est ingénieure.", "correct": false } ] },
+        { "kind": "short", "prompt": "Where does Marco live? (une ville)", "answers": ["Toronto", "in Toronto", "He lives in Toronto"] }
+      ],
+      "skills": ["reading"]
+    },
+    {
+      "id": "prononcer-presentation",
+      "type": "pronunciation",
+      "text": "Nice to meet you. I'm from France.",
+      "translation": "Enchanté. Je viens de France.",
+      "passScore": 70,
+      "tips": ["« meet » a un « i » long : « miiit ».", "Le « r » anglais ne roule pas et ne racle pas : la langue ne touche rien."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-rencontre",
+      "type": "roleplay",
+      "scenario": "Lors d'un stage à Londres, une collègue vient se présenter.",
+      "userRole": "Vous",
+      "npcRole": "Colleague",
+      "steps": [
+        { "who": "npc", "en": "Hi, I'm Grace. What's your name?", "fr": "Salut, je suis Grace. Comment t'appelles-tu ?" },
+        { "who": "user", "goal": "Donnez votre prénom et dites « enchanté(e) ».", "answers": ["My name is Alex. Nice to meet you.", "I'm Alex. Nice to meet you."], "keywords": ["[my name is|my name's|i'm|i am]", "nice to meet you"] },
+        { "who": "npc", "en": "Nice to meet you too. Where are you from?", "fr": "Enchantée aussi. D'où viens-tu ?" },
+        { "who": "user", "goal": "Dites que vous êtes français(e) (ou votre nationalité).", "answers": ["I'm French.", "I'm from France.", "I'm [Belgian|Swiss|Canadian]."], "keywords": ["[french|france|belgian|belgium|swiss|switzerland|canadian|canada]"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "I am (I'm), you are (you're), he / she / it is (he's, she's, it's), we / they are.",
+      "Question : Are you French? — Négation : I'm not / she isn't.",
+      "Métier avec un article : I'm a nurse, I'm an engineer.",
+      "Nationalités avec une majuscule : French, Belgian, Swiss."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "They ___ from Belgium. ___ you a student?",
+        "gaps": [
+          { "answers": ["are"], "options": ["am", "is", "are"] },
+          { "answers": ["Are"], "options": ["Am", "Is", "Are"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« Elle est infirmière. »",
+        "choices": [
+          { "text": "She's a nurse.", "correct": true },
+          { "text": "She's nurse.", "correct": false },
+          { "text": "She are a nurse.", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "D'où venez-vous ?",
+        "answers": ["Where are you from?", "Where do you come from?"]
+      }
+    ]
+  }
+}

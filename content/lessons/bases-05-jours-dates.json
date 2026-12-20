@@ -1,0 +1,186 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-05-jours-dates",
+  "module": "bases",
+  "order": 5,
+  "level": "A1",
+  "title": "Les jours, les mois et les dates",
+  "titleEn": "Days, months and dates",
+  "duration": 18,
+  "objectives": [
+    "Nommer les jours de la semaine et les mois",
+    "Dire une date avec les nombres ordinaux (first, second…)",
+    "Utiliser « on » avec les jours et les dates, « in » avec les mois",
+    "Dire et demander une date d'anniversaire"
+  ],
+  "vocabulary": [
+    { "id": "monday", "en": "Monday", "fr": "lundi", "ipa": "/ˈmʌndeɪ/", "pos": "noun" },
+    { "id": "wednesday", "en": "Wednesday", "fr": "mercredi", "ipa": "/ˈwenzdeɪ/", "pos": "noun" },
+    { "id": "thursday", "en": "Thursday", "fr": "jeudi", "ipa": "/ˈθɜːzdeɪ/", "pos": "noun" },
+    { "id": "saturday", "en": "Saturday", "fr": "samedi", "pos": "noun" },
+    { "id": "weekend", "en": "the weekend", "fr": "le week-end", "pos": "noun" },
+    { "id": "january", "en": "January", "fr": "janvier", "ipa": "/ˈdʒænjuəri/", "pos": "noun" },
+    { "id": "june", "en": "June", "fr": "juin", "pos": "noun" },
+    { "id": "july", "en": "July", "fr": "juillet", "ipa": "/dʒuˈlaɪ/", "pos": "noun" },
+    { "id": "august", "en": "August", "fr": "août", "ipa": "/ˈɔːɡəst/", "pos": "noun" },
+    { "id": "first", "en": "first (1st)", "fr": "premier (1er)", "pos": "number" },
+    { "id": "second", "en": "second (2nd)", "fr": "deuxième (2e)", "pos": "number" },
+    { "id": "third", "en": "third (3rd)", "fr": "troisième (3e)", "pos": "number" },
+    { "id": "birthday", "en": "a birthday", "fr": "un anniversaire", "pos": "noun", "example": { "en": "My birthday is on the 3rd of May.", "fr": "Mon anniversaire est le 3 mai." }, "image": { "src": "images/vocab/openmoji/1F370.svg", "alt": "une part de gâteau", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "today", "en": "today", "fr": "aujourd'hui", "pos": "adverb" },
+    { "id": "tomorrow", "en": "tomorrow", "fr": "demain", "pos": "adverb" },
+    { "id": "calendar", "en": "a calendar", "fr": "un calendrier", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F4C5.svg", "alt": "un calendrier", "credit": "OpenMoji – CC BY-SA 4.0" } }
+  ],
+  "dialogue": {
+    "title": "Organiser une fête",
+    "context": "Chloé et son ami anglais Ben préparent une fête surprise pour leur amie Amy.",
+    "speakers": [
+      { "id": "chloe", "name": "Chloé", "voice": "female" },
+      { "id": "ben", "name": "Ben", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "chloe", "en": "When is Amy's birthday?", "fr": "C'est quand, l'anniversaire d'Amy ?" },
+      { "speaker": "ben", "en": "It's on the twenty-first of June.", "fr": "C'est le 21 juin.", "note": "À l'oral britannique : « the twenty-first of June ». À l'écrit : 21 June ou 21st June." },
+      { "speaker": "chloe", "en": "What day is that?", "fr": "C'est quel jour de la semaine ?" },
+      { "speaker": "ben", "en": "It's a Thursday.", "fr": "C'est un jeudi." },
+      { "speaker": "chloe", "en": "Let's have the party on Saturday, then.", "fr": "Faisons la fête samedi, alors." },
+      { "speaker": "ben", "en": "Good idea. Saturday the twenty-third.", "fr": "Bonne idée. Samedi 23." },
+      { "speaker": "chloe", "en": "And my birthday is in August!", "fr": "Et mon anniversaire est en août !" }
+    ]
+  },
+  "grammar": {
+    "title": "Les dates : majuscules, ordinaux, « on » et « in »",
+    "explanation": "**Majuscules** : en anglais, les jours et les mois prennent **toujours** une majuscule : *Monday*, *June*.\n\n**Les ordinaux** servent à dire les dates. La plupart se forment avec **-th** (*fourth*, *tenth*, *twentieth*), sauf :\n- **1st** = first, **2nd** = second, **3rd** = third (et donc 21st, 22nd, 23rd, 31st)\n- **5th** = fifth, **12th** = twelfth\n\n**Dire une date** : *the third of May* (UK) ou *May third* (US). Attention : aux États-Unis, 03/05 veut dire **5 mars** !\n\n**Prépositions** :\n- **on** + jour ou date : *on Monday*, *on the 3rd of May*\n- **in** + mois, saison, année : *in May*, *in summer*, *in 2027*",
+    "examples": [
+      { "en": "The meeting is on Wednesday.", "fr": "La réunion est mercredi." },
+      { "en": "We go on holiday in July.", "fr": "Nous partons en vacances en juillet." },
+      { "en": "Today is the first of March.", "fr": "Aujourd'hui, c'est le 1er mars." }
+    ],
+    "pitfalls": [
+      "Majuscule obligatoire : « on Friday », « in April ».",
+      "« le lundi » (chaque lundi) = « on Mondays ».",
+      "Ne pas confondre « on » (jour, date) et « in » (mois, année)."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "trous-on-in",
+      "type": "gap_fill",
+      "instruction": "Choisissez « on » ou « in ».",
+      "text": "My birthday is ___ March. The exam is ___ Friday. We're on holiday ___ the 14th of July.",
+      "gaps": [
+        { "answers": ["in"], "options": ["on", "in"] },
+        { "answers": ["on"], "options": ["on", "in"] },
+        { "answers": ["on"], "options": ["on", "in"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "associer-jours",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "Monday", "fr": "lundi" },
+        { "en": "Tuesday", "fr": "mardi" },
+        { "en": "Wednesday", "fr": "mercredi" },
+        { "en": "Thursday", "fr": "jeudi" },
+        { "en": "Friday", "fr": "vendredi" },
+        { "en": "Sunday", "fr": "dimanche" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "qcm-ordinal",
+      "type": "mcq",
+      "prompt": "Comment écrit-on « le 22 » dans une date ?",
+      "choices": [
+        { "text": "the 22nd", "correct": true },
+        { "text": "the 22th", "correct": false, "feedback": "Comme pour 2 (second), 22 s'écrit 22nd." },
+        { "text": "the 22rd", "correct": false }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "dictee-date",
+      "type": "dictation",
+      "text": "The party is on Saturday the third of June.",
+      "answers": ["The party is on Saturday the third of June.", "The party is on Saturday the 3rd of June.", "The party is on Saturday 3rd June."],
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "ordre-anniversaire",
+      "type": "word_order",
+      "words": ["When", "is", "your", "birthday"],
+      "distractors": ["are"],
+      "translation": "Quand est ton anniversaire ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-date",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Mon anniversaire est le 1er août.",
+      "answers": ["My birthday is on the first of August.", "My birthday is on August first.", "My birthday is on the 1st of August.", "My birthday is on 1st August.", "My birthday is on August 1st.", "My birthday is the first of August."],
+      "skills": ["translation"]
+    },
+    {
+      "id": "ecoute-planning",
+      "type": "comprehension",
+      "mode": "listening",
+      "text": "Hello, this is a message for Mr Lambert. Your appointment with the dentist is on Tuesday the twelfth of October, at the surgery on King Street. If you can't come, please call us before Monday. Thank you.",
+      "glossary": [ { "en": "appointment", "fr": "rendez-vous" }, { "en": "surgery", "fr": "cabinet médical (UK)" } ],
+      "questions": [
+        { "kind": "mcq", "prompt": "Quel jour est le rendez-vous ?", "choices": [ { "text": "Mardi", "correct": true }, { "text": "Lundi", "correct": false }, { "text": "Jeudi", "correct": false } ] },
+        { "kind": "mcq", "prompt": "En quel mois ?", "choices": [ { "text": "Octobre", "correct": true }, { "text": "Août", "correct": false }, { "text": "Décembre", "correct": false } ] },
+        { "kind": "true_false", "statement": "Il faut appeler avant lundi si on ne peut pas venir.", "answer": true }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "prononcer-jours",
+      "type": "pronunciation",
+      "text": "Wednesday, Thursday, Saturday.",
+      "translation": "Mercredi, jeudi, samedi.",
+      "passScore": 70,
+      "tips": ["« Wednesday » se dit « ouènzdéï » : le premier « d » est muet.", "« Thursday » commence par le « th » soufflé."],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Jours et mois avec une majuscule.",
+      "1st, 2nd, 3rd, puis -th (4th, 5th…).",
+      "on + jour ou date ; in + mois ou année.",
+      "Date britannique : the third of May ; américaine : May third."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "See you ___ Monday! My holidays are ___ August.",
+        "gaps": [
+          { "answers": ["on"], "options": ["on", "in", "at"] },
+          { "answers": ["in"], "options": ["on", "in", "at"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« jeudi » =",
+        "choices": [
+          { "text": "Thursday", "correct": true },
+          { "text": "Tuesday", "correct": false },
+          { "text": "Wednesday", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "en-fr",
+        "source": "Today is the second of January.",
+        "answers": ["Aujourd'hui, c'est le 2 janvier.", "Aujourd'hui, c'est le deux janvier.", "Aujourd'hui, nous sommes le [2|deux] janvier.", "Aujourd'hui on est le [2|deux] janvier."]
+      }
+    ]
+  }
+}

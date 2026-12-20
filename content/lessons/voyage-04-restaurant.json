@@ -1,0 +1,194 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-04-restaurant",
+  "module": "voyage",
+  "order": 4,
+  "level": "A2",
+  "title": "Au restaurant et au café",
+  "titleEn": "At the restaurant and café",
+  "duration": 20,
+  "objectives": [
+    "Demander une table et commander un repas",
+    "Poser une question sur un plat (allergie, régime)",
+    "Demander l'addition et comprendre le pourboire",
+    "Utiliser « some » et « any » avec les noms indénombrables"
+  ],
+  "vocabulary": [
+    { "id": "table-for-two", "en": "a table for two", "fr": "une table pour deux", "pos": "phrase" },
+    { "id": "menu", "en": "the menu", "fr": "la carte (au restaurant)", "ipa": "/ˈmenjuː/", "pos": "noun" },
+    { "id": "starter", "en": "a starter", "fr": "une entrée", "pos": "noun", "variant": "UK" },
+    { "id": "main-course", "en": "a main course", "fr": "un plat principal", "pos": "noun" },
+    { "id": "dessert", "en": "a dessert", "fr": "un dessert", "ipa": "/dɪˈzɜːt/", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F370.svg", "alt": "une part de gâteau", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "bread", "en": "bread", "fr": "du pain", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F35E.svg", "alt": "du pain", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "water", "en": "tap water", "fr": "de l'eau du robinet (gratuite)", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F4A7.svg", "alt": "une goutte d'eau", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "wine", "en": "a glass of wine", "fr": "un verre de vin", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F377.svg", "alt": "un verre de vin", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "salad", "en": "a salad", "fr": "une salade (composée)", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F957.svg", "alt": "un bol de salade", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "id-like-order", "en": "I'd like…", "fr": "Je voudrais…", "pos": "phrase", "example": { "en": "I'd like the fish, please.", "fr": "Je voudrais le poisson, s'il vous plaît." } },
+    { "id": "allergic", "en": "allergic to…", "fr": "allergique à…", "ipa": "/əˈlɜːdʒɪk/", "pos": "adjective", "example": { "en": "I'm allergic to nuts.", "fr": "Je suis allergique aux fruits à coque." } },
+    { "id": "vegetarian", "en": "vegetarian", "fr": "végétarien(ne)", "pos": "adjective" },
+    { "id": "bill", "en": "the bill", "fr": "l'addition", "pos": "noun", "variant": "UK", "example": { "en": "Could we have the bill, please?", "fr": "Pourrions-nous avoir l'addition ?" } },
+    { "id": "check", "en": "the check", "fr": "l'addition", "pos": "noun", "variant": "US" },
+    { "id": "tip", "en": "a tip", "fr": "un pourboire", "pos": "noun" }
+  ],
+  "dialogue": {
+    "title": "Un dîner à Londres",
+    "context": "Sarah et son ami Hugo dînent dans un pub-restaurant de Londres.",
+    "speakers": [
+      { "id": "waiter", "name": "Waiter", "voice": "male", "accent": "en-GB" },
+      { "id": "sarah", "name": "Sarah", "voice": "female" },
+      { "id": "hugo", "name": "Hugo", "voice": "male" }
+    ],
+    "lines": [
+      { "speaker": "waiter", "en": "Good evening. A table for two?", "fr": "Bonsoir. Une table pour deux ?" },
+      { "speaker": "sarah", "en": "Yes, please. Could we sit by the window?", "fr": "Oui, s'il vous plaît. Pourrions-nous nous asseoir près de la fenêtre ?" },
+      { "speaker": "waiter", "en": "Of course. Here's the menu. Are you ready to order?", "fr": "Bien sûr. Voici la carte. Vous avez choisi ?" },
+      { "speaker": "hugo", "en": "I'd like the fish and chips, please.", "fr": "Je voudrais le fish and chips, s'il vous plaît." },
+      { "speaker": "sarah", "en": "Is there any meat in the vegetable soup? I'm vegetarian.", "fr": "Y a-t-il de la viande dans la soupe de légumes ? Je suis végétarienne." },
+      { "speaker": "waiter", "en": "No, there isn't. It's completely vegetarian.", "fr": "Non. Elle est entièrement végétarienne." },
+      { "speaker": "sarah", "en": "Great, I'll have the soup. And some tap water, please.", "fr": "Parfait, je prends la soupe. Et de l'eau du robinet, s'il vous plaît.", "note": "Au Royaume-Uni, l'eau du robinet (« tap water ») est gratuite au restaurant : il suffit de la demander." },
+      { "speaker": "hugo", "en": "Could we have the bill, please? Is service included?", "fr": "Pourrions-nous avoir l'addition ? Le service est-il compris ?" },
+      { "speaker": "waiter", "en": "There's a twelve and a half per cent service charge on the bill.", "fr": "Il y a 12,5 % de service sur l'addition.", "note": "Au Royaume-Uni, le service est souvent ajouté (10 à 12,5 %). Aux États-Unis, on laisse en général 15 à 20 % de pourboire." }
+    ]
+  },
+  "grammar": {
+    "title": "« some » et « any », dénombrables et indénombrables",
+    "explanation": "Certains noms ne se comptent pas en anglais (**indénombrables**) : *water*, *bread*, *meat*, *rice*, *information*, *advice*. Ils n'ont **pas de pluriel** et pas de *a* devant.\n\nPour dire « du, de la, des » :\n- **some** dans une phrase affirmative : *I'd like **some** bread.* / *We have **some** vegetarian dishes.*\n- **any** dans une question ou une négation : *Is there **any** meat in it?* / *There isn't **any** sugar.*\n- Exception : **some** dans une demande polie : *Could I have **some** water?*\n\nPour compter un indénombrable, on ajoute une unité : *a glass of water*, *a piece of bread*, *a cup of tea*.",
+    "examples": [
+      { "en": "Could I have some more bread, please?", "fr": "Pourrais-je avoir encore un peu de pain ?" },
+      { "en": "Are there any nuts in this cake?", "fr": "Y a-t-il des fruits à coque dans ce gâteau ?" },
+      { "en": "I don't eat any meat.", "fr": "Je ne mange pas de viande." }
+    ],
+    "pitfalls": [
+      "« des pains » au sens de « du pain » : « some bread », jamais « breads ».",
+      "« l'addition » = « the bill » (UK) / « the check » (US), pas « the addition ».",
+      "« Je voudrais » se dit « I'd like », plus poli que « I want »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-plats",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "bread", "image": { "src": "images/vocab/openmoji/1F35E.svg", "alt": "du pain" } },
+        { "en": "a glass of wine", "image": { "src": "images/vocab/openmoji/1F377.svg", "alt": "un verre de vin" } },
+        { "en": "a salad", "image": { "src": "images/vocab/openmoji/1F957.svg", "alt": "un bol de salade" } },
+        { "en": "a dessert", "image": { "src": "images/vocab/openmoji/1F370.svg", "alt": "une part de gâteau" } },
+        { "en": "a beer", "image": { "src": "images/vocab/openmoji/1F37A.svg", "alt": "une chope de bière" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-some-any",
+      "type": "gap_fill",
+      "instruction": "Choisissez « some » ou « any ».",
+      "text": "I'd like ___ water, please. Is there ___ cheese in the salad? Sorry, we haven't got ___ fish today.",
+      "gaps": [
+        { "answers": ["some"], "options": ["some", "any"] },
+        { "answers": ["any"], "options": ["some", "any"] },
+        { "answers": ["any"], "options": ["some", "any"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-addition",
+      "type": "mcq",
+      "prompt": "Vous voulez payer. Que dites-vous au serveur, à Londres ?",
+      "choices": [
+        { "text": "Could we have the bill, please?", "correct": true },
+        { "text": "Could we have the addition, please?", "correct": false, "feedback": "Faux ami : « addition » est une opération de calcul." },
+        { "text": "Give me the note.", "correct": false, "feedback": "Impoli, et « note » ne veut pas dire addition." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ordre-commande",
+      "type": "word_order",
+      "words": ["I'd", "like", "the", "chicken", "with", "a", "salad", "please"],
+      "translation": "Je voudrais le poulet avec une salade, s'il vous plaît.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "lecture-menu",
+      "type": "comprehension",
+      "mode": "reading",
+      "title": "The Red Lion – Menu",
+      "text": "STARTERS: Tomato soup (V) £5.50 – Prawn cocktail £7.00\nMAINS: Fish and chips £14.50 – Beef burger with chips £13.00 – Mushroom risotto (V) £12.00\nDESSERTS: Apple pie with custard £6.00 – Chocolate cake (contains nuts) £6.50\n(V) = vegetarian. Please tell us about any allergies.",
+      "glossary": [ { "en": "prawn", "fr": "crevette" }, { "en": "custard", "fr": "crème anglaise" }, { "en": "mushroom", "fr": "champignon" } ],
+      "questions": [
+        { "kind": "mcq", "prompt": "Quel plat principal est végétarien ?", "choices": [ { "text": "Mushroom risotto", "correct": true }, { "text": "Beef burger", "correct": false }, { "text": "Fish and chips", "correct": false } ] },
+        { "kind": "true_false", "statement": "Une personne allergique aux fruits à coque peut prendre le gâteau au chocolat.", "answer": false, "justification": "« contains nuts » : il contient des fruits à coque." },
+        { "kind": "short", "prompt": "How much is the apple pie? (en livres, ex. 4.50)", "answers": ["6.00", "6", "£6", "£6.00", "six pounds"] }
+      ],
+      "skills": ["reading"]
+    },
+    {
+      "id": "traduire-allergie",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Je suis allergique aux arachides. Y en a-t-il dans ce plat ?",
+      "answers": ["I'm allergic to peanuts. Are there any in this dish?", "I'm allergic to peanuts. Are there any peanuts in this dish?", "I'm allergic to peanuts. Is there any in this dish?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-commande",
+      "type": "pronunciation",
+      "text": "Could I have some water, please?",
+      "translation": "Pourrais-je avoir de l'eau, s'il vous plaît ?",
+      "passScore": 75,
+      "tips": ["« could » : le « l » est muet, on dit « koud ».", "« water » : à Londres « wô-te », aux États-Unis « wa-der »."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-commande",
+      "type": "roleplay",
+      "scenario": "Vous déjeunez seul(e) dans un café de Dublin.",
+      "userRole": "Le client / la cliente",
+      "npcRole": "Waitress",
+      "steps": [
+        { "who": "npc", "en": "Hi there! What can I get you?", "fr": "Bonjour ! Qu'est-ce que je vous sers ?" },
+        { "who": "user", "goal": "Commandez une soupe à la tomate et un thé.", "answers": ["I'd like a tomato soup and a tea, please.", "Could I have a tomato soup and a cup of tea, please?", "A tomato soup and a tea, please."], "keywords": ["soup", "tea"] },
+        { "who": "npc", "en": "Anything else?", "fr": "Autre chose ?" },
+        { "who": "user", "goal": "Non merci. Demandez l'addition.", "answers": ["No, thank you. Could I have the bill, please?", "No thanks. Can I have the bill(, please)?", "No, thanks. The bill, please."], "keywords": ["[bill|check]"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "I'd like… / Could I have…? pour commander poliment.",
+      "some (affirmation, demande polie) ; any (question, négation).",
+      "Indénombrables sans pluriel : bread, water, meat.",
+      "the bill (UK) / the check (US) ; tip = pourboire."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "Is there ___ sugar in this? Could I have ___ bread, please?",
+        "gaps": [
+          { "answers": ["any"], "options": ["some", "any"] },
+          { "answers": ["some"], "options": ["some", "any"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« un pourboire »",
+        "choices": [
+          { "text": "a tip", "correct": true },
+          { "text": "a drink", "correct": false },
+          { "text": "a bill", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Une table pour quatre, s'il vous plaît.",
+        "answers": ["A table for four, please.", "Could we have a table for four, please?", "Can we have a table for four(, please)?"]
+      }
+    ]
+  }
+}

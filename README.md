@@ -16,7 +16,7 @@ Site **gratuit et open source** pour apprendre l'anglais quand on parle françai
 | 4 | Voix : synthèse, reconnaissance vocale avec score, enregistrement, mode sans micro | ✅ |
 | 5 | Gamification : XP et niveaux, jetons, série avec joker, puzzles, coffre, badges, boutique | ✅ |
 | 6 | Comptes Supabase (lien magique), synchronisation, classement | ✅ |
-| 7 | Contenu : modules Bases et Voyage complets | à venir |
+| 7 | Contenu : modules Bases et Voyage complets (16 leçons), test de niveau adaptatif | ✅ |
 | 8 | Accessibilité, tests, déploiement, documentation | à venir |
 
 ## Lancer le site sur son ordinateur

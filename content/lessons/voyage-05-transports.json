@@ -1,0 +1,191 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-05-transports",
+  "module": "voyage",
+  "order": 5,
+  "level": "A2",
+  "title": "Prendre le train, le bus ou le métro",
+  "titleEn": "Taking the train, bus or underground",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Acheter un billet (aller simple ou aller-retour)",
+    "Demander l'heure de départ, le quai et la durée du trajet",
+    "Comprendre une annonce en gare",
+    "Parler des horaires avec le présent simple (The train leaves at…)"
+  ],
+  "vocabulary": [
+    { "id": "train", "en": "a train", "fr": "un train", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F686.svg", "alt": "un train", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "bus", "en": "a bus", "fr": "un bus", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F68C.svg", "alt": "un bus", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "taxi", "en": "a taxi / a cab", "fr": "un taxi", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F695.svg", "alt": "un taxi", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "underground", "en": "the underground / the Tube", "fr": "le métro (Londres)", "pos": "noun", "variant": "UK", "image": { "src": "images/vocab/openmoji/1F687.svg", "alt": "un métro", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "subway", "en": "the subway", "fr": "le métro", "pos": "noun", "variant": "US" },
+    { "id": "single-ticket", "en": "a single (ticket)", "fr": "un aller simple", "pos": "noun", "variant": "UK" },
+    { "id": "return", "en": "a return (ticket)", "fr": "un aller-retour", "pos": "noun", "variant": "UK" },
+    { "id": "round-trip", "en": "a round-trip ticket", "fr": "un aller-retour", "pos": "noun", "variant": "US" },
+    { "id": "platform", "en": "a platform", "fr": "un quai", "ipa": "/ˈplætfɔːm/", "pos": "noun", "example": { "en": "The train leaves from platform 4.", "fr": "Le train part du quai 4." } },
+    { "id": "change", "en": "to change (trains)", "fr": "changer (de train), avoir une correspondance", "pos": "verb", "example": { "en": "Change at Reading.", "fr": "Changez à Reading." } },
+    { "id": "timetable", "en": "a timetable", "fr": "des horaires, un horaire", "pos": "noun" },
+    { "id": "next", "en": "the next…", "fr": "le prochain…", "pos": "adjective" },
+    { "id": "stop", "en": "a stop", "fr": "un arrêt", "pos": "noun", "example": { "en": "Get off at the next stop.", "fr": "Descendez au prochain arrêt." } },
+    { "id": "get-off", "en": "to get off", "fr": "descendre (du bus, du train)", "pos": "verb" },
+    { "id": "get-on", "en": "to get on", "fr": "monter (dans le bus, le train)", "pos": "verb" }
+  ],
+  "dialogue": {
+    "title": "Au guichet de la gare",
+    "context": "Élodie est à la gare de Londres Paddington. Elle veut aller à Oxford pour la journée.",
+    "speakers": [
+      { "id": "clerk", "name": "Ticket clerk", "voice": "male", "accent": "en-GB" },
+      { "id": "elodie", "name": "Élodie", "voice": "female" }
+    ],
+    "lines": [
+      { "speaker": "elodie", "en": "Hello. A return ticket to Oxford, please.", "fr": "Bonjour. Un aller-retour pour Oxford, s'il vous plaît." },
+      { "speaker": "clerk", "en": "Are you coming back today?", "fr": "Vous revenez aujourd'hui ?" },
+      { "speaker": "elodie", "en": "Yes, this evening.", "fr": "Oui, ce soir." },
+      { "speaker": "clerk", "en": "Then a day return is cheaper. That's twenty-eight pounds forty.", "fr": "Alors un aller-retour à la journée est moins cher. Ça fait 28,40 livres." },
+      { "speaker": "elodie", "en": "What time does the next train leave?", "fr": "À quelle heure part le prochain train ?" },
+      { "speaker": "clerk", "en": "It leaves at ten twelve from platform nine.", "fr": "Il part à 10 h 12, quai 9." },
+      { "speaker": "elodie", "en": "Is it direct, or do I need to change?", "fr": "Il est direct, ou je dois changer ?" },
+      { "speaker": "clerk", "en": "It's direct. It takes about an hour.", "fr": "Il est direct. Le trajet dure environ une heure.", "note": "« It takes + durée » sert à dire combien de temps dure un trajet." }
+    ]
+  },
+  "grammar": {
+    "title": "Le présent simple pour les horaires, et « It takes… »",
+    "explanation": "Pour un **horaire fixe** (train, film, ouverture d'un musée), on utilise le **présent simple**, même si c'est dans le futur :\n- *The train **leaves** at 10:12.*\n- *The museum **opens** at nine.*\n\nAvec *he / she / it*, le verbe prend un **-s** : *it leave**s***, *it arrive**s***.\n\n**Question** : *What time **does** the bus **leave**?* (pas de -s après *does*).\n\n**Durée d'un trajet** : **It takes** + durée : *It takes twenty minutes.* Question : ***How long does it take** to get to the airport?*",
+    "examples": [
+      { "en": "The last bus leaves at midnight.", "fr": "Le dernier bus part à minuit." },
+      { "en": "When does the train arrive in York?", "fr": "Quand le train arrive-t-il à York ?" },
+      { "en": "It takes ten minutes on foot.", "fr": "C'est à dix minutes à pied." }
+    ],
+    "pitfalls": [
+      "N'oubliez pas le -s : « the train leaves », « the shop opens ».",
+      "« monter dans le bus » = « get on the bus » ; « descendre » = « get off ».",
+      "« un quai » = « a platform » ; « a quay » est un quai de port."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-transports",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "a train", "image": { "src": "images/vocab/openmoji/1F686.svg", "alt": "un train" } },
+        { "en": "a bus", "image": { "src": "images/vocab/openmoji/1F68C.svg", "alt": "un bus" } },
+        { "en": "a taxi", "image": { "src": "images/vocab/openmoji/1F695.svg", "alt": "un taxi" } },
+        { "en": "a bike", "image": { "src": "images/vocab/openmoji/1F6B2.svg", "alt": "un vélo" } },
+        { "en": "a ship", "image": { "src": "images/vocab/openmoji/1F6A2.svg", "alt": "un bateau" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-horaires",
+      "type": "gap_fill",
+      "text": "The train ___ (leave) at 8:15. What time ___ it arrive? It ___ about two hours.",
+      "gaps": [
+        { "answers": ["leaves"] },
+        { "answers": ["does"], "options": ["do", "does", "is"] },
+        { "answers": ["takes"], "options": ["takes", "lasts", "does"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "qcm-billet",
+      "type": "mcq",
+      "prompt": "Vous voulez un billet pour aller à Bath sans revenir. Que demandez-vous ?",
+      "choices": [
+        { "text": "A single to Bath, please.", "correct": true },
+        { "text": "A return to Bath, please.", "correct": false, "feedback": "« return » = aller-retour." },
+        { "text": "A simple to Bath, please.", "correct": false, "feedback": "Faux ami : on dit « single »." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ecoute-gare",
+      "type": "comprehension",
+      "mode": "listening",
+      "text": "The train now arriving at platform six is the eleven fifty service to Manchester Piccadilly, calling at Stockport only. This train has eight coaches. First class is at the front of the train. Please mind the gap between the train and the platform.",
+      "glossary": [ { "en": "calling at", "fr": "desservant (s'arrêtant à)" }, { "en": "coaches", "fr": "voitures (wagons)" }, { "en": "mind the gap", "fr": "attention à l'espace (entre le train et le quai)" } ],
+      "questions": [
+        { "kind": "short", "prompt": "À quel quai arrive le train ? (un nombre)", "answers": ["6", "six", "platform 6", "platform six"] },
+        { "kind": "mcq", "prompt": "Où s'arrête le train avant Manchester ?", "choices": [ { "text": "Stockport", "correct": true }, { "text": "Piccadilly", "correct": false }, { "text": "Il est direct", "correct": false } ] },
+        { "kind": "true_false", "statement": "La première classe est à l'arrière du train.", "answer": false, "justification": "« at the front » = à l'avant." }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "ordre-combien-temps",
+      "type": "word_order",
+      "words": ["How", "long", "does", "it", "take"],
+      "distractors": ["is"],
+      "translation": "Combien de temps ça prend ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-correspondance",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Est-ce que je dois changer de train ?",
+      "answers": ["Do I need to change trains?", "Do I have to change trains?", "Do I need to change?", "Do I have to change?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "dictee-bus",
+      "type": "dictation",
+      "text": "Get off at the next stop and take the number twelve bus.",
+      "answers": ["Get off at the next stop and take the number twelve bus.", "Get off at the next stop and take the number 12 bus."],
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "jeu-de-role-guichet",
+      "type": "roleplay",
+      "scenario": "Au guichet de la gare d'Édimbourg, vous achetez un billet pour Glasgow.",
+      "userRole": "Le voyageur / la voyageuse",
+      "npcRole": "Ticket clerk",
+      "steps": [
+        { "who": "npc", "en": "Next, please! Where to?", "fr": "Suivant ! Pour où ?" },
+        { "who": "user", "goal": "Demandez un aller-retour pour Glasgow.", "answers": ["A return to Glasgow, please.", "A return ticket to Glasgow, please.", "Could I have a return to Glasgow, please?"], "keywords": ["return", "glasgow"] },
+        { "who": "npc", "en": "That's fifteen pounds twenty.", "fr": "Ça fait 15,20 livres." },
+        { "who": "user", "goal": "Demandez de quel quai part le train.", "answers": ["Which platform does it leave from?", "What platform is it?", "Which platform, please?"], "keywords": ["platform"] },
+        { "who": "npc", "en": "Platform fourteen, in ten minutes.", "fr": "Quai 14, dans dix minutes." }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Horaires au présent simple : The train leaves at 8.",
+      "What time does it leave? — How long does it take?",
+      "single = aller simple ; return = aller-retour (UK).",
+      "platform = quai ; change = correspondance ; get on / get off."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "The bus ___ at 9. I get ___ at the next stop.",
+        "gaps": [
+          { "answers": ["leaves", "arrives", "comes"], "options": ["leaves", "leave", "leaving"] },
+          { "answers": ["off"], "options": ["off", "on", "out"] }
+        ]
+      },
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« le quai »",
+        "choices": [
+          { "text": "the platform", "correct": true },
+          { "text": "the quay", "correct": false },
+          { "text": "the track", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "À quelle heure part le prochain bus ?",
+        "answers": ["What time does the next bus leave?", "When does the next bus leave?", "What time is the next bus?"]
+      }
+    ]
+  }
+}

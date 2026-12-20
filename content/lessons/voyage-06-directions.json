@@ -1,0 +1,191 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-06-directions",
+  "module": "voyage",
+  "order": 6,
+  "level": "A2",
+  "title": "Demander et indiquer son chemin",
+  "titleEn": "Asking for and giving directions",
+  "duration": 20,
+  "objectives": [
+    "Interpeller poliment un passant pour demander mon chemin",
+    "Comprendre des indications (tout droit, à gauche, en face…)",
+    "Utiliser l'impératif pour donner des indications",
+    "Situer un lieu avec next to, opposite, between, on the corner"
+  ],
+  "vocabulary": [
+    { "id": "how-do-i-get", "en": "How do I get to…?", "fr": "Comment est-ce que je vais à… ?", "pos": "phrase", "example": { "en": "How do I get to the station?", "fr": "Comment est-ce que je vais à la gare ?" } },
+    { "id": "turn-left", "en": "turn left", "fr": "tournez à gauche", "pos": "phrase" },
+    { "id": "turn-right", "en": "turn right", "fr": "tournez à droite", "pos": "phrase" },
+    { "id": "straight-on", "en": "go straight on", "fr": "allez tout droit", "pos": "phrase", "variant": "UK" },
+    { "id": "straight-ahead", "en": "go straight ahead", "fr": "allez tout droit", "pos": "phrase", "variant": "US" },
+    { "id": "take-the-first", "en": "take the first street on the left", "fr": "prenez la première rue à gauche", "pos": "phrase" },
+    { "id": "traffic-lights", "en": "the traffic lights", "fr": "les feux (de circulation)", "pos": "noun" },
+    { "id": "roundabout", "en": "a roundabout", "fr": "un rond-point", "pos": "noun" },
+    { "id": "crossroads", "en": "a crossroads", "fr": "un carrefour", "pos": "noun" },
+    { "id": "next-to", "en": "next to", "fr": "à côté de", "pos": "preposition", "example": { "en": "The bank is next to the post office.", "fr": "La banque est à côté de la poste." } },
+    { "id": "opposite", "en": "opposite", "fr": "en face de", "ipa": "/ˈɒpəzɪt/", "pos": "preposition" },
+    { "id": "between", "en": "between", "fr": "entre", "pos": "preposition" },
+    { "id": "on-the-corner", "en": "on the corner", "fr": "au coin (de la rue)", "pos": "phrase" },
+    { "id": "far", "en": "far", "fr": "loin", "pos": "adjective", "example": { "en": "Is it far from here?", "fr": "C'est loin d'ici ?" } },
+    { "id": "on-foot", "en": "on foot", "fr": "à pied", "pos": "phrase" }
+  ],
+  "dialogue": {
+    "title": "Perdu à York",
+    "context": "Mathis cherche la cathédrale de York. Il demande son chemin à une passante.",
+    "speakers": [
+      { "id": "mathis", "name": "Mathis", "voice": "male" },
+      { "id": "woman", "name": "Woman", "voice": "female", "accent": "en-GB" }
+    ],
+    "lines": [
+      { "speaker": "mathis", "en": "Excuse me. How do I get to the cathedral, please?", "fr": "Excusez-moi. Comment est-ce que je vais à la cathédrale, s'il vous plaît ?" },
+      { "speaker": "woman", "en": "The Minster? It's not far. Go straight on to the traffic lights.", "fr": "La cathédrale ? Ce n'est pas loin. Allez tout droit jusqu'aux feux." },
+      { "speaker": "mathis", "en": "To the traffic lights. OK.", "fr": "Jusqu'aux feux. D'accord.", "note": "Répéter les indications est une bonne habitude : la personne peut corriger si vous avez mal compris." },
+      { "speaker": "woman", "en": "Then turn left and take the second street on the right.", "fr": "Ensuite, tournez à gauche et prenez la deuxième rue à droite." },
+      { "speaker": "woman", "en": "The cathedral is at the end of the street, opposite a big hotel.", "fr": "La cathédrale est au bout de la rue, en face d'un grand hôtel." },
+      { "speaker": "mathis", "en": "Is it far on foot?", "fr": "C'est loin à pied ?" },
+      { "speaker": "woman", "en": "No, it takes about five minutes.", "fr": "Non, environ cinq minutes." },
+      { "speaker": "mathis", "en": "Thank you very much!", "fr": "Merci beaucoup !" }
+    ]
+  },
+  "grammar": {
+    "title": "L'impératif et les prépositions de lieu",
+    "explanation": "**L'impératif** est très simple : c'est le verbe **sans sujet** : *Turn left.* *Go straight on.* *Take the bus.* À la forme négative : **Don't** + verbe : *Don't cross the bridge.*\n\nPour indiquer un chemin, l'impératif est **normal et poli** : ce n'est pas un ordre.\n\n**Situer un lieu** :\n- **next to** : à côté de — *next to the bank*\n- **opposite** : en face de — *opposite the station*\n- **between… and…** : entre… et… — *between the café and the bank*\n- **on the corner (of…)** : au coin (de…)\n- **at the end of the street** : au bout de la rue\n- **on the left / on the right** : à gauche / à droite",
+    "examples": [
+      { "en": "Cross the road and turn right.", "fr": "Traversez la rue et tournez à droite." },
+      { "en": "The pharmacy is between the bakery and the bank.", "fr": "La pharmacie est entre la boulangerie et la banque." },
+      { "en": "It's on the corner of Baker Street.", "fr": "C'est au coin de Baker Street." }
+    ],
+    "pitfalls": [
+      "« en face de » = « opposite » (sans « of ») ; « in front of » veut dire « devant ».",
+      "« à côté de » = « next to », pas « beside of ».",
+      "« tout droit » = « straight on / straight ahead », pas « all right »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-directions",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "turn left", "fr": "tournez à gauche" },
+        { "en": "go straight on", "fr": "allez tout droit" },
+        { "en": "opposite", "fr": "en face de" },
+        { "en": "next to", "fr": "à côté de" },
+        { "en": "a roundabout", "fr": "un rond-point" },
+        { "en": "the traffic lights", "fr": "les feux" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "qcm-en-face",
+      "type": "mcq",
+      "prompt": "« La banque est en face de la gare. »",
+      "choices": [
+        { "text": "The bank is opposite the station.", "correct": true },
+        { "text": "The bank is in front of the station.", "correct": false, "feedback": "« in front of » = devant." },
+        { "text": "The bank is in face of the station.", "correct": false, "feedback": "Cette expression n'existe pas." }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "trous-prepositions",
+      "type": "gap_fill",
+      "text": "The café is ___ to the cinema. The hotel is ___ the bank and the museum.",
+      "gaps": [
+        { "answers": ["next"], "options": ["next", "near", "opposite"] },
+        { "answers": ["between"], "options": ["between", "opposite", "next"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ecoute-chemin",
+      "type": "comprehension",
+      "mode": "listening",
+      "text": "The museum? Go straight on, past the church. At the roundabout, take the second exit. Then turn right. The museum is on the left, next to a little park. It's about ten minutes on foot.",
+      "glossary": [ { "en": "past the church", "fr": "après l'église (en la dépassant)" }, { "en": "exit", "fr": "sortie" } ],
+      "questions": [
+        { "kind": "mcq", "prompt": "Au rond-point, quelle sortie faut-il prendre ?", "choices": [ { "text": "La deuxième", "correct": true }, { "text": "La première", "correct": false }, { "text": "La troisième", "correct": false } ] },
+        { "kind": "mcq", "prompt": "Où est le musée ?", "choices": [ { "text": "À gauche, à côté d'un petit parc", "correct": true }, { "text": "À droite, en face de l'église", "correct": false }, { "text": "Au coin de la rue", "correct": false } ] },
+        { "kind": "true_false", "statement": "On y va en dix minutes à pied environ.", "answer": true }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "ordre-gare",
+      "type": "word_order",
+      "words": ["How", "do", "I", "get", "to", "the", "station"],
+      "distractors": ["go"],
+      "translation": "Comment est-ce que je vais à la gare ?",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "traduire-indications",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Prenez la première rue à droite, puis allez tout droit.",
+      "answers": ["Take the first street on the right, then go straight on.", "Take the first [street|road|turning] on the right, then go straight [on|ahead]."],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-chemin",
+      "type": "pronunciation",
+      "text": "Turn right at the traffic lights.",
+      "translation": "Tournez à droite aux feux.",
+      "passScore": 75,
+      "tips": ["« right » : le « gh » est muet, « raït ».", "« lights » : « laïts »."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-chemin",
+      "type": "roleplay",
+      "scenario": "Un touriste vous demande le chemin de la gare. Elle est tout droit, puis à gauche aux feux.",
+      "userRole": "Vous",
+      "npcRole": "Tourist",
+      "steps": [
+        { "who": "npc", "en": "Excuse me, how do I get to the station?", "fr": "Excusez-moi, comment est-ce que je vais à la gare ?" },
+        { "who": "user", "goal": "Dites-lui d'aller tout droit, puis de tourner à gauche aux feux.", "answers": ["Go straight on, then turn left at the traffic lights.", "Go straight ahead and turn left at the lights."], "keywords": ["straight", "left", "lights"] },
+        { "who": "npc", "en": "Is it far?", "fr": "C'est loin ?" },
+        { "who": "user", "goal": "Non, environ cinq minutes à pied.", "answers": ["No, it's about five minutes on foot.", "No, about five minutes (on foot).", "No, it takes five minutes."], "keywords": ["[five|5] minutes"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Impératif = verbe sans sujet : Turn left. Don't cross.",
+      "next to, opposite, between… and…, on the corner.",
+      "How do I get to…? — Is it far?",
+      "opposite = en face ; in front of = devant."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« Allez tout droit. »",
+        "choices": [
+          { "text": "Go straight on.", "correct": true },
+          { "text": "Go all right.", "correct": false },
+          { "text": "Go right.", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "___ left at the roundabout. The bank is ___ the post office.",
+        "gaps": [
+          { "answers": ["Turn"], "options": ["Turn", "Go", "Take"] },
+          { "answers": ["opposite", "next to"], "options": ["opposite", "in face", "between"] }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "C'est loin d'ici ?",
+        "answers": ["Is it far from here?", "Is it far?"]
+      }
+    ]
+  }
+}

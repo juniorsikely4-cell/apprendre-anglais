@@ -1,0 +1,194 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-04-nombres",
+  "module": "bases",
+  "order": 4,
+  "level": "A1",
+  "title": "Les nombres, l'âge et le téléphone",
+  "titleEn": "Numbers, age and phone numbers",
+  "duration": 18,
+  "objectives": [
+    "Compter de 0 à 100",
+    "Distinguer « thirteen » (13) de « thirty » (30)",
+    "Dire mon âge avec le verbe « to be »",
+    "Donner et comprendre un numéro de téléphone",
+    "Demander un prix simple avec « How much… ? »"
+  ],
+  "vocabulary": [
+    { "id": "zero", "en": "zero / oh", "fr": "zéro (« oh » dans un numéro de téléphone)", "pos": "number" },
+    { "id": "eleven", "en": "eleven", "fr": "onze", "ipa": "/ɪˈlevən/", "pos": "number" },
+    { "id": "twelve", "en": "twelve", "fr": "douze", "ipa": "/twelv/", "pos": "number" },
+    { "id": "thirteen", "en": "thirteen", "fr": "treize", "ipa": "/ˌθɜːˈtiːn/", "pos": "number" },
+    { "id": "thirty", "en": "thirty", "fr": "trente", "ipa": "/ˈθɜːti/", "pos": "number" },
+    { "id": "fifteen", "en": "fifteen", "fr": "quinze", "pos": "number" },
+    { "id": "fifty", "en": "fifty", "fr": "cinquante", "pos": "number" },
+    { "id": "twenty-one", "en": "twenty-one", "fr": "vingt et un", "pos": "number" },
+    { "id": "seventy", "en": "seventy", "fr": "soixante-dix", "pos": "number" },
+    { "id": "ninety", "en": "ninety", "fr": "quatre-vingt-dix", "pos": "number" },
+    { "id": "hundred", "en": "a hundred", "fr": "cent", "ipa": "/ˈhʌndrəd/", "pos": "number", "example": { "en": "a hundred and five", "fr": "cent cinq" } },
+    { "id": "years-old", "en": "… years old", "fr": "… ans (pour l'âge)", "pos": "phrase", "example": { "en": "I'm thirty-two years old.", "fr": "J'ai trente-deux ans." } },
+    { "id": "how-old", "en": "How old are you?", "fr": "Quel âge avez-vous ?", "pos": "phrase" },
+    { "id": "phone-number", "en": "a phone number", "fr": "un numéro de téléphone", "pos": "noun", "image": { "src": "images/vocab/openmoji/1F4DE.svg", "alt": "un combiné de téléphone", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "how-much", "en": "How much is it?", "fr": "Combien ça coûte ?", "pos": "phrase" }
+  ],
+  "dialogue": {
+    "title": "Inscription à un cours de langue",
+    "context": "Nadia s'inscrit à un cours du soir à Édimbourg. Le secrétaire lui pose quelques questions.",
+    "speakers": [
+      { "id": "secretary", "name": "Secretary", "voice": "male", "accent": "en-GB" },
+      { "id": "nadia", "name": "Nadia", "voice": "female" }
+    ],
+    "lines": [
+      { "speaker": "secretary", "en": "How old are you, Nadia?", "fr": "Quel âge avez-vous, Nadia ?" },
+      { "speaker": "nadia", "en": "I'm thirty-four.", "fr": "J'ai trente-quatre ans.", "note": "En anglais, on « est » son âge : « I am 34 », jamais « I have 34 »." },
+      { "speaker": "secretary", "en": "And what's your phone number?", "fr": "Et quel est votre numéro de téléphone ?" },
+      { "speaker": "nadia", "en": "It's oh seven seven, double four, five six, two nine one.", "fr": "C'est le 07 74 45 62 91.", "note": "On lit les chiffres un par un. Le 0 se dit souvent « oh », et deux chiffres identiques « double »." },
+      { "speaker": "secretary", "en": "Thank you. The course is ninety pounds.", "fr": "Merci. Le cours coûte quatre-vingt-dix livres." },
+      { "speaker": "nadia", "en": "Sorry, nineteen or ninety?", "fr": "Pardon, dix-neuf ou quatre-vingt-dix ?" },
+      { "speaker": "secretary", "en": "Ninety. Nine, zero.", "fr": "Quatre-vingt-dix. Neuf, zéro." }
+    ]
+  },
+  "grammar": {
+    "title": "Les nombres et l'âge",
+    "explanation": "**De 13 à 19**, on ajoute **-teen**, accentué : *thir**teen***, *fif**teen***. **Les dizaines** finissent par **-ty**, accentué au début : ***thir**ty*, ***fif**ty*. Écoutez bien l'accent : c'est lui qui fait la différence.\n\n**Après 20**, on relie avec un tiret : *twenty-one*, *forty-five*. Et c'est plus simple qu'en français : *seventy* (70), *eighty* (80), *ninety* (90), sans calcul !\n\n**L'âge** se dit avec le verbe **to be** : *I'm 25* ou *I'm 25 years old*. On ne dit jamais ~~I have 25 years~~.\n\n**Les numéros de téléphone** se lisent chiffre par chiffre : *07 74…* = *oh seven, seven four…*",
+    "examples": [
+      { "en": "My son is fifteen.", "fr": "Mon fils a quinze ans." },
+      { "en": "It's forty-eight euros.", "fr": "Ça fait quarante-huit euros." },
+      { "en": "Room three hundred and twelve.", "fr": "Chambre trois cent douze." }
+    ],
+    "pitfalls": [
+      "« I have 30 years » est faux : on dit « I'm 30 ».",
+      "13 (thirTEEN) et 30 (THIRty) ne se distinguent que par l'accent.",
+      "En anglais britannique, on ajoute « and » après les centaines : « two hundred and ten »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "qcm-age",
+      "type": "mcq",
+      "prompt": "Comment dit-on « J'ai 40 ans » ?",
+      "choices": [
+        { "text": "I'm forty.", "correct": true },
+        { "text": "I have forty years.", "correct": false, "feedback": "Calque du français : l'âge se dit avec « to be »." },
+        { "text": "I'm fourteen.", "correct": false, "feedback": "« fourteen » = 14." }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "associer-nombres",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "thirteen", "fr": "13" },
+        { "en": "thirty", "fr": "30" },
+        { "en": "fifteen", "fr": "15" },
+        { "en": "fifty", "fr": "50" },
+        { "en": "seventy", "fr": "70" },
+        { "en": "ninety", "fr": "90" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "ecoute-prix",
+      "type": "mcq",
+      "promptAudio": true,
+      "instruction": "Écoutez et choisissez le bon nombre.",
+      "prompt": "It's sixty pounds.",
+      "choices": [
+        { "text": "60", "correct": true },
+        { "text": "16", "correct": false, "feedback": "16 = sixteen, accent à la fin." },
+        { "text": "66", "correct": false }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "dictee-telephone",
+      "type": "dictation",
+      "instruction": "Écrivez le numéro en chiffres, sans espaces.",
+      "text": "Oh two oh, seven nine four six, double one eight three.",
+      "answers": ["02079461183", "020 7946 1183", "020 79461183"],
+      "showWordCount": false,
+      "skills": ["listening"]
+    },
+    {
+      "id": "trous-nombres",
+      "type": "gap_fill",
+      "instruction": "Écrivez les nombres en lettres.",
+      "text": "21 = twenty-___ ; 100 = a ___ ; 12 = ___",
+      "gaps": [
+        { "answers": ["one"] },
+        { "answers": ["hundred"] },
+        { "answers": ["twelve"] }
+      ],
+      "skills": ["vocabulary", "writing"]
+    },
+    {
+      "id": "traduire-age",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Ma fille a douze ans.",
+      "answers": ["My daughter is twelve (years old).", "My daughter is 12 (years old)."],
+      "skills": ["translation"]
+    },
+    {
+      "id": "prononcer-teen",
+      "type": "pronunciation",
+      "text": "Thirteen, thirty. Fourteen, forty.",
+      "translation": "13, 30. 14, 40.",
+      "passScore": 70,
+      "tips": ["Accentuez la fin de « thirTEEN » et le début de « THIRty ».", "Le « th » : la langue entre les dents, on souffle."],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-telephone",
+      "type": "roleplay",
+      "scenario": "Vous réservez une table au restaurant par téléphone.",
+      "userRole": "Vous",
+      "npcRole": "Waiter",
+      "steps": [
+        { "who": "npc", "en": "A table for how many people?", "fr": "Une table pour combien de personnes ?" },
+        { "who": "user", "goal": "Dites : pour quatre personnes.", "answers": ["For four people, please.", "For four, please.", "Four people(, please)."], "keywords": ["[four|4]"] },
+        { "who": "npc", "en": "Perfect. Can I have your phone number?", "fr": "Parfait. Puis-je avoir votre numéro de téléphone ?" },
+        { "who": "user", "goal": "Donnez ce numéro : 07 12 34 56 78.", "answers": ["It's oh seven, one two, three four, five six, seven eight.", "Oh seven one two three four five six seven eight."], "keywords": ["[oh|zero|0] [seven|7]", "[eight|8]"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "13-19 en -teen (accent à la fin) ; dizaines en -ty (accent au début).",
+      "70 = seventy, 80 = eighty, 90 = ninety.",
+      "L'âge : I'm 30 (years old), jamais « I have ».",
+      "Téléphone : chiffre par chiffre, 0 = « oh », 44 = « double four »."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« fifty » =",
+        "choices": [
+          { "text": "50", "correct": true },
+          { "text": "15", "correct": false },
+          { "text": "5", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Quel âge avez-vous ?",
+        "answers": ["How old are you?"]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "I ___ eighteen years ___.",
+        "gaps": [
+          { "answers": ["am", "'m"], "options": ["am", "have", "is"] },
+          { "answers": ["old"] }
+        ]
+      }
+    ]
+  }
+}

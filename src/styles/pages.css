@@ -446,3 +446,29 @@
 .leaderboard__rank { text-align: end; font-variant-numeric: tabular-nums; }
 .leaderboard__xp { font-variant-numeric: tabular-nums; }
 .leaderboard__pseudo { overflow-wrap: anywhere; }
+
+/* ---- Test de niveau (phase 7) ---- */
+.placement__listen {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-block: var(--space-3);
+}
+.placement__level {
+  font-size: 1.5rem;
+}
+.placement__level strong {
+  font-size: 2.5rem;
+  color: var(--primary);
+}
+.placement__table {
+  border-collapse: collapse;
+  min-width: 16rem;
+}
+.placement__table th,
+.placement__table td {
+  text-align: start;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--border);
+}

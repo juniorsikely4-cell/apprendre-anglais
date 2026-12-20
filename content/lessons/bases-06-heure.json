@@ -1,0 +1,185 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "bases-06-heure",
+  "module": "bases",
+  "order": 6,
+  "level": "A1",
+  "title": "Dire l'heure",
+  "titleEn": "Telling the time",
+  "duration": 18,
+  "objectives": [
+    "Demander l'heure poliment",
+    "Dire l'heure de deux façons (« ten past three » et « three ten »)",
+    "Comprendre am / pm et le système sur 12 heures",
+    "Donner une heure de rendez-vous avec « at »"
+  ],
+  "vocabulary": [
+    { "id": "what-time", "en": "What time is it?", "fr": "Quelle heure est-il ?", "pos": "phrase" },
+    { "id": "oclock", "en": "o'clock", "fr": "heure(s) pile", "ipa": "/əˈklɒk/", "pos": "adverb", "example": { "en": "It's five o'clock.", "fr": "Il est cinq heures." }, "image": { "src": "images/vocab/openmoji/1F550.svg", "alt": "une horloge qui indique une heure", "credit": "OpenMoji – CC BY-SA 4.0" } },
+    { "id": "half-past", "en": "half past", "fr": "et demie", "pos": "phrase", "example": { "en": "It's half past six.", "fr": "Il est six heures et demie." } },
+    { "id": "quarter-past", "en": "quarter past", "fr": "et quart", "pos": "phrase" },
+    { "id": "quarter-to", "en": "quarter to", "fr": "moins le quart", "pos": "phrase", "example": { "en": "It's quarter to nine.", "fr": "Il est neuf heures moins le quart." } },
+    { "id": "past", "en": "past", "fr": "après (… et 10)", "pos": "preposition" },
+    { "id": "to", "en": "to", "fr": "avant (… moins 10)", "pos": "preposition" },
+    { "id": "am", "en": "am", "fr": "du matin (de minuit à midi)", "pos": "other", "example": { "en": "The train leaves at 7 am.", "fr": "Le train part à 7 h." } },
+    { "id": "pm", "en": "pm", "fr": "de l'après-midi / du soir", "pos": "other", "example": { "en": "The shop closes at 8 pm.", "fr": "Le magasin ferme à 20 h." } },
+    { "id": "noon", "en": "noon / midday", "fr": "midi", "pos": "noun" },
+    { "id": "midnight", "en": "midnight", "fr": "minuit", "pos": "noun" },
+    { "id": "early", "en": "early", "fr": "tôt, en avance", "pos": "adjective" },
+    { "id": "late", "en": "late", "fr": "tard, en retard", "pos": "adjective", "example": { "en": "Sorry, I'm late.", "fr": "Désolé, je suis en retard." } }
+  ],
+  "dialogue": {
+    "title": "À l'arrêt de bus",
+    "context": "Inès attend un bus à Bristol. Elle demande l'heure à un passant.",
+    "speakers": [
+      { "id": "ines", "name": "Inès", "voice": "female" },
+      { "id": "man", "name": "Man", "voice": "male", "accent": "en-GB" }
+    ],
+    "lines": [
+      { "speaker": "ines", "en": "Excuse me, what time is it, please?", "fr": "Excusez-moi, quelle heure est-il, s'il vous plaît ?" },
+      { "speaker": "man", "en": "It's twenty past four.", "fr": "Il est quatre heures vingt." },
+      { "speaker": "ines", "en": "Thanks. What time is the next bus to the station?", "fr": "Merci. À quelle heure est le prochain bus pour la gare ?" },
+      { "speaker": "man", "en": "At half past four, I think. They come every fifteen minutes.", "fr": "À quatre heures et demie, je crois. Ils passent toutes les quinze minutes." },
+      { "speaker": "ines", "en": "Great. My train is at five fifteen.", "fr": "Super. Mon train est à 17 h 15.", "note": "Les Britanniques disent rarement « seventeen fifteen » à l'oral : on utilise le système sur 12 heures." },
+      { "speaker": "man", "en": "Don't worry, you're early!", "fr": "Ne vous inquiétez pas, vous êtes en avance !" }
+    ]
+  },
+  "grammar": {
+    "title": "Deux façons de dire l'heure, et la préposition « at »",
+    "explanation": "**1. La façon traditionnelle** (surtout au Royaume-Uni) : on dit d'abord les minutes, puis l'heure.\n- de 1 à 30 minutes : **minutes + past + heure** : *ten past three* (3 h 10), *half past three* (3 h 30)\n- de 31 à 59 minutes : **minutes + to + heure suivante** : *twenty to four* (3 h 40), *quarter to four* (3 h 45)\n\n**2. La façon simple** (partout, surtout aux États-Unis) : l'heure puis les minutes : *three ten*, *three forty*. Pour les minutes de 1 à 9, on dit « oh » : *three oh five* (3 h 05).\n\n**12 heures** : on dit rarement « 17 h ». On dit *five pm* ou *five in the afternoon*.\n\n**À quelle heure ?** = **What time…?** et la réponse utilise **at** : *at six*, *at noon*, *at midnight*.",
+    "examples": [
+      { "en": "The film starts at quarter past eight.", "fr": "Le film commence à 20 h 15." },
+      { "en": "It's ten to twelve.", "fr": "Il est midi moins dix." },
+      { "en": "The museum opens at 9 am.", "fr": "Le musée ouvre à 9 h." }
+    ],
+    "pitfalls": [
+      "« half six » (UK familier) = 6 h 30, et non 5 h 30 comme en allemand.",
+      "« à 8 h » = « at eight » : n'oubliez pas « at ».",
+      "« 12 pm » = midi, « 12 am » = minuit : en cas de doute, dites « noon » ou « midnight »."
+    ]
+  },
+  "exercises": [
+    {
+      "id": "associer-heures",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "half past two", "fr": "2 h 30" },
+        { "en": "quarter past two", "fr": "2 h 15" },
+        { "en": "quarter to two", "fr": "1 h 45" },
+        { "en": "ten past two", "fr": "2 h 10" },
+        { "en": "two o'clock", "fr": "2 h 00" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "qcm-to",
+      "type": "mcq",
+      "prompt": "Il est 6 h 40. Comment le dire à la façon traditionnelle ?",
+      "choices": [
+        { "text": "It's twenty to seven.", "correct": true },
+        { "text": "It's twenty to six.", "correct": false, "feedback": "Avec « to », on compte jusqu'à l'heure SUIVANTE : 7 h." },
+        { "text": "It's forty past six.", "correct": false, "feedback": "Après 30 minutes, on utilise « to »." }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "trous-at",
+      "type": "gap_fill",
+      "text": "— What ___ is the meeting? — It's ___ ten o'clock.",
+      "gaps": [
+        { "answers": ["time"] },
+        { "answers": ["at"], "options": ["at", "on", "in"] }
+      ],
+      "skills": ["grammar"]
+    },
+    {
+      "id": "ecoute-heure",
+      "type": "mcq",
+      "promptAudio": true,
+      "instruction": "Écoutez et choisissez l'heure entendue.",
+      "prompt": "The train leaves at quarter to eleven.",
+      "choices": [
+        { "text": "10 h 45", "correct": true },
+        { "text": "11 h 15", "correct": false, "feedback": "« quarter past eleven » serait 11 h 15." },
+        { "text": "11 h 45", "correct": false }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "dictee-horaire",
+      "type": "dictation",
+      "text": "The shop opens at nine and closes at half past six.",
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "traduire-heure",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Excusez-moi, quelle heure est-il ?",
+      "answers": ["Excuse me, what time is it?", "Excuse me, what's the time?", "Excuse me, do you have the time?"],
+      "skills": ["translation"]
+    },
+    {
+      "id": "shadowing-heures",
+      "type": "shadowing",
+      "lines": [
+        { "en": "It's half past three.", "fr": "Il est trois heures et demie.", "focus": "« half » : le « l » est muet, on dit « haaf »." },
+        { "en": "It's quarter to five.", "fr": "Il est cinq heures moins le quart.", "focus": "« quarter » : « kwô-te »." },
+        { "en": "See you at eight o'clock.", "fr": "À huit heures." }
+      ],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "jeu-de-role-rdv",
+      "type": "roleplay",
+      "scenario": "Un ami anglais vous propose d'aller au cinéma.",
+      "userRole": "Vous",
+      "npcRole": "Friend",
+      "steps": [
+        { "who": "npc", "en": "Do you want to see a film tonight?", "fr": "Tu veux voir un film ce soir ?" },
+        { "who": "user", "goal": "Acceptez et demandez à quelle heure.", "answers": ["Yes, great! What time?", "Yes, sure. What time is the film?", "Good idea! What time does it start?"], "keywords": ["what time"] },
+        { "who": "npc", "en": "It starts at quarter past eight.", "fr": "Il commence à 20 h 15." },
+        { "who": "user", "goal": "Proposez de vous retrouver à 8 h.", "answers": ["OK, see you at eight o'clock.", "Let's meet at eight.", "See you at eight."], "keywords": ["at eight"] }
+      ],
+      "skills": ["speaking"]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Minutes « past » l'heure (jusqu'à 30), puis « to » l'heure suivante.",
+      "Façon simple : three ten, three forty.",
+      "am = matin, pm = après-midi et soir.",
+      "À une heure précise : at (at six, at noon)."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« half past nine » =",
+        "choices": [
+          { "text": "9 h 30", "correct": true },
+          { "text": "8 h 30", "correct": false },
+          { "text": "9 h 15", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "It's quarter ___ seven (6 h 45). The class starts ___ 9 am.",
+        "gaps": [
+          { "answers": ["to"], "options": ["to", "past"] },
+          { "answers": ["at"], "options": ["at", "on", "in"] }
+        ]
+      },
+      {
+        "id": "bilan-traduire",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Il est dix heures.",
+        "answers": ["It's ten o'clock.", "It's ten.", "It is 10 o'clock."]
+      }
+    ]
+  }
+}
