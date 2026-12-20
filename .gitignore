@@ -1,0 +1,10 @@
+# Dépendances installées par npm (recréées avec « npm install »)
+node_modules/
+# Site construit par « npm run build » (recréé à chaque construction)
+dist/
+dev-dist/
+# Fichiers propres à chaque machine
+.DS_Store
+*.log
+.env
+.env.*

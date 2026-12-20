@@ -1,0 +1,93 @@
+# Anglais pas à pas
+
+Site **gratuit et open source** pour apprendre l'anglais quand on parle français, du niveau débutant (A1) au niveau avancé (C1). Il couvre l'anglais de voyage, de la vie quotidienne, de l'administration, du travail et de l'informatique.
+
+- Fonctionne sur téléphone et sur ordinateur, **même hors ligne**, et s'installe comme une application.
+- Sans compte, sans publicité, sans achat. La progression reste sur l'appareil.
+- Contenu pédagogique séparé du code : **ajouter une leçon = ajouter un fichier JSON** (voir [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## État du projet
+
+| Phase | Contenu | État |
+|---|---|---|
+| 1 | Cahier des charges, arborescence, schéma JSON ([docs](docs/PHASE-1-CAHIER-DES-CHARGES.md)) | ✅ |
+| 2 | Socle : structure, design, navigation, stockage local, PWA | ✅ |
+| 3 | Moteur d'exercices (tous les types) | à venir |
+| 4 | Voix : synthèse, reconnaissance, mode de secours | à venir |
+| 5 | Gamification : jetons, puzzle, coffre, badges, boutique | à venir |
+| 6 | Comptes Supabase, synchronisation, classement | à venir |
+| 7 | Contenu : modules Bases et Voyage complets | à venir |
+| 8 | Accessibilité, tests, déploiement, documentation | à venir |
+
+## Lancer le site sur son ordinateur
+
+Prérequis : [Node.js](https://nodejs.org) version 22 ou plus récente.
+
+```bash
+npm install        # installe les outils (une seule fois)
+npm run dev        # lance le site sur http://localhost:5173/apprendre-anglais/
+```
+
+Le site se recharge tout seul à chaque modification d'un fichier, leçons comprises.
+
+### Autres commandes
+
+| Commande | Rôle |
+|---|---|
+| `npm run check:content` | Vérifie toutes les leçons et tous les modules (format et cohérence) |
+| `npm test` | Lance les tests automatiques |
+| `npm run build` | Vérifie le contenu puis construit le site final dans `dist/` |
+| `npm run preview` | Affiche le site construit, avec le mode hors ligne (http://localhost:4173/apprendre-anglais/) |
+
+> Le mode hors ligne (service worker) n'est actif qu'avec `npm run build` puis `npm run preview`, pas avec `npm run dev`.
+
+## Publication sur GitHub Pages
+
+La publication est automatique à chaque modification de la branche `main` (fichier [.github/workflows/deploy.yml](.github/workflows/deploy.yml)).
+
+À faire **une seule fois** dans le dépôt GitHub :
+
+1. **Settings > Pages > Build and deployment > Source** : choisir **GitHub Actions**.
+2. Le dépôt doit être **public** : GitHub Pages n'est pas disponible pour un dépôt privé avec un compte gratuit.
+
+Le site est ensuite en ligne à l'adresse `https://<compte>.github.io/apprendre-anglais/`.
+
+## Organisation des fichiers
+
+```
+content/           le contenu pédagogique (licence CC BY-SA 4.0)
+  modules/         un fichier par parcours (bases.json, voyage.json…)
+  lessons/         un fichier par leçon (voyage-03-hotel.json…)
+  schemas/         description du format attendu (JSON Schema)
+public/            fichiers copiés tels quels : icônes, images, puzzles
+src/
+  main.js          point d'entrée : démarre tout le reste
+  router.js        navigation entre les pages (adresses avec #)
+  config.js        réglages généraux
+  core/            outils communs : création d'éléments, contenu, dates…
+  components/      éléments réutilisables : menu, notifications, barre de progression…
+  pages/           une page du site par fichier
+  storage/         enregistrement de la progression, export et import
+  i18n/fr.json     tous les textes de l'interface
+  styles/          apparence (couleurs dans tokens.css)
+scripts/           vérification du contenu, plugin de découverte des leçons
+tests/unit/        tests automatiques
+docs/              documents de conception
+```
+
+## Choix techniques
+
+- **JavaScript sans framework** (modules ES) et **Vite** pour le développement et la construction.
+- **vite-plugin-pwa** (Workbox) : application installable, fonctionnement hors ligne.
+- **localStorage** avec un numéro de version et des migrations : la progression survit aux mises à jour du site.
+- **Ajv** : validation du contenu avec des messages en français.
+- **Vitest** : tests unitaires.
+- Polices **Atkinson Hyperlegible** et **OpenDyslexic**, hébergées avec le site (aucun appel à un service externe).
+- Sécurité : aucun contenu n'est inséré comme HTML, et une politique de sécurité du contenu (CSP) bloque tout script externe.
+
+Le détail et la justification de chaque choix se trouvent dans [docs/PHASE-1-CAHIER-DES-CHARGES.md](docs/PHASE-1-CAHIER-DES-CHARGES.md).
+
+## Licences
+
+- Code : [MIT](LICENSE)
+- Contenu pédagogique : [CC BY-SA 4.0](LICENSE-CONTENT.md)

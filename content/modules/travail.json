@@ -1,0 +1,22 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "travail",
+  "order": 5,
+  "title": "Travail",
+  "titleEn": "Work",
+  "description": "CV, lettre de motivation, entretien d'embauche, e-mails professionnels, réunions et appels.",
+  "levels": [
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "icon": "icons/modules/travail.svg",
+  "color": "#6b3fa0",
+  "puzzle": {
+    "image": "puzzles/travail.svg",
+    "alt": "Un bureau lumineux avec un ordinateur, un café et une poignée de main."
+  },
+  "requires": [
+    "vie-quotidienne"
+  ]
+}

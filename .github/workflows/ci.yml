@@ -1,0 +1,34 @@
+# Vérifications automatiques sur chaque pull request et chaque branche de travail :
+# tests, validation du contenu et construction du site. Rien n'est publié.
+# Un contributeur voit ainsi immédiatement si sa leçon contient une erreur.
+name: Vérifications
+
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Installer les dépendances (versions exactes du package-lock.json)
+        run: npm ci
+
+      - name: Tests unitaires
+        run: npm test
+
+      - name: Vérification du contenu et construction
+        run: npm run build

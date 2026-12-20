@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "grammaire",
+  "order": 7,
+  "title": "Grammaire",
+  "titleEn": "Grammar",
+  "description": "Les temps, les modaux, les prépositions, les phrasal verbs, les conditionnels, la voix passive et le discours indirect. À consulter à tout moment.",
+  "levels": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "transversal": true,
+  "icon": "icons/modules/grammaire.svg",
+  "color": "#9b2c2c",
+  "puzzle": {
+    "image": "puzzles/grammaire.svg",
+    "alt": "Des blocs de construction colorés qui forment une phrase."
+  },
+  "requires": []
+}

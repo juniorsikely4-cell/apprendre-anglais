@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "module.schema.json",
+  "title": "Module d'apprentissage",
+  "description": "Un module regroupe plusieurs leçons (ex. : Voyage). Les leçons ne sont PAS listées ici : chaque leçon déclare son module et son ordre. Ajouter une leçon ne demande donc jamais de modifier ce fichier.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "order", "title", "titleEn", "description", "levels", "icon", "color", "puzzle"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Chemin vers ce schéma, pour l'autocomplétion dans l'éditeur (facultatif)." },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Identifiant unique en minuscules et tirets. Doit être identique au nom du fichier (voyage.json → \"voyage\")."
+    },
+    "order": { "type": "integer", "minimum": 1, "description": "Position du module sur la carte des parcours." },
+    "title": { "type": "string", "minLength": 1, "description": "Titre affiché, en français." },
+    "titleEn": { "type": "string", "minLength": 1, "description": "Titre en anglais, affiché en sous-titre." },
+    "description": { "type": "string", "minLength": 1, "description": "Une ou deux phrases en français : à quoi sert ce module." },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/cefr" },
+      "description": "Niveaux CECRL couverts, du plus bas au plus haut."
+    },
+    "transversal": { "type": "boolean", "default": false, "description": "true pour un module consultable à tout moment (ex. : Grammaire), qui ne se débloque pas dans l'ordre." },
+    "icon": { "type": "string", "description": "Chemin d'une icône SVG dans /public (ex. \"icons/modules/voyage.svg\")." },
+    "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "Couleur d'accent du module. Le contraste est vérifié automatiquement." },
+    "puzzle": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["image", "alt"],
+      "description": "Image à reconstituer : une pièce par leçon terminée. Le nombre de pièces s'adapte au nombre de leçons trouvées.",
+      "properties": {
+        "image": { "type": "string", "description": "Chemin de l'image SVG dans /public (ex. \"puzzles/voyage.svg\")." },
+        "alt": { "type": "string", "minLength": 1, "description": "Description de l'image pour les lecteurs d'écran." },
+        "credit": { "type": "string", "description": "Auteur et licence si l'image ne vient pas du projet." }
+      }
+    },
+    "requires": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Modules conseillés avant celui-ci. C'est une recommandation affichée, jamais un blocage."
+    }
+  },
+  "$defs": {
+    "cefr": { "enum": ["A1", "A2", "B1", "B2", "C1"] }
+  }
+}

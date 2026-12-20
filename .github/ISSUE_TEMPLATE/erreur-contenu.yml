@@ -1,0 +1,29 @@
+name: Erreur dans une leçon
+description: Signaler une faute, une traduction fausse ou une explication peu claire.
+title: "[Leçon] "
+labels: ["contenu"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Merci de prendre le temps d'aider à améliorer les leçons !
+  - type: input
+    id: lecon
+    attributes:
+      label: Leçon concernée
+      description: Rempli automatiquement si vous venez du bouton « Signaler une erreur ».
+      placeholder: voyage-03-hotel
+    validations:
+      required: true
+  - type: input
+    id: emplacement
+    attributes:
+      label: Où se trouve l'erreur ?
+      placeholder: "Vocabulaire, dialogue, grammaire, exercice n° …"
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Ce qui est écrit, et ce qui devrait être écrit selon vous.
+    validations:
+      required: true

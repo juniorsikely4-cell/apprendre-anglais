@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img">
+<defs><linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe3ff"/><stop offset="1" stop-color="#eef7ff"/></linearGradient></defs>
+<rect width="600" height="400" fill="url(#ciel)"/>
+<circle cx="480" cy="80" r="45" fill="#fff6c2" opacity="0.9"/>
+<path d="M0 300 Q150 230 300 290 T600 270 V400 H0z" fill="#b0712a"/>
+<path d="M0 340 Q180 290 360 340 T600 330 V400 H0z" fill="#8a4b08"/>
+<g fill="#fff8ee" stroke="#5c3205" stroke-width="4"><rect x="80" y="170" width="130" height="150"/><rect x="235" y="140" width="130" height="180"/><rect x="390" y="180" width="130" height="140"/></g><g fill="#4fc3f7"><rect x="100" y="200" width="35" height="35"/><rect x="255" y="170" width="35" height="35"/><rect x="310" y="170" width="35" height="35"/><rect x="410" y="210" width="35" height="35"/></g><path d="M430 260h40v60h-40z" fill="#2f6b3a"/><path d="M445 270h10v10h10v10h-10v10h-10v-10h-10v-10h10z" fill="#fff"/>
+</svg>

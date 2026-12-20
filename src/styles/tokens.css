@@ -1,0 +1,104 @@
+/*
+ * Variables de design (« design tokens »).
+ *
+ * Toutes les couleurs, tailles et espacements du site sont définis ICI, une
+ * seule fois. Les autres fichiers CSS utilisent var(--nom). Changer de thème
+ * revient à changer ces valeurs, sans toucher au reste.
+ *
+ * Contrastes vérifiés selon WCAG 2.1 AA : texte normal ≥ 4,5:1,
+ * grands textes et éléments d'interface ≥ 3:1.
+ */
+
+:root {
+  /* Taille de base, multipliée par le réglage « taille du texte ». */
+  --text-scale: 1;
+
+  /* Polices : Atkinson Hyperlegible a été conçue pour la lisibilité
+     (lettres faciles à distinguer : I, l, 1). */
+  --font-body: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-dyslexic: 'OpenDyslexic', 'Atkinson Hyperlegible', system-ui, sans-serif;
+
+  /* Espacements : une échelle unique pour un rendu régulier. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+
+  --radius-small: 0.5rem;
+  --radius: 0.875rem;
+  --radius-large: 1.25rem;
+
+  /* Zone tactile minimale : 44 px recommandés (WCAG 2.5.5). */
+  --touch-target: 2.75rem;
+
+  --content-width: 64rem;
+  --bottom-nav-height: 4.25rem;
+
+  --duration: 200ms;
+}
+
+/* ---------- Thème clair ---------- */
+:root,
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --surface-alt: #eef1f7;
+  --text: #1b2333;          /* 15,7:1 sur --surface */
+  --text-muted: #4b5567;    /* 7,5:1 sur --surface */
+  --border: #ccd3df;
+  --border-strong: #6b7486; /* 4,7:1 : bordures des champs de saisie */
+
+  --primary: #2353a8;       /* 7,3:1 avec du blanc */
+  --primary-hover: #1b4287;
+  --on-primary: #ffffff;
+  --primary-soft: #e3ebfa;
+
+  --accent: #9a4a00;        /* jetons, série : 6,3:1 sur blanc */
+  --accent-soft: #fff1de;
+  --success: #1e7a3a;       /* 5,4:1 */
+  --success-soft: #e2f4e7;
+  --warning: #8a5a00;       /* 5,9:1 */
+  --warning-soft: #fff5d6;
+  --danger: #b42318;        /* 6,6:1 */
+  --danger-soft: #fde7e5;
+  --info: #0f6b8b;
+  --info-soft: #e0f1f7;
+
+  --focus: #b45309;         /* contour de focus orange foncé, visible sur tout */
+  --shadow: 0 1px 2px rgb(27 35 51 / 8%), 0 4px 12px rgb(27 35 51 / 6%);
+}
+
+/* ---------- Thème sombre ---------- */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0f1420;
+  --surface: #182031;
+  --surface-alt: #212b40;
+  --text: #e8ecf4;          /* 13,8:1 sur --surface */
+  --text-muted: #b4bccb;    /* 8,5:1 */
+  --border: #34405a;
+  --border-strong: #8592aa;
+
+  --primary: #8ab4ff;       /* 7,8:1 sur --surface */
+  --primary-hover: #a9c7ff;
+  --on-primary: #0f1420;
+  --primary-soft: #23324f;
+
+  --accent: #ffb86b;
+  --accent-soft: #3a2b18;
+  --success: #7bd88f;
+  --success-soft: #19342a;
+  --warning: #ffd166;
+  --warning-soft: #3a3218;
+  --danger: #ff8a80;
+  --danger-soft: #3d1f22;
+  --info: #7fd3f0;
+  --info-soft: #173444;
+
+  --focus: #ffb86b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 4px 12px rgb(0 0 0 / 30%);
+}

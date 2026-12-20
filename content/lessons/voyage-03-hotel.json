@@ -1,0 +1,429 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "voyage-03-hotel",
+  "module": "voyage",
+  "order": 3,
+  "level": "A2",
+  "title": "À l'hôtel : arriver et demander un service",
+  "titleEn": "At the hotel: checking in and asking for help",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Me présenter à la réception et annoncer ma réservation",
+    "Comprendre les informations données à l'arrivée (étage, petit-déjeuner, Wi-Fi)",
+    "Demander poliment un service avec « Could you… ? » et « I'd like… »",
+    "Signaler un problème dans la chambre"
+  ],
+  "vocabulary": [
+    {
+      "id": "booking",
+      "en": "a booking",
+      "fr": "une réservation",
+      "ipa": "/ˈbʊkɪŋ/",
+      "pos": "noun",
+      "example": { "en": "I have a booking under the name Martin.", "fr": "J'ai une réservation au nom de Martin." }
+    },
+    {
+      "id": "check-in",
+      "en": "to check in",
+      "fr": "s'enregistrer (à l'arrivée)",
+      "ipa": "/tʃek ɪn/",
+      "pos": "verb",
+      "example": { "en": "You can check in from 2 pm.", "fr": "Vous pouvez vous enregistrer à partir de 14 h." }
+    },
+    {
+      "id": "check-out",
+      "en": "to check out",
+      "fr": "libérer la chambre (au départ)",
+      "ipa": "/tʃek aʊt/",
+      "pos": "verb",
+      "example": { "en": "Check-out is at 11 am.", "fr": "La chambre doit être libérée à 11 h." }
+    },
+    {
+      "id": "key-card",
+      "en": "a key card",
+      "fr": "une carte-clé",
+      "ipa": "/ˈkiː kɑːd/",
+      "pos": "noun",
+      "image": { "src": "images/vocab/openmoji/1F511.svg", "alt": "une clé", "credit": "OpenMoji – CC BY-SA 4.0" }
+    },
+    {
+      "id": "luggage",
+      "en": "luggage",
+      "fr": "les bagages",
+      "ipa": "/ˈlʌɡɪdʒ/",
+      "pos": "noun",
+      "example": { "en": "Can I leave my luggage here?", "fr": "Puis-je laisser mes bagages ici ?" },
+      "image": { "src": "images/vocab/openmoji/1F9F3.svg", "alt": "une valise", "credit": "OpenMoji – CC BY-SA 4.0" }
+    },
+    {
+      "id": "lift",
+      "en": "the lift",
+      "fr": "l'ascenseur",
+      "ipa": "/lɪft/",
+      "pos": "noun",
+      "variant": "UK",
+      "example": { "en": "The lift is on your left.", "fr": "L'ascenseur est sur votre gauche." },
+      "image": { "src": "images/vocab/openmoji/1F6D7.svg", "alt": "un ascenseur", "credit": "OpenMoji – CC BY-SA 4.0" }
+    },
+    {
+      "id": "elevator",
+      "en": "the elevator",
+      "fr": "l'ascenseur",
+      "ipa": "/ˈelɪveɪtər/",
+      "pos": "noun",
+      "variant": "US"
+    },
+    {
+      "id": "double-room",
+      "en": "a double room",
+      "fr": "une chambre double (un grand lit)",
+      "pos": "noun",
+      "image": { "src": "images/vocab/openmoji/1F6CF.svg", "alt": "un lit", "credit": "OpenMoji – CC BY-SA 4.0" }
+    },
+    {
+      "id": "breakfast-included",
+      "en": "breakfast is included",
+      "fr": "le petit-déjeuner est compris",
+      "pos": "phrase",
+      "image": { "src": "images/vocab/openmoji/2615.svg", "alt": "une tasse de café chaud", "credit": "OpenMoji – CC BY-SA 4.0" }
+    },
+    {
+      "id": "doesnt-work",
+      "en": "… doesn't work",
+      "fr": "… ne marche pas",
+      "pos": "phrase",
+      "example": { "en": "The air conditioning doesn't work.", "fr": "La climatisation ne marche pas." }
+    }
+  ],
+  "dialogue": {
+    "title": "Arrivée à l'hôtel",
+    "context": "Léa arrive dans un hôtel de Londres en fin d'après-midi. Elle a réservé deux nuits.",
+    "speakers": [
+      { "id": "receptionist", "name": "Receptionist", "voice": "male", "accent": "en-GB" },
+      { "id": "lea", "name": "Léa", "voice": "female" }
+    ],
+    "lines": [
+      { "speaker": "receptionist", "en": "Good evening. How can I help you?", "fr": "Bonsoir. Que puis-je faire pour vous ?" },
+      { "speaker": "lea", "en": "Hello. I have a booking under the name Martin.", "fr": "Bonjour. J'ai une réservation au nom de Martin." },
+      { "speaker": "receptionist", "en": "Let me check… Yes, a double room for two nights. Could I see your passport, please?", "fr": "Je vérifie… Oui, une chambre double pour deux nuits. Pourrais-je voir votre passeport, s'il vous plaît ?" },
+      { "speaker": "lea", "en": "Of course. Here you are.", "fr": "Bien sûr. Le voici.", "note": "« Here you are » s'emploie quand on tend quelque chose à quelqu'un." },
+      { "speaker": "receptionist", "en": "Thank you. You're in room 512, on the fifth floor. The lift is on your left.", "fr": "Merci. Vous êtes dans la chambre 512, au cinquième étage. L'ascenseur est sur votre gauche.", "note": "En anglais britannique, « ground floor » = rez-de-chaussée et « first floor » = premier étage. Aux États-Unis, « first floor » = rez-de-chaussée." },
+      { "speaker": "lea", "en": "Is breakfast included?", "fr": "Le petit-déjeuner est-il compris ?" },
+      { "speaker": "receptionist", "en": "Yes, it is. It's served from seven to ten in the restaurant.", "fr": "Oui. Il est servi de 7 h à 10 h au restaurant." },
+      { "speaker": "lea", "en": "Great. Could you tell me the Wi-Fi password, please?", "fr": "Parfait. Pourriez-vous me donner le mot de passe du Wi-Fi, s'il vous plaît ?" },
+      { "speaker": "receptionist", "en": "It's on the back of your key card. Enjoy your stay!", "fr": "Il est au dos de votre carte-clé. Bon séjour !" }
+    ]
+  },
+  "grammar": {
+    "title": "Demander poliment : « Could you… ? », « Could I… ? » et « I'd like… »",
+    "explanation": "Pour demander un service en anglais, on évite l'impératif seul (« Give me the password » paraît très sec). On utilise :\n- **Could you + verbe ?** pour demander à quelqu'un de faire quelque chose : *Could you call a taxi?*\n- **Could I + verbe ?** pour demander une permission : *Could I leave my luggage here?*\n- **I'd like + nom** ou **I'd like to + verbe** pour dire ce que l'on veut : *I'd like a quiet room.* / *I'd like to check out.*\n\n**I'd** est la contraction de **I would**. Le verbe après *could* reste à l'infinitif sans *to* : on dit *Could you help me?* et jamais ~~Could you to help me?~~\n\nAjouter **please** à la fin rend la demande encore plus polie.",
+    "examples": [
+      { "en": "Could you call a taxi for me, please?", "fr": "Pourriez-vous m'appeler un taxi, s'il vous plaît ?" },
+      { "en": "Could I have an extra pillow?", "fr": "Pourrais-je avoir un oreiller supplémentaire ?" },
+      { "en": "I'd like to change rooms.", "fr": "J'aimerais changer de chambre." }
+    ],
+    "pitfalls": [
+      "« Je voudrais » se traduit par « I'd like », pas par « I want » (trop direct).",
+      "Pas de « to » après « could » : « Could you open… ? » et non « Could you to open… ? ».",
+      "« I'd like » + verbe demande « to » : « I'd like to book », mais « I'd like a room »."
+    ],
+    "seeAlso": ["grammaire-08-modaux"]
+  },
+  "exercises": [
+    {
+      "id": "qcm-politesse",
+      "type": "mcq",
+      "instruction": "Choisissez la demande la plus polie.",
+      "prompt": "Vous voulez que le réceptionniste appelle un taxi.",
+      "choices": [
+        { "text": "Call a taxi.", "correct": false, "feedback": "C'est un ordre : correct grammaticalement, mais impoli." },
+        { "text": "Could you call a taxi, please?", "correct": true },
+        { "text": "Could you to call a taxi?", "correct": false, "feedback": "Pas de « to » après « could »." },
+        { "text": "I want taxi.", "correct": false, "feedback": "Trop direct, et il manque l'article « a »." }
+      ],
+      "explanation": "**Could you + verbe + please?** est la formule polie de base.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "trous-arrivee",
+      "type": "gap_fill",
+      "instruction": "Complétez les phrases.",
+      "text": "I have a ___ under the name Martin. I'd like ___ check in, please.",
+      "translation": "J'ai une réservation au nom de Martin. J'aimerais m'enregistrer, s'il vous plaît.",
+      "gaps": [
+        { "answers": ["booking", "reservation"] },
+        { "answers": ["to"], "options": ["to", "for", "at"] }
+      ],
+      "hint": "Après « I'd like », un verbe est précédé d'un petit mot.",
+      "skills": ["vocabulary", "grammar"]
+    },
+    {
+      "id": "traduire-fr-en",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Pourrais-je laisser mes bagages ici ?",
+      "answers": [
+        "Could I leave my [luggage|bags|suitcases] here(, please)?",
+        "Can I leave my [luggage|bags|suitcases] here(, please)?",
+        "May I leave my [luggage|bags|suitcases] here(, please)?"
+      ],
+      "explanation": "« Luggage » est indénombrable : jamais de « s » et jamais « a luggage ».",
+      "skills": ["translation", "writing"]
+    },
+    {
+      "id": "traduire-en-fr",
+      "type": "translation",
+      "direction": "en-fr",
+      "source": "Breakfast is included.",
+      "answers": [
+        "Le petit-déjeuner est [compris|inclus].",
+        "Le petit déjeuner est [compris|inclus]."
+      ],
+      "tolerance": "lenient",
+      "skills": ["translation"]
+    },
+    {
+      "id": "ordre-mots",
+      "type": "word_order",
+      "instruction": "Remettez les mots dans l'ordre pour former une phrase correcte.",
+      "words": ["The", "air", "conditioning", "in", "my", "room", "doesn't", "work"],
+      "distractors": ["don't"],
+      "alternatives": [["The", "air", "conditioning", "doesn't", "work", "in", "my", "room"]],
+      "translation": "La climatisation de ma chambre ne marche pas.",
+      "explanation": "Avec un sujet à la 3e personne du singulier (*the air conditioning* = *it*), on utilise **doesn't**, pas *don't*.",
+      "skills": ["grammar"]
+    },
+    {
+      "id": "associer-traductions",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        { "en": "to check in", "fr": "s'enregistrer" },
+        { "en": "to check out", "fr": "libérer la chambre" },
+        { "en": "a booking", "fr": "une réservation" },
+        { "en": "the lift", "fr": "l'ascenseur" },
+        { "en": "luggage", "fr": "les bagages" }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "associer-images",
+      "type": "matching",
+      "mode": "image",
+      "pairs": [
+        { "en": "a key card", "image": { "src": "images/vocab/openmoji/1F511.svg", "alt": "une clé", "credit": "OpenMoji – CC BY-SA 4.0" } },
+        { "en": "luggage", "image": { "src": "images/vocab/openmoji/1F9F3.svg", "alt": "une valise", "credit": "OpenMoji – CC BY-SA 4.0" } },
+        { "en": "a double room", "image": { "src": "images/vocab/openmoji/1F6CF.svg", "alt": "un lit", "credit": "OpenMoji – CC BY-SA 4.0" } },
+        { "en": "the lift", "image": { "src": "images/vocab/openmoji/1F6D7.svg", "alt": "un ascenseur", "credit": "OpenMoji – CC BY-SA 4.0" } }
+      ],
+      "skills": ["vocabulary"]
+    },
+    {
+      "id": "dictee-etage",
+      "type": "dictation",
+      "text": "You're in room 512, on the fifth floor.",
+      "answers": [
+        "You're in room five one two, on the fifth floor.",
+        "You're in room five twelve, on the fifth floor.",
+        "You're in room 512, on the 5th floor."
+      ],
+      "accent": "en-GB",
+      "skills": ["listening", "writing"]
+    },
+    {
+      "id": "prononcer-reservation",
+      "type": "pronunciation",
+      "text": "I have a booking under the name Martin.",
+      "translation": "J'ai une réservation au nom de Martin.",
+      "accent": "any",
+      "passScore": 75,
+      "tips": [
+        "Le « h » de « have » se prononce : soufflez légèrement.",
+        "Dans « booking », le « oo » est court, comme dans « book »."
+      ],
+      "fallback": "self-assess",
+      "skills": ["speaking"]
+    },
+    {
+      "id": "shadowing-politesse",
+      "type": "shadowing",
+      "instruction": "Écoutez chaque phrase, répétez-la en même temps ou juste après, puis comparez.",
+      "lines": [
+        { "en": "Could you tell me the Wi-Fi password, please?", "fr": "Pourriez-vous me donner le mot de passe du Wi-Fi, s'il vous plaît ?", "focus": "La voix monte sur « please » : c'est une vraie question." },
+        { "en": "Is breakfast included?", "fr": "Le petit-déjeuner est-il compris ?", "focus": "« breakfast » se dit « brek-fəst », en deux syllabes." }
+      ],
+      "skills": ["speaking", "listening"]
+    },
+    {
+      "id": "jeu-de-role-probleme",
+      "type": "roleplay",
+      "scenario": "Vous venez d'entrer dans votre chambre : la climatisation ne marche pas. Vous appelez la réception.",
+      "userRole": "Le client de la chambre 512",
+      "npcRole": "Receptionist",
+      "steps": [
+        { "who": "npc", "en": "Reception, good evening. How can I help?", "fr": "Réception, bonsoir. Que puis-je faire pour vous ?" },
+        {
+          "who": "user",
+          "goal": "Donnez votre numéro de chambre (512) et dites que la climatisation ne marche pas.",
+          "answers": [
+            "Hello, this is room 512. The air conditioning doesn't work.",
+            "Hi, I'm in room 512 and the air conditioning isn't working."
+          ],
+          "keywords": ["[512|five one two|five twelve]", "[air conditioning|AC|air con]", "[doesn't|does not|isn't|is not]"]
+        },
+        { "who": "npc", "en": "I'm sorry about that. I'll send someone up right away.", "fr": "J'en suis désolé. J'envoie quelqu'un tout de suite." },
+        {
+          "who": "user",
+          "goal": "Remerciez et demandez combien de temps cela va prendre.",
+          "answers": [
+            "Thank you. How long will it take?",
+            "Thanks. How long will it be?"
+          ],
+          "keywords": ["[thank you|thanks]", "how long"]
+        },
+        { "who": "npc", "en": "About ten minutes. Is there anything else?", "fr": "Environ dix minutes. Autre chose ?" },
+        {
+          "who": "user",
+          "goal": "Dites que non et remerciez.",
+          "answers": ["No, that's all. Thank you.", "No, thank you."],
+          "keywords": ["no"]
+        }
+      ],
+      "skills": ["speaking"]
+    },
+    {
+      "id": "ecoute-annonce",
+      "type": "comprehension",
+      "mode": "listening",
+      "title": "Message sur le répondeur de l'hôtel",
+      "text": "Good morning, Ms Martin. This is the reception. Your taxi to the airport is booked for 9:30 tomorrow morning. Please remember that check-out is at 11 am. You can leave your luggage with us until 6 pm. Have a nice day.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "À quelle heure le taxi est-il réservé ?",
+          "choices": [
+            { "text": "9 h 30", "correct": true },
+            { "text": "11 h", "correct": false },
+            { "text": "18 h", "correct": false }
+          ]
+        },
+        {
+          "kind": "true_false",
+          "statement": "Léa peut laisser ses bagages à l'hôtel jusqu'à 18 h.",
+          "answer": true,
+          "justification": "You can leave your luggage with us until 6 pm."
+        }
+      ],
+      "skills": ["listening"]
+    },
+    {
+      "id": "lecture-regles",
+      "type": "comprehension",
+      "mode": "reading",
+      "title": "House rules",
+      "text": "Welcome to the Riverside Hotel.\n- Check-in: from 2 pm. Check-out: by 11 am.\n- Breakfast is served from 7 to 10 am on the ground floor.\n- Smoking is not allowed in the rooms.\n- Pets are welcome (£15 per night).\n- Late check-out until 1 pm is available for £20. Please ask at reception.",
+      "glossary": [
+        { "en": "pets", "fr": "animaux de compagnie" },
+        { "en": "ground floor", "fr": "rez-de-chaussée (UK)" }
+      ],
+      "questions": [
+        { "kind": "true_false", "statement": "On peut fumer dans les chambres.", "answer": false, "justification": "Smoking is not allowed in the rooms." },
+        { "kind": "short", "prompt": "Combien coûte un départ tardif (en livres) ?", "answers": ["20", "£20", "20 pounds", "twenty pounds", "20 livres"] },
+        {
+          "kind": "mcq",
+          "prompt": "Où est servi le petit-déjeuner ?",
+          "choices": [
+            { "text": "Au rez-de-chaussée", "correct": true },
+            { "text": "Au premier étage", "correct": false },
+            { "text": "Dans la chambre", "correct": false }
+          ]
+        }
+      ],
+      "skills": ["reading"]
+    },
+    {
+      "id": "traduire-paragraphe",
+      "type": "translation",
+      "direction": "fr-en",
+      "length": "paragraph",
+      "source": "Bonjour, j'ai une réservation au nom de Dupont pour trois nuits. J'aimerais une chambre calme, s'il vous plaît. Le petit-déjeuner est-il compris ?",
+      "answers": [
+        "Hello, I have a booking under the name Dupont for three nights. I'd like a quiet room, please. Is breakfast included?"
+      ],
+      "keyPoints": [
+        { "label": "« J'ai une réservation »", "accept": ["have a [booking|reservation]"] },
+        { "label": "« au nom de Dupont »", "accept": ["under the name (of) Dupont", "in the name (of) Dupont"] },
+        { "label": "« pour trois nuits »", "accept": ["for three nights", "for 3 nights"] },
+        { "label": "« J'aimerais une chambre calme »", "accept": ["I'd like a quiet room", "could I have a quiet room"] },
+        { "label": "« Le petit-déjeuner est-il compris ? »", "accept": ["is breakfast included"] }
+      ],
+      "skills": ["translation", "writing"]
+    },
+    {
+      "id": "traduire-courriel",
+      "type": "translation",
+      "direction": "fr-en",
+      "length": "document",
+      "instruction": "Traduisez ce courriel adressé à l'hôtel. Comparez ensuite avec le modèle et cochez ce que vous avez réussi.",
+      "source": "Madame, Monsieur,\n\nJ'ai réservé une chambre double du 12 au 14 mai (réservation n° 4821). J'arriverai vers 23 h. Pourriez-vous me confirmer que la réception est ouverte à cette heure-là ?\n\nJe vous remercie par avance.\n\nCordialement,\nLéa Martin",
+      "answers": [
+        "Dear Sir or Madam,\n\nI have booked a double room from 12 to 14 May (booking number 4821). I will arrive at around 11 pm. Could you please confirm that the reception is open at that time?\n\nThank you in advance.\n\nKind regards,\nLéa Martin"
+      ],
+      "keyPoints": [
+        { "label": "Formule d'appel", "accept": ["Dear Sir or Madam", "Dear Sir/Madam", "To whom it may concern"] },
+        { "label": "Réservation passée (present perfect)", "accept": ["I have booked", "I've booked", "I have reserved", "I've reserved"] },
+        { "label": "Arrivée future", "accept": ["I will arrive", "I'll arrive", "I am arriving", "I'm arriving", "I should arrive"] },
+        { "label": "Demande polie", "accept": ["could you (please) confirm", "would you (please) confirm"] },
+        { "label": "Formule finale", "accept": ["Kind regards", "Best regards", "Yours faithfully", "Regards"] }
+      ],
+      "explanation": "En anglais britannique, **Yours faithfully** termine une lettre commencée par *Dear Sir or Madam*. **Kind regards** convient à la plupart des courriels.",
+      "skills": ["translation", "writing"]
+    },
+    {
+      "id": "flashcards-mi-parcours",
+      "type": "flashcards",
+      "cards": ["booking", "check-in", "check-out", "luggage", "lift"],
+      "direction": "both"
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "« I have a booking under the name… » pour annoncer sa réservation.",
+      "« Could you… ? » pour demander un service, « Could I… ? » pour demander une permission.",
+      "« I'd like + nom » ou « I'd like to + verbe » pour dire ce que l'on veut.",
+      "« … doesn't work » pour signaler une panne.",
+      "Lift (UK) = elevator (US) ; luggage n'a jamais de « s »."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm",
+        "type": "mcq",
+        "prompt": "« Je voudrais libérer la chambre. » =",
+        "choices": [
+          { "text": "I'd like to check out.", "correct": true },
+          { "text": "I'd like to check in.", "correct": false },
+          { "text": "I want check out.", "correct": false }
+        ]
+      },
+      {
+        "id": "bilan-traduction",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Le Wi-Fi ne marche pas.",
+        "answers": [
+          "The [Wi-Fi|wifi|WiFi] [doesn't|does not] work.",
+          "The [Wi-Fi|wifi|WiFi] [isn't|is not] working."
+        ]
+      },
+      {
+        "id": "bilan-trous",
+        "type": "gap_fill",
+        "text": "___ you call a taxi for me, please?",
+        "gaps": [{ "answers": ["Could", "Can", "Would"] }]
+      }
+    ]
+  },
+  "authors": ["exemple"]
+}

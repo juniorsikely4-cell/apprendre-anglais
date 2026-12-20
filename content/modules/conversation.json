@@ -1,0 +1,23 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "conversation",
+  "order": 8,
+  "title": "Conversation et culture",
+  "titleEn": "Conversation and culture",
+  "description": "Expressions idiomatiques, différences entre anglais britannique et américain, et l'art du small talk.",
+  "levels": [
+    "A2",
+    "B1",
+    "B2",
+    "C1"
+  ],
+  "icon": "icons/modules/conversation.svg",
+  "color": "#a0306b",
+  "puzzle": {
+    "image": "puzzles/conversation.svg",
+    "alt": "Deux tasses de thé sur une table de café, devant une fenêtre donnant sur une ville."
+  },
+  "requires": [
+    "bases"
+  ]
+}

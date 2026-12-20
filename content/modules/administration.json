@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "administration",
+  "order": 4,
+  "title": "Administration",
+  "titleEn": "Paperwork and official matters",
+  "description": "Remplir des formulaires, échanger avec les services d'immigration, la banque et les impôts, écrire des courriers officiels, comprendre le vocabulaire juridique de base.",
+  "levels": [
+    "B1",
+    "B2"
+  ],
+  "icon": "icons/modules/administration.svg",
+  "color": "#4a4e8c",
+  "puzzle": {
+    "image": "puzzles/administration.svg",
+    "alt": "Un bureau avec un formulaire, un tampon officiel et un passeport."
+  },
+  "requires": [
+    "vie-quotidienne"
+  ]
+}

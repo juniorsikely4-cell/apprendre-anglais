@@ -1,0 +1,255 @@
+/*
+ * Structure générale : en-tête, menus, zone principale, pied de page.
+ * Approche « mobile d'abord » : les styles de base visent le téléphone,
+ * les @media (min-width: …) ajoutent ce qui change sur grand écran.
+ */
+
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- En-tête ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-decoration: none;
+  min-height: var(--touch-target);
+}
+
+.logo img {
+  border-radius: 9px;
+}
+
+/* Sur petit écran, quand le texte est agrandi ou en police dyslexie, le nom
+   du site laisse la place aux compteurs. Il reste lu par les lecteurs
+   d'écran (masquage « visuel » seulement), sinon le lien n'aurait plus de nom. */
+@media (max-width: 22rem) {
+  .logo__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 30rem) {
+  [data-text-size='large'] .logo__text,
+  [data-font='dyslexic'] .logo__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+.counters {
+  display: flex;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.counter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.counter--streak .icon { color: var(--accent); }
+.counter--tokens .icon { color: var(--warning); }
+.counter--xp .icon { color: var(--primary); }
+
+.offline-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  background: var(--warning-soft);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+/* ---------- Navigation ---------- */
+.nav ul {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.nav__link:hover {
+  color: var(--text);
+}
+
+/* Lien de la page actuelle : couleur + trait (pas la couleur seule). */
+.nav__link[aria-current='page'] {
+  color: var(--primary);
+}
+
+/* Barre du bas (téléphone). */
+.nav--bottom {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 10;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  /* Espace pour la barre gestuelle des iPhone. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.nav--bottom ul {
+  justify-content: space-around;
+  height: var(--bottom-nav-height);
+}
+
+.nav--bottom li {
+  flex: 1;
+}
+
+.nav--bottom .nav__link {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  height: 100%;
+  border-top: 3px solid transparent;
+}
+
+/* Libellés de la barre du bas : la place est fixe (5 boutons sur la largeur
+   d'un téléphone). Leur taille est plafonnée et ils gardent la police
+   standard, plus étroite, même si le texte est agrandi ailleurs. Les
+   icônes, elles, restent grandes et lisibles. */
+.nav--bottom .nav__label {
+  font-family: var(--font-body);
+  font-size: min(0.75rem, 13px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.nav--bottom .nav__link .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.nav--bottom .nav__link[aria-current='page'] {
+  border-top-color: var(--primary);
+}
+
+/* Menu du haut : caché sur téléphone. */
+.nav--top {
+  display: none;
+}
+
+/* ---------- Zone principale ---------- */
+.main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4) var(--space-6);
+}
+
+.main:focus {
+  outline: none;
+}
+
+/* ---------- Pied de page ---------- */
+.footer {
+  /* Sur téléphone, on laisse la place à la barre de navigation fixe. */
+  padding: var(--space-5) var(--space-4) calc(var(--bottom-nav-height) + var(--space-5) + env(safe-area-inset-bottom));
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.footer ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+
+.footer a {
+  display: inline-block;
+  padding: var(--space-2) 0;
+}
+
+/* ---------- Grand écran (tablette en paysage, ordinateur) ---------- */
+@media (min-width: 60rem) {
+  .nav--bottom {
+    display: none;
+  }
+
+  .nav--top {
+    display: block;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav--top ul {
+    gap: var(--space-1);
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 0 var(--space-3);
+  }
+
+  .nav--top .nav__link {
+    padding: var(--space-3) var(--space-3);
+    border-bottom: 3px solid transparent;
+  }
+
+  .nav--top .nav__link[aria-current='page'] {
+    border-bottom-color: var(--primary);
+  }
+
+  .main {
+    padding-bottom: var(--space-7);
+  }
+
+  .footer {
+    padding-bottom: var(--space-5);
+  }
+}

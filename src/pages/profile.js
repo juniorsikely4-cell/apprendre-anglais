@@ -1,0 +1,256 @@
+/**
+ * Profil et réglages : pseudo, affichage, apprentissage, données personnelles.
+ *
+ * Chaque réglage est enregistré dès qu'il change (pas de bouton
+ * « Enregistrer » à chercher) et appliqué immédiatement à la page.
+ */
+import { DAILY_GOALS, SPEECH_RATES, TEXT_SCALES } from '../config.js';
+import { h, icon, uid } from '../core/dom.js';
+import { canPromptInstall, getPersistStatus, isInstalled, isIos, promptInstall, requestPersist } from '../core/pwa.js';
+import { on } from '../core/events.js';
+import { confirmDialog } from '../components/dialog.js';
+import { showToast } from '../components/toast.js';
+import { formatDate, t } from '../i18n/i18n.js';
+import { downloadBackup, parseBackup } from '../storage/backup.js';
+import { store } from '../storage/index.js';
+
+/** Enregistre un réglage. */
+function setSetting(name, value) {
+  store.update((s) => {
+    s.settings[name] = value;
+  });
+}
+
+/**
+ * Groupe de boutons radio dans un <fieldset> : la <legend> sert de titre
+ * au groupe pour les lecteurs d'écran, et les flèches du clavier permettent
+ * de passer d'une option à l'autre.
+ */
+function radioGroup({ legend, name, options, value, onChange }) {
+  return h('fieldset', { class: 'field radio-group' },
+    h('legend', {}, legend),
+    options.map((option) => {
+      const id = uid(name);
+      return h('div', { class: 'radio' },
+        h('input', {
+          type: 'radio', id, name, value: String(option.value), checked: option.value === value,
+          onchange: () => onChange(option.value),
+        }),
+        h('label', { for: id }, option.label),
+      );
+    }),
+  );
+}
+
+/** Liste déroulante avec son libellé. */
+function selectField({ label, options, value, onChange }) {
+  const id = uid('select');
+  return h('div', { class: 'field' },
+    h('label', { for: id }, label),
+    h('select', { id, value: String(value), onchange: (e) => onChange(e.target.value) },
+      options.map((o) => h('option', { value: String(o.value) }, o.label)),
+    ),
+  );
+}
+
+function pseudoSection(state) {
+  const inputId = uid('pseudo');
+  const helpId = uid('pseudo-help');
+  const input = h('input', {
+    id: inputId, type: 'text', value: state.profile.pseudo, maxlength: '20', autocomplete: 'nickname',
+    'aria-describedby': helpId,
+  });
+  return h('section', { class: 'card', 'aria-labelledby': 'pseudo-title' },
+    h('h2', { id: 'pseudo-title' }, t('profile.pseudoTitle')),
+    h('form', {
+      class: 'inline-form',
+      onsubmit: (event) => {
+        event.preventDefault();
+        const pseudo = input.value.trim().slice(0, 20);
+        store.update((s) => { s.profile.pseudo = pseudo; });
+        showToast(t('profile.pseudoSaved'), { kind: 'success' });
+      },
+    },
+    h('div', { class: 'field' },
+      h('label', { for: inputId }, t('profile.pseudoLabel')),
+      input,
+      h('p', { id: helpId, class: 'field__help' }, t('profile.pseudoHelp')),
+    ),
+    h('button', { class: 'btn btn--primary', type: 'submit' }, t('app.confirm')),
+    ),
+  );
+}
+
+function displaySection(settings) {
+  return h('section', { class: 'card', 'aria-labelledby': 'display-title' },
+    h('h2', { id: 'display-title' }, t('profile.displayTitle')),
+    radioGroup({
+      legend: t('profile.theme'), name: 'theme', value: settings.theme,
+      options: [
+        { value: 'auto', label: t('profile.themeAuto') },
+        { value: 'light', label: t('profile.themeLight') },
+        { value: 'dark', label: t('profile.themeDark') },
+      ],
+      onChange: (v) => setSetting('theme', v),
+    }),
+    selectField({
+      label: t('profile.textSize'), value: settings.textScale,
+      // Les clés « 0.9 », « 1.15 » contiennent un point : on lit l'objet entier.
+      options: TEXT_SCALES.map((v) => ({ value: v, label: t('profile.textSizes')[String(v)] })),
+      onChange: (v) => setSetting('textScale', Number(v)),
+    }),
+    (() => {
+      const id = uid('dyslexia');
+      return h('div', { class: 'field checkbox' },
+        h('input', { type: 'checkbox', id, checked: settings.dyslexiaFont, onchange: (e) => setSetting('dyslexiaFont', e.target.checked) }),
+        h('label', { for: id }, t('profile.dyslexiaFont')),
+      );
+    })(),
+    radioGroup({
+      legend: t('profile.motion'), name: 'motion', value: settings.reducedMotion,
+      options: [
+        { value: 'auto', label: t('profile.motionAuto') },
+        { value: 'on', label: t('profile.motionOn') },
+        { value: 'off', label: t('profile.motionOff') },
+      ],
+      onChange: (v) => setSetting('reducedMotion', v),
+    }),
+  );
+}
+
+function learningSection(settings) {
+  return h('section', { class: 'card', 'aria-labelledby': 'learning-title' },
+    h('h2', { id: 'learning-title' }, t('profile.learningTitle')),
+    radioGroup({
+      legend: t('profile.accent'), name: 'accent', value: settings.accent,
+      options: [
+        { value: 'en-GB', label: t('profile.accentGB') },
+        { value: 'en-US', label: t('profile.accentUS') },
+      ],
+      onChange: (v) => setSetting('accent', v),
+    }),
+    radioGroup({
+      legend: t('profile.speechRate'), name: 'rate', value: settings.speechRate,
+      options: SPEECH_RATES.map((v) => ({ value: v, label: v < 1 ? t('profile.speechRateSlow') : t('profile.speechRateNormal') })),
+      onChange: (v) => setSetting('speechRate', v),
+    }),
+    selectField({
+      label: t('profile.dailyGoal'), value: settings.dailyGoal,
+      options: DAILY_GOALS.map((xp) => ({ value: xp, label: t('profile.dailyGoalOption', { xp }) })),
+      onChange: (v) => setSetting('dailyGoal', Number(v)),
+    }),
+  );
+}
+
+function dataSection(state) {
+  const lastExport = h('p', { class: 'muted' },
+    state.meta.lastExportAt ? t('profile.lastExport', { date: formatDate(state.meta.lastExportAt) }) : t('profile.neverExported'));
+
+  const fileInput = h('input', {
+    type: 'file', accept: 'application/json,.json', class: 'visually-hidden', tabindex: '-1', 'aria-hidden': 'true',
+    onchange: async (event) => {
+      const file = event.target.files[0];
+      event.target.value = ''; // permet de réimporter le même fichier
+      if (!file) return;
+      try {
+        const data = parseBackup(await file.text());
+        if (!(await confirmDialog(t('profile.importConfirm'), { danger: true }))) return;
+        store.replace(data);
+        showToast(t('profile.importDone'), { kind: 'success' });
+        window.dispatchEvent(new HashChangeEvent('hashchange')); // réaffiche la page
+      } catch (error) {
+        showToast(t('profile.importError', { reason: error.message }), { kind: 'error' });
+      }
+    },
+  });
+
+  return h('section', { class: 'card', 'aria-labelledby': 'data-title' },
+    h('h2', { id: 'data-title' }, t('profile.dataTitle')),
+    h('p', {}, t('profile.dataIntro')),
+    lastExport,
+    h('div', { class: 'button-row' },
+      h('button', {
+        class: 'btn btn--primary', type: 'button',
+        onclick: () => {
+          downloadBackup(store.get());
+          store.update((s) => { s.meta.lastExportAt = new Date().toISOString(); });
+          lastExport.textContent = t('profile.lastExport', { date: formatDate(new Date().toISOString()) });
+          showToast(t('profile.exportDone'), { kind: 'success' });
+        },
+      }, icon('icons/ui/download.svg'), t('profile.export')),
+      h('button', { class: 'btn btn--secondary', type: 'button', onclick: () => fileInput.click() },
+        icon('icons/ui/upload.svg'), t('profile.import')),
+      fileInput,
+    ),
+  );
+}
+
+function persistSection() {
+  const status = h('p', {}, t('app.loading'));
+  const button = h('button', {
+    class: 'btn btn--secondary', type: 'button', hidden: true,
+    onclick: async () => show(await requestPersist()),
+  }, t('profile.persistAsk'));
+  const show = (result) => {
+    status.textContent = { granted: t('profile.persistGranted'), denied: t('profile.persistDenied'), unsupported: t('profile.persistUnknown') }[result];
+    button.hidden = result !== 'denied';
+  };
+  getPersistStatus().then(show);
+  return h('section', { class: 'card', 'aria-labelledby': 'persist-title' },
+    h('h2', { id: 'persist-title' }, t('profile.persistTitle')), status, button);
+}
+
+function installSection(context) {
+  const body = h('div');
+  const refresh = () => {
+    if (isInstalled()) {
+      body.replaceChildren(h('p', {}, t('profile.installed')));
+    } else if (canPromptInstall()) {
+      body.replaceChildren(
+        h('p', {}, t('profile.installText')),
+        h('button', { class: 'btn btn--primary', type: 'button', onclick: () => promptInstall() }, t('profile.installButton')),
+      );
+    } else if (isIos()) {
+      body.replaceChildren(h('p', {}, t('profile.installText')), h('p', {}, t('profile.installIos')));
+    } else {
+      body.replaceChildren(h('p', {}, t('profile.installText')));
+    }
+  };
+  refresh();
+  context.onLeave(on('pwa:installable', refresh));
+  return h('section', { class: 'card', 'aria-labelledby': 'install-title' },
+    h('h2', { id: 'install-title' }, t('profile.installTitle')), body);
+}
+
+function resetSection() {
+  return h('section', { class: 'card card--danger', 'aria-labelledby': 'reset-title' },
+    h('h2', { id: 'reset-title' }, t('profile.resetTitle')),
+    h('p', {}, t('profile.resetText')),
+    h('button', {
+      class: 'btn btn--danger', type: 'button',
+      onclick: async () => {
+        if (!(await confirmDialog(t('profile.resetConfirm'), { danger: true, confirmLabel: t('profile.resetButton') }))) return;
+        store.reset();
+        showToast(t('profile.resetDone'));
+        window.dispatchEvent(new HashChangeEvent('hashchange'));
+      },
+    }, t('profile.resetButton')),
+  );
+}
+
+export default {
+  title: () => t('profile.title'),
+  render(context) {
+    const state = store.get();
+    return h('section', { class: 'page' },
+      h('h1', {}, t('profile.title')),
+      pseudoSection(state),
+      displaySection(state.settings),
+      learningSection(state.settings),
+      dataSection(state),
+      persistSection(),
+      installSection(context),
+      resetSection(),
+    );
+  },
+};

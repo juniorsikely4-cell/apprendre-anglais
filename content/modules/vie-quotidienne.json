@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "vie-quotidienne",
+  "order": 3,
+  "title": "Vie quotidienne",
+  "titleEn": "Everyday life",
+  "description": "Faire ses courses, trouver un logement, aller chez le médecin ou à la pharmacie, gérer sa banque et son téléphone.",
+  "levels": [
+    "A2",
+    "B1"
+  ],
+  "icon": "icons/modules/vie-quotidienne.svg",
+  "color": "#8a4b08",
+  "puzzle": {
+    "image": "puzzles/vie-quotidienne.svg",
+    "alt": "Une rue animée avec une boulangerie, une pharmacie et un marché."
+  },
+  "requires": [
+    "voyage"
+  ]
+}

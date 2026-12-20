@@ -1,0 +1,269 @@
+{
+  "app": {
+    "name": "Anglais pas à pas",
+    "tagline": "L'anglais gratuit, du premier « hello » aux courriers officiels.",
+    "skipLink": "Aller au contenu",
+    "loading": "Chargement…",
+    "offline": "Hors ligne : la progression est enregistrée, le classement est indisponible.",
+    "backOnline": "Connexion rétablie.",
+    "updateAvailable": "Une nouvelle version du site est disponible.",
+    "updateReload": "Mettre à jour",
+    "offlineReady": "Le site est prêt à fonctionner sans connexion.",
+    "storageUnavailable": "Votre navigateur bloque l'enregistrement local (navigation privée ?). Votre progression sera perdue à la fermeture de la page.",
+    "errorTitle": "Un problème est survenu",
+    "errorText": "Cette page n'a pas pu s'afficher. Rechargez la page ; si le problème continue, signalez-le sur GitHub.",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "confirm": "Confirmer",
+    "back": "Retour"
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "home": "Accueil",
+    "dashboard": "Tableau de bord",
+    "dashboardShort": "Accueil",
+    "map": "Parcours",
+    "review": "Réviser",
+    "chest": "Coffre",
+    "shop": "Boutique",
+    "leaderboard": "Classement",
+    "profile": "Profil",
+    "about": "À propos",
+    "privacy": "Confidentialité"
+  },
+  "home": {
+    "title": "Apprendre l'anglais, pas à pas",
+    "intro": "Des leçons courtes, des exercices variés, de la prononciation au micro et des puzzles à compléter. Gratuit, sans publicité, sans compte obligatoire.",
+    "start": "Commencer",
+    "continue": "Continuer mon apprentissage",
+    "placement": "Faire le test de niveau",
+    "featuresTitle": "Ce que vous trouverez ici",
+    "features": [
+      {
+        "title": "De A1 à C1",
+        "text": "Des bases (se présenter, compter) jusqu'aux entretiens d'embauche et aux courriers administratifs."
+      },
+      {
+        "title": "Écouter et parler",
+        "text": "Chaque mot et chaque dialogue est lu à voix haute. Entraînez votre prononciation au micro."
+      },
+      {
+        "title": "Motivant",
+        "text": "Jetons, série quotidienne, badges et un puzzle à compléter pour chaque parcours."
+      },
+      {
+        "title": "Partout, même sans réseau",
+        "text": "Installez le site sur votre téléphone : il fonctionne hors ligne."
+      }
+    ],
+    "privacyNote": "Votre progression reste sur votre appareil. Un compte est facultatif."
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "greeting": "Bonjour !",
+    "greetingNamed": "Bonjour {name} !",
+    "dailyGoal": "Objectif du jour",
+    "dailyGoalProgress": "{done} / {goal} XP",
+    "dailyGoalDone": "Objectif atteint, bravo !",
+    "streak": "Série",
+    "streakDays": "{count} jour(s)",
+    "xp": "XP",
+    "tokens": "Jetons",
+    "lessonsDone": "Leçons terminées",
+    "continueTitle": "Reprendre",
+    "continueLesson": "Continuer « {title} »",
+    "suggestedTitle": "Pour commencer",
+    "suggestedText": "Nous vous conseillons de commencer par le premier module, ou de passer le test de niveau pour savoir où démarrer.",
+    "openMap": "Voir tous les parcours",
+    "exportReminderTitle": "Pensez à sauvegarder",
+    "exportReminderText": "Votre progression est enregistrée dans ce navigateur uniquement. Exportez-la de temps en temps pour ne pas la perdre.",
+    "exportNow": "Exporter ma progression"
+  },
+  "map": {
+    "title": "Parcours",
+    "intro": "Choisissez un parcours. Vous pouvez suivre l'ordre conseillé ou aller directement à ce qui vous intéresse.",
+    "levels": "Niveaux {levels}",
+    "lessonCount": "{done} / {total} leçon(s)",
+    "noLessons": "Leçons en préparation",
+    "transversal": "À consulter à tout moment",
+    "recommended": "Conseillé avant : {modules}",
+    "moduleNotFound": "Ce parcours n'existe pas.",
+    "lessonsTitle": "Leçons",
+    "minutes": "{count} min",
+    "status": {
+      "new": "À découvrir",
+      "started": "Commencée",
+      "completed": "Terminée"
+    },
+    "puzzleTitle": "Puzzle du parcours",
+    "puzzleText": "Chaque leçon terminée ajoute une pièce. Toutes les pièces seront visibles dans le coffre (phase 5)."
+  },
+  "lesson": {
+    "notFound": "Cette leçon n'existe pas ou a été déplacée.",
+    "level": "Niveau {level}",
+    "duration": "Environ {count} minutes",
+    "objectives": "Objectifs",
+    "vocabulary": "Vocabulaire",
+    "dialogue": "Dialogue",
+    "showTranslation": "Afficher la traduction",
+    "hideTranslation": "Masquer la traduction",
+    "grammar": "Grammaire",
+    "pitfalls": "Erreurs fréquentes",
+    "examples": "Exemples",
+    "exercises": "Exercices",
+    "exercisesCount": "{count} exercice(s), dont le mini-bilan",
+    "startExercises": "Commencer les exercices",
+    "summary": "À retenir",
+    "variantUK": "anglais britannique",
+    "variantUS": "anglais américain",
+    "reportError": "Signaler une erreur dans cette leçon",
+    "imageCredit": "Image : {credit}"
+  },
+  "placeholder": {
+    "title": "Bientôt disponible",
+    "text": "Cette page sera construite pendant la phase {phase} du projet.",
+    "willDo": "Elle permettra de :"
+  },
+  "pages": {
+    "placement": {
+      "title": "Test de niveau",
+      "phase": "3 et 7",
+      "items": [
+        "répondre à 20 à 30 questions qui s'adaptent à vos réponses",
+        "obtenir une estimation de votre niveau (A1 à C1)",
+        "savoir par quel parcours commencer"
+      ]
+    },
+    "exercise": {
+      "title": "Exercices",
+      "phase": "3",
+      "items": [
+        "faire les exercices de la leçon (QCM, traduction, dictée, prononciation…)",
+        "voir la correction et les explications",
+        "gagner des jetons et des XP"
+      ]
+    },
+    "review": {
+      "title": "Révision",
+      "phase": "3",
+      "items": [
+        "réviser le vocabulaire avec des flashcards",
+        "revoir les mots au bon moment grâce à la répétition espacée",
+        "retravailler vos erreurs"
+      ]
+    },
+    "chest": {
+      "title": "Coffre",
+      "phase": "5",
+      "items": [
+        "voir vos jetons, pièces de puzzle et badges",
+        "admirer vos puzzles terminés",
+        "ouvrir le coffre avec une animation"
+      ]
+    },
+    "shop": {
+      "title": "Boutique",
+      "phase": "5",
+      "items": [
+        "dépenser vos jetons pour des indices",
+        "débloquer des thèmes de couleur et des avatars",
+        "jamais d'argent réel"
+      ]
+    },
+    "leaderboard": {
+      "title": "Classement",
+      "phase": "6",
+      "items": [
+        "comparer vos XP de la semaine et depuis le début",
+        "apparaître sous un pseudo uniquement",
+        "participer seulement si vous créez un compte"
+      ]
+    }
+  },
+  "profile": {
+    "title": "Profil et réglages",
+    "pseudoTitle": "Pseudo",
+    "pseudoLabel": "Votre pseudo (facultatif)",
+    "pseudoHelp": "Utilisé pour vous saluer. Il ne sera visible au classement que si vous créez un compte.",
+    "pseudoSaved": "Pseudo enregistré.",
+    "displayTitle": "Affichage",
+    "theme": "Thème",
+    "themeAuto": "Comme l'appareil",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "textSize": "Taille du texte",
+    "textSizes": {
+      "0.9": "Petite",
+      "1": "Normale",
+      "1.15": "Grande",
+      "1.3": "Très grande"
+    },
+    "dyslexiaFont": "Police adaptée à la dyslexie (OpenDyslexic)",
+    "motion": "Animations",
+    "motionAuto": "Comme l'appareil",
+    "motionOn": "Activées",
+    "motionOff": "Désactivées",
+    "learningTitle": "Apprentissage",
+    "accent": "Accent de la voix anglaise",
+    "accentGB": "Britannique (Royaume-Uni)",
+    "accentUS": "Américain (États-Unis)",
+    "speechRate": "Vitesse de lecture",
+    "speechRateSlow": "Lente (0,7x)",
+    "speechRateNormal": "Normale (1x)",
+    "dailyGoal": "Objectif quotidien",
+    "dailyGoalOption": "{xp} XP par jour",
+    "dataTitle": "Mes données",
+    "dataIntro": "Votre progression est enregistrée dans ce navigateur. Exportez-la pour la garder en sécurité ou la transférer sur un autre appareil.",
+    "export": "Exporter ma progression",
+    "import": "Importer une progression",
+    "importConfirm": "Importer ce fichier remplacera votre progression actuelle sur cet appareil. Continuer ?",
+    "importDone": "Progression importée.",
+    "importError": "Ce fichier n'a pas pu être importé : {reason}",
+    "exportDone": "Fichier de sauvegarde téléchargé.",
+    "lastExport": "Dernier export : {date}",
+    "neverExported": "Jamais exportée.",
+    "persistTitle": "Protection contre l'effacement",
+    "persistGranted": "Le navigateur s'est engagé à ne pas effacer vos données automatiquement.",
+    "persistDenied": "Le navigateur peut effacer vos données s'il manque d'espace ou si vous ne revenez pas pendant longtemps (Safari : 7 jours). Installez le site ou exportez régulièrement.",
+    "persistUnknown": "Ce navigateur ne permet pas de vérifier la protection des données.",
+    "persistAsk": "Demander la protection",
+    "installTitle": "Installer l'application",
+    "installText": "Ajoutez le site à votre écran d'accueil : il s'ouvrira comme une application et fonctionnera hors ligne.",
+    "installButton": "Installer",
+    "installIos": "Sur iPhone ou iPad : touchez le bouton Partager, puis « Sur l'écran d'accueil ».",
+    "installed": "Le site est déjà installé sur cet appareil.",
+    "resetTitle": "Tout effacer",
+    "resetText": "Supprime définitivement toute votre progression de cet appareil.",
+    "resetButton": "Effacer ma progression",
+    "resetConfirm": "Êtes-vous sûr ? Toute votre progression sur cet appareil sera supprimée. Pensez à l'exporter avant.",
+    "resetDone": "Progression effacée."
+  },
+  "about": {
+    "title": "À propos",
+    "body": [
+      "**Anglais pas à pas** est un site gratuit et open source pour apprendre l'anglais quand on parle français : de l'anglais de voyage à l'anglais administratif et professionnel.",
+      "Le site ne contient ni publicité ni achat. Les jetons se gagnent uniquement en apprenant.",
+      "**Licences**\n- Code : licence MIT.\n- Contenu pédagogique (leçons, textes, images de puzzle) : licence Creative Commons CC BY-SA 4.0.\n- Images de vocabulaire : OpenMoji (CC BY-SA 4.0).\n- Polices : Atkinson Hyperlegible et OpenDyslexic (SIL Open Font License).",
+      "**Contribuer**\nUne erreur dans une leçon ? Une idée de leçon ? Le code et le contenu sont sur GitHub. Ajouter une leçon revient à ajouter un fichier : le guide CONTRIBUTING.md explique tout pas à pas.",
+      "**Niveaux**\nLes niveaux indiqués (A1 à C1) suivent le Cadre européen commun de référence pour les langues (CECRL). Ce sont des repères : ce site ne délivre pas de certification."
+    ],
+    "sourceCode": "Voir le code source sur GitHub"
+  },
+  "privacy": {
+    "title": "Confidentialité",
+    "body": [
+      "**En résumé** : sans compte, aucune donnée ne quitte votre appareil. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.",
+      "**Sans compte**\nVotre progression (leçons, jetons, réglages) est enregistrée dans le stockage local de votre navigateur (localStorage). Elle n'est envoyée à personne. Vous pouvez l'exporter, l'importer ou l'effacer depuis la page Profil.",
+      "**Reconnaissance vocale**\nLes exercices de prononciation utilisent la reconnaissance vocale de votre navigateur. Dans Chrome et Edge, le son de votre voix est envoyé aux serveurs de Google ou de Microsoft pour être transcrit, selon leurs propres conditions. Ce site ne reçoit ni ne conserve aucun enregistrement. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
+      "**Enregistrements de votre voix**\nLes exercices de répétition enregistrent votre voix pour que vous puissiez vous réécouter. Cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
+      "**Avec un compte (facultatif)**\nLe compte sera proposé dans une prochaine version. Il ne demandera que votre adresse e-mail (pour la connexion) et un pseudo. Votre adresse ne sera jamais affichée ni partagée. Vous pourrez supprimer votre compte et toutes vos données à tout moment, en un clic.",
+      "**Hébergement**\nLe site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub peut enregistrer temporairement l'adresse IP des visiteurs pour des raisons de sécurité.",
+      "**Vos droits**\nConformément au RGPD, vous pouvez accéder à vos données, les corriger ou les supprimer. Sans compte, vous les contrôlez entièrement depuis la page Profil. Pour toute question, ouvrez un ticket sur le dépôt GitHub du projet."
+    ]
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "Cette adresse ne correspond à aucune page du site.",
+    "home": "Retour à l'accueil"
+  }
+}

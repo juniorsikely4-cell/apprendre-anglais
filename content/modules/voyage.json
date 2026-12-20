@@ -1,0 +1,16 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "voyage",
+  "order": 2,
+  "title": "Voyage",
+  "titleEn": "Travel",
+  "description": "Se débrouiller en voyage : aéroport, douane, hôtel, restaurant, transports, demander son chemin, faire des achats et gérer une urgence.",
+  "levels": ["A1", "A2"],
+  "icon": "icons/modules/voyage.svg",
+  "color": "#1f6f8b",
+  "puzzle": {
+    "image": "puzzles/voyage.svg",
+    "alt": "Une valise couverte d'autocollants devant un avion au décollage, au coucher du soleil."
+  },
+  "requires": ["bases"]
+}

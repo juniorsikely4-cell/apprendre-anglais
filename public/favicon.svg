@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Logo : une bulle de dialogue contenant trois marches (« pas à pas »). -->
+  <rect width="64" height="64" rx="14" fill="#2353a8"/>
+  <path d="M12 14h40a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H28l-10 8v-8h-6a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" fill="#fff"/>
+  <rect x="18" y="31" width="8" height="7" rx="1.5" fill="#f59e0b"/>
+  <rect x="28" y="26" width="8" height="12" rx="1.5" fill="#2f9583"/>
+  <rect x="38" y="20" width="8" height="18" rx="1.5" fill="#2353a8"/>
+</svg>

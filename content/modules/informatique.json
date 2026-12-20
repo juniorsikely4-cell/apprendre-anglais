@@ -1,0 +1,21 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "informatique",
+  "order": 6,
+  "title": "Anglais technique informatique",
+  "titleEn": "IT English",
+  "description": "Réseaux, systèmes, support utilisateur, tickets et documentation technique.",
+  "levels": [
+    "B1",
+    "B2"
+  ],
+  "icon": "icons/modules/informatique.svg",
+  "color": "#0f6b5f",
+  "puzzle": {
+    "image": "puzzles/informatique.svg",
+    "alt": "Une salle serveur avec des câbles colorés et des voyants lumineux."
+  },
+  "requires": [
+    "bases"
+  ]
+}

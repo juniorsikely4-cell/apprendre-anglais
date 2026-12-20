@@ -1,0 +1,462 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "lesson.schema.json",
+  "title": "Leçon",
+  "description": "Une leçon = un fichier JSON dans content/lessons/. Le site la découvre seul au moment de la construction : aucune ligne de code à modifier. Les textes destinés à l'apprenant sont en français (consignes, explications) ; le contenu étudié est en anglais.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "module", "order", "level", "title", "titleEn", "duration", "objectives", "vocabulary", "exercises", "checkpoint"],
+  "properties": {
+    "$schema": { "type": "string", "description": "Chemin vers ce schéma, pour l'autocomplétion dans l'éditeur (facultatif)." },
+    "id": {
+      "$ref": "#/$defs/slug",
+      "description": "Identifiant unique, identique au nom du fichier sans .json. Convention : <module>-<numéro sur 2 chiffres>-<sujet>, ex. \"voyage-03-hotel\"."
+    },
+    "module": { "$ref": "#/$defs/slug", "description": "Identifiant du module (doit exister dans content/modules/)." },
+    "order": { "type": "integer", "minimum": 1, "description": "Position de la leçon dans son module." },
+    "level": { "$ref": "#/$defs/cefr", "description": "Niveau CECRL visé." },
+    "title": { "type": "string", "minLength": 1, "description": "Titre en français." },
+    "titleEn": { "type": "string", "minLength": 1, "description": "Titre en anglais." },
+    "duration": { "type": "integer", "minimum": 3, "maximum": 60, "description": "Durée estimée en minutes." },
+    "accent": { "enum": ["en-GB", "en-US"], "description": "Accent par défaut de la synthèse vocale pour cette leçon. Si absent, on utilise le réglage de l'utilisateur." },
+    "objectives": {
+      "type": "array", "minItems": 1, "maxItems": 6,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Ce que l'apprenant saura faire, formulé « Je sais… » ou « Être capable de… »."
+    },
+    "vocabulary": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "#/$defs/vocabItem" },
+      "description": "Vocabulaire de la leçon. Chaque mot entre automatiquement dans les flashcards de révision quand la leçon est terminée."
+    },
+    "dialogue": { "$ref": "#/$defs/dialogue" },
+    "grammar": { "$ref": "#/$defs/grammar" },
+    "exercises": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "#/$defs/exercise" },
+      "description": "Exercices, joués dans l'ordre."
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["summary", "passScore", "exercises"],
+      "description": "Mini-bilan de fin de leçon. Le réussir donne la pièce de puzzle.",
+      "properties": {
+        "summary": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Points clés à retenir, en français." },
+        "passScore": { "type": "integer", "minimum": 50, "maximum": 100, "description": "Score minimum en % pour valider la leçon." },
+        "exercises": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/exercise" } }
+      }
+    },
+    "authors": { "type": "array", "items": { "type": "string" }, "description": "Pseudos GitHub des auteurs (facultatif)." },
+    "reviewedBy": { "type": "array", "items": { "type": "string" }, "description": "Pseudos des relecteurs (facultatif, recommandé)." }
+  },
+
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "cefr": { "enum": ["A1", "A2", "B1", "B2", "C1"] },
+    "accent": { "enum": ["en-GB", "en-US", "any"] },
+    "richText": {
+      "type": "string",
+      "description": "Texte en français avec mise en forme légère : **gras**, *italique*, listes commençant par « - ». Le HTML est interdit (il serait affiché tel quel, par sécurité)."
+    },
+    "answerPattern": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Réponse acceptée, avec une syntaxe compacte : [a|b] = « a » ou « b » ; (mot) = facultatif. Ex. : \"I'd like to [book|reserve] a (double) room\" accepte 4 phrases. Majuscules, ponctuation, apostrophes typographiques et contractions (I'm = I am) sont tolérées automatiquement : inutile de les lister."
+    },
+    "answers": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "#/$defs/answerPattern" },
+      "description": "Liste des réponses acceptées. La PREMIÈRE est la réponse modèle affichée après correction."
+    },
+    "bilingual": {
+      "type": "object", "additionalProperties": false, "required": ["en", "fr"],
+      "properties": { "en": { "type": "string", "minLength": 1 }, "fr": { "type": "string", "minLength": 1 } }
+    },
+    "media": {
+      "type": "object", "additionalProperties": false, "required": ["src", "alt"],
+      "description": "Image : chemin dans /public et texte alternatif OBLIGATOIRE (accessibilité).",
+      "properties": {
+        "src": { "type": "string" },
+        "alt": { "type": "string", "minLength": 1 },
+        "credit": { "type": "string" }
+      }
+    },
+
+    "vocabItem": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "en", "fr"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Unique dans la leçon. Sert de clé pour les flashcards." },
+        "en": { "type": "string", "minLength": 1, "description": "Mot ou expression en anglais, avec son article si utile (\"a suitcase\")." },
+        "fr": { "type": "string", "minLength": 1, "description": "Traduction française." },
+        "ipa": { "type": "string", "description": "Transcription phonétique API, ex. \"/ˈsuːtkeɪs/\" (facultatif)." },
+        "pos": { "enum": ["noun", "verb", "adjective", "adverb", "phrase", "preposition", "pronoun", "number", "other"], "description": "Nature du mot (facultatif)." },
+        "variant": { "enum": ["UK", "US"], "description": "À préciser seulement si le mot est propre à un pays (ex. \"lift\" = UK, \"elevator\" = US)." },
+        "example": { "$ref": "#/$defs/bilingual", "description": "Phrase d'exemple (facultatif, recommandé)." },
+        "image": { "$ref": "#/$defs/media" },
+        "audio": { "type": "string", "description": "Enregistrement MP3 facultatif dans /public/audio. S'il manque, la synthèse vocale du navigateur lit le mot." }
+      }
+    },
+
+    "dialogue": {
+      "type": "object", "additionalProperties": false,
+      "required": ["context", "speakers", "lines"],
+      "description": "Dialogue modèle, lu par la synthèse vocale. La transcription anglaise et sa traduction sont toujours affichables (accessibilité).",
+      "properties": {
+        "title": { "type": "string" },
+        "context": { "type": "string", "description": "La situation, en français." },
+        "speakers": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["id", "name"],
+            "properties": {
+              "id": { "$ref": "#/$defs/slug" },
+              "name": { "type": "string" },
+              "voice": { "enum": ["female", "male", "any"], "default": "any", "description": "Préférence de voix. Elle est appliquée seulement si le navigateur en propose une qui correspond." },
+              "accent": { "enum": ["en-GB", "en-US"] }
+            }
+          }
+        },
+        "lines": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["speaker", "en", "fr"],
+            "properties": {
+              "speaker": { "$ref": "#/$defs/slug" },
+              "en": { "type": "string", "minLength": 1 },
+              "fr": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "description": "Remarque culturelle ou de prononciation, en français (facultatif)." }
+            }
+          }
+        }
+      }
+    },
+
+    "grammar": {
+      "type": "object", "additionalProperties": false,
+      "required": ["title", "explanation", "examples"],
+      "properties": {
+        "title": { "type": "string" },
+        "explanation": { "$ref": "#/$defs/richText" },
+        "examples": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/bilingual" } },
+        "pitfalls": { "type": "array", "items": { "type": "string" }, "description": "Erreurs fréquentes des francophones (facultatif, très utile)." },
+        "seeAlso": { "type": "array", "items": { "$ref": "#/$defs/slug" }, "description": "Identifiants d'autres leçons à consulter (ex. : une leçon du module Grammaire)." }
+      }
+    },
+
+    "exerciseBase": {
+      "description": "Champs communs à tous les exercices.",
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Unique dans la leçon." },
+        "type": { "type": "string" },
+        "instruction": { "type": "string", "description": "Consigne en français. Si absente, une consigne par défaut propre au type est affichée." },
+        "hint": { "type": "string", "description": "Indice en français, débloqué avec des jetons (facultatif)." },
+        "explanation": { "$ref": "#/$defs/richText", "description": "Explication affichée après la réponse, juste ou fausse (facultatif, recommandé)." },
+        "skills": {
+          "type": "array", "uniqueItems": true,
+          "items": { "enum": ["vocabulary", "grammar", "listening", "reading", "writing", "speaking", "translation"] },
+          "description": "Compétences travaillées, pour les statistiques et certains badges."
+        }
+      }
+    },
+
+    "exercise": {
+      "description": "Le champ \"type\" détermine les autres champs.",
+      "oneOf": [
+        { "$ref": "#/$defs/mcq" },
+        { "$ref": "#/$defs/gapFill" },
+        { "$ref": "#/$defs/translation" },
+        { "$ref": "#/$defs/wordOrder" },
+        { "$ref": "#/$defs/matching" },
+        { "$ref": "#/$defs/dictation" },
+        { "$ref": "#/$defs/pronunciation" },
+        { "$ref": "#/$defs/shadowing" },
+        { "$ref": "#/$defs/roleplay" },
+        { "$ref": "#/$defs/comprehension" },
+        { "$ref": "#/$defs/flashcards" }
+      ]
+    },
+
+    "choice": {
+      "type": "object", "additionalProperties": false, "required": ["text", "correct"],
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "correct": { "type": "boolean" },
+        "feedback": { "type": "string", "description": "Message propre à ce choix, en français (facultatif)." }
+      }
+    },
+
+    "mcq": {
+      "description": "QCM. Plusieurs choix peuvent être corrects (des cases à cocher sont alors affichées).",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "prompt", "choices"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "mcq" },
+        "prompt": { "type": "string", "minLength": 1, "description": "La question." },
+        "promptAudio": { "type": "boolean", "default": false, "description": "true : la question est aussi lue à voix haute." },
+        "shuffle": { "type": "boolean", "default": true },
+        "choices": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/choice" }, "contains": { "properties": { "correct": { "const": true } } } }
+      }
+    },
+
+    "gapFill": {
+      "description": "Texte à trous. Chaque « ___ » (trois tirets bas) est un trou, dans l'ordre de la liste gaps.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "text", "gaps"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "gap_fill" },
+        "text": { "type": "string", "pattern": "___", "description": "Texte anglais contenant un ou plusieurs « ___ »." },
+        "translation": { "type": "string", "description": "Traduction française de la phrase complète (aide facultative)." },
+        "gaps": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["answers"],
+            "properties": {
+              "answers": { "$ref": "#/$defs/answers" },
+              "options": { "type": "array", "minItems": 2, "items": { "type": "string" }, "description": "Si présent, l'apprenant choisit dans une liste au lieu de taper (plus facile)." }
+            }
+          }
+        }
+      }
+    },
+
+    "keyPoint": {
+      "type": "object", "additionalProperties": false, "required": ["label", "accept"],
+      "properties": {
+        "label": { "type": "string", "description": "Ce qui est vérifié, en français (ex. « formule de politesse finale »)." },
+        "accept": { "$ref": "#/$defs/answers", "description": "Expressions dont la présence valide ce point." }
+      }
+    },
+
+    "translation": {
+      "description": "Traduction FR→EN ou EN→FR, d'une phrase jusqu'à un courrier. Pour \"sentence\" : correction automatique tolérante. Pour \"paragraph\" et \"document\" : détection des points clés + auto-évaluation guidée en comparant avec le modèle.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "direction", "source", "answers"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "translation" },
+        "direction": { "enum": ["fr-en", "en-fr"] },
+        "length": { "enum": ["sentence", "paragraph", "document"], "default": "sentence" },
+        "source": { "type": "string", "minLength": 1, "description": "Texte à traduire. Les retours à la ligne (\\n) sont conservés." },
+        "answers": { "$ref": "#/$defs/answers", "description": "Pour paragraph/document, une seule réponse modèle suffit." },
+        "keyPoints": { "type": "array", "items": { "$ref": "#/$defs/keyPoint" }, "description": "Obligatoire en pratique pour paragraph/document." },
+        "tolerance": { "enum": ["strict", "normal", "lenient"], "default": "normal", "description": "Fautes de frappe tolérées : strict = aucune, normal = 1 pour ~8 lettres, lenient = 1 pour ~5 lettres. Une réponse acceptée avec faute est signalée « presque juste »." }
+      },
+      "if": { "properties": { "length": { "enum": ["paragraph", "document"] } }, "required": ["length"] },
+      "then": { "required": ["keyPoints"] }
+    },
+
+    "wordOrder": {
+      "description": "Remettre les mots dans l'ordre. words = la phrase dans le BON ordre ; le site mélange lui-même.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "words"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "word_order" },
+        "words": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } },
+        "distractors": { "type": "array", "items": { "type": "string" }, "description": "Mots pièges en plus, à ne pas utiliser (facultatif)." },
+        "alternatives": { "type": "array", "items": { "type": "array", "items": { "type": "string" } }, "description": "Autres ordres corrects (ex. adverbe déplaçable)." },
+        "translation": { "type": "string", "description": "Sens de la phrase en français, affiché comme aide." }
+      }
+    },
+
+    "matching": {
+      "description": "Associer : mot anglais ↔ traduction, ou mot anglais ↔ image.",
+      "type": "object",
+      "required": ["type", "mode", "pairs"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "matching" },
+        "mode": { "enum": ["translation", "image"] },
+        "pairs": {
+          "type": "array", "minItems": 3, "maxItems": 8,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["en"],
+            "properties": {
+              "en": { "type": "string" },
+              "fr": { "type": "string" },
+              "image": { "$ref": "#/$defs/media" }
+            }
+          }
+        }
+      },
+      "allOf": [
+        { "$ref": "#/$defs/exerciseBase" },
+        {
+          "if": { "properties": { "mode": { "const": "image" } } },
+          "then": { "properties": { "pairs": { "items": { "required": ["en", "image"] } } } },
+          "else": { "properties": { "pairs": { "items": { "required": ["en", "fr"] } } } }
+        }
+      ]
+    },
+
+    "dictation": {
+      "description": "Dictée : la phrase est lue par la synthèse vocale, l'apprenant l'écrit. Fonctionne sur tous les navigateurs qui ont la synthèse vocale.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "text"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "dictation" },
+        "text": { "type": "string", "minLength": 1, "description": "Texte lu (et réponse modèle)." },
+        "answers": { "$ref": "#/$defs/answers", "description": "Variantes acceptées en plus de text (ex. chiffres écrits en lettres)." },
+        "accent": { "enum": ["en-GB", "en-US"] },
+        "maxPlays": { "type": "integer", "minimum": 1, "description": "Nombre d'écoutes maximum (absent = illimité)." },
+        "showWordCount": { "type": "boolean", "default": true }
+      }
+    },
+
+    "pronunciation": {
+      "description": "Lire une phrase au micro. Le score est calculé en comparant la transcription du navigateur au texte attendu, mot par mot. Sans reconnaissance vocale, le mode de secours s'applique automatiquement.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "text"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "pronunciation" },
+        "text": { "type": "string", "minLength": 1 },
+        "translation": { "type": "string" },
+        "ipa": { "type": "string" },
+        "accent": { "$ref": "#/$defs/accent", "default": "any" },
+        "passScore": { "type": "integer", "minimum": 50, "maximum": 100, "default": 80 },
+        "tips": { "type": "array", "items": { "type": "string" }, "description": "Conseils de prononciation en français." },
+        "fallback": { "enum": ["self-assess", "dictation"], "default": "self-assess", "description": "Sans micro : self-assess = écouter, s'enregistrer si possible, puis s'auto-évaluer ; dictation = l'exercice devient une dictée de la même phrase." }
+      }
+    },
+
+    "shadowing": {
+      "description": "Répétition (shadowing) : écouter une phrase, la répéter en s'enregistrant, réécouter les deux pour comparer, puis s'auto-évaluer. L'enregistrement reste sur l'appareil.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "lines"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "shadowing" },
+        "lines": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["en", "fr"],
+            "properties": {
+              "en": { "type": "string" },
+              "fr": { "type": "string" },
+              "focus": { "type": "string", "description": "Point d'attention, en français (ex. « le h de hotel se prononce »)." }
+            }
+          }
+        },
+        "rate": { "enum": [0.7, 1], "description": "Vitesse imposée (absent = réglage de l'utilisateur)." }
+      }
+    },
+
+    "roleplay": {
+      "description": "Jeu de rôle guidé. Les répliques npc sont lues par la synthèse vocale ; pour chaque réplique user, l'apprenant parle (ou écrit) et sa réponse est comparée à answers puis à keywords.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "scenario", "userRole", "npcRole", "steps"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "roleplay" },
+        "scenario": { "type": "string", "description": "La situation, en français." },
+        "userRole": { "type": "string", "description": "Le rôle de l'apprenant, en français." },
+        "npcRole": { "type": "string", "description": "Le rôle de l'interlocuteur, en anglais (affiché comme nom)." },
+        "steps": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object", "additionalProperties": false, "required": ["who", "en", "fr"],
+                "properties": {
+                  "who": { "const": "npc" },
+                  "en": { "type": "string" },
+                  "fr": { "type": "string" }
+                }
+              },
+              {
+                "type": "object", "additionalProperties": false, "required": ["who", "goal", "answers"],
+                "properties": {
+                  "who": { "const": "user" },
+                  "goal": { "type": "string", "description": "Ce que l'apprenant doit dire, en français (ex. « Dites que vous avez une réservation »)." },
+                  "answers": { "$ref": "#/$defs/answers", "description": "Réponses modèles. La première est proposée si l'apprenant est bloqué." },
+                  "keywords": { "type": "array", "items": { "$ref": "#/$defs/answerPattern" }, "description": "Mots indispensables : si tous sont présents, la réplique est acceptée même si elle diffère des modèles." }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+
+    "question": {
+      "description": "Question de compréhension.",
+      "oneOf": [
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "prompt", "choices"],
+          "properties": {
+            "kind": { "const": "mcq" },
+            "prompt": { "type": "string" },
+            "choices": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/choice" } }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "statement", "answer"],
+          "properties": {
+            "kind": { "const": "true_false" },
+            "statement": { "type": "string" },
+            "answer": { "type": "boolean" },
+            "justification": { "type": "string", "description": "Passage du texte qui justifie la réponse." }
+          }
+        },
+        {
+          "type": "object", "additionalProperties": false, "required": ["kind", "prompt", "answers"],
+          "properties": {
+            "kind": { "const": "short" },
+            "prompt": { "type": "string" },
+            "answers": { "$ref": "#/$defs/answers" }
+          }
+        }
+      ]
+    },
+
+    "comprehension": {
+      "description": "Compréhension écrite (reading : le texte est affiché) ou orale (listening : le texte est lu, la transcription reste accessible par un bouton).",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "mode", "text", "questions"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "comprehension" },
+        "mode": { "enum": ["reading", "listening"] },
+        "title": { "type": "string" },
+        "text": { "type": "string", "minLength": 1, "description": "Texte anglais. Pour listening, il sert de script et de transcription." },
+        "glossary": { "type": "array", "items": { "$ref": "#/$defs/bilingual" }, "description": "Mots difficiles expliqués (facultatif)." },
+        "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+      }
+    },
+
+    "flashcards": {
+      "description": "Session de flashcards au milieu d'une leçon. Rarement nécessaire : le vocabulaire de chaque leçon terminée alimente déjà la révision espacée.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "cards"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "flashcards" },
+        "cards": {
+          "oneOf": [
+            { "const": "all", "description": "Tout le vocabulaire de la leçon." },
+            { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/slug" }, "description": "Identifiants de mots du vocabulaire de la leçon." }
+          ]
+        },
+        "direction": { "enum": ["en-fr", "fr-en", "both"], "default": "both" }
+      }
+    }
+  }
+}

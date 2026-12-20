@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Anglais pas à pas</title>
+    <meta name="description" content="Apprendre l'anglais gratuitement, du niveau débutant (A1) au niveau avancé (C1) : voyage, vie quotidienne, administration, travail." />
+    <meta name="theme-color" content="#2353a8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <!--
+      Politique de sécurité du contenu (CSP) : le navigateur refuse tout script
+      ou ressource qui ne vient pas du site lui-même. Une protection
+      supplémentaire contre l'injection de code.
+      connect-src autorise Supabase (comptes et classement, phase 6).
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; worker-src 'self'; manifest-src 'self'; base-uri 'self'; form-action 'self'" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- Affiché si JavaScript est désactivé ou pendant le chargement. -->
+      <noscript>
+        <p style="padding: 1rem">Ce site a besoin de JavaScript pour fonctionner. Activez-le dans les réglages de votre navigateur.</p>
+      </noscript>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

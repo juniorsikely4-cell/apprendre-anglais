@@ -1,0 +1,103 @@
+/**
+ * Point d'entrée : c'est le premier fichier JavaScript exécuté.
+ * Il charge les styles et les polices, applique les réglages, construit la
+ * structure de la page, démarre le routeur et le mode hors ligne.
+ */
+
+// Polices hébergées avec le site (pas d'appel à Google Fonts) : seuls les
+// caractères latins sont inclus, pour rester léger.
+import '@fontsource/atkinson-hyperlegible/latin-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-700.css';
+import '@fontsource/atkinson-hyperlegible/latin-400-italic.css';
+import '@fontsource/atkinson-hyperlegible/latin-ext-400.css';
+import '@fontsource/atkinson-hyperlegible/latin-ext-700.css';
+import '@fontsource/opendyslexic/latin-400.css';
+import '@fontsource/opendyslexic/latin-700.css';
+
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/layout.css';
+import './styles/components.css';
+import './styles/pages.css';
+
+import { h } from './core/dom.js';
+import { setupPwa } from './core/pwa.js';
+import { applySettings, watchSystemPreferences } from './core/settings.js';
+import { createLayout } from './components/layout.js';
+import { showToast } from './components/toast.js';
+import { t } from './i18n/i18n.js';
+import { startRouter } from './router.js';
+import { store } from './storage/index.js';
+
+/**
+ * Liste des pages. Chaque page est chargée seulement quand on la visite
+ * (import() dynamique) : le premier affichage du site est plus rapide.
+ * Ordre important : la première route qui correspond est utilisée.
+ */
+const routes = [
+  { path: '/', load: () => import('./pages/home.js') },
+  { path: '/tableau-de-bord', load: () => import('./pages/dashboard.js') },
+  { path: '/test-de-niveau', load: () => import('./pages/placement.js') },
+  { path: '/parcours', load: () => import('./pages/map.js') },
+  { path: '/parcours/:module', load: () => import('./pages/module.js') },
+  { path: '/lecon/:id', load: () => import('./pages/lesson.js') },
+  { path: '/lecon/:id/exercices', load: () => import('./pages/exercise.js') },
+  { path: '/revision', load: () => import('./pages/review.js') },
+  { path: '/coffre', load: () => import('./pages/chest.js') },
+  { path: '/boutique', load: () => import('./pages/shop.js') },
+  { path: '/classement', load: () => import('./pages/leaderboard.js') },
+  { path: '/profil', load: () => import('./pages/profile.js') },
+  { path: '/a-propos', load: () => import('./pages/about.js') },
+  { path: '/confidentialite', load: () => import('./pages/privacy.js') },
+];
+const notFound = { path: '*', load: () => import('./pages/not-found.js') };
+
+function renderError() {
+  return h('section', { class: 'page' },
+    h('h1', {}, t('app.errorTitle')),
+    h('p', {}, t('app.errorText')),
+  );
+}
+
+// 1. Réglages d'affichage, appliqués avant tout affichage pour éviter un
+//    « flash » de mauvais thème.
+applySettings(store.get().settings);
+watchSystemPreferences(() => store.get().settings);
+let previousSettings = store.get().settings;
+store.subscribe((state) => {
+  if (state.settings !== previousSettings) {
+    previousSettings = state.settings;
+    applySettings(state.settings);
+  }
+});
+
+// 2. Structure de la page.
+const layout = createLayout();
+document.getElementById('app').replaceChildren(layout.root);
+
+// 3. Avertissements sur le stockage.
+if (store.loadError) {
+  showToast(store.loadError.message, { kind: 'error', duration: 15000 });
+} else if (!store.persistent) {
+  showToast(t('app.storageUnavailable'), { kind: 'error', duration: 15000 });
+}
+
+// 4. Routeur.
+startRouter({
+  routes,
+  notFound,
+  outlet: layout.main,
+  announcer: layout.announcer,
+  appName: t('app.name'),
+  onNavigate: layout.setActive,
+  renderError,
+});
+
+// 5. Mode hors ligne et mises à jour (seulement dans la version construite :
+//    en développement, le service worker gênerait le rechargement automatique).
+if (import.meta.env.PROD) {
+  setupPwa({
+    onNeedRefresh: (reload) => showToast(t('app.updateAvailable'), { action: { label: t('app.updateReload'), onClick: reload } }),
+    onOfflineReady: () => showToast(t('app.offlineReady'), { kind: 'success' }),
+  });
+}

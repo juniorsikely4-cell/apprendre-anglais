@@ -1,0 +1,18 @@
+{
+  "$schema": "../schemas/module.schema.json",
+  "id": "bases",
+  "order": 1,
+  "title": "Les bases",
+  "titleEn": "The basics",
+  "description": "Alphabet et prononciation, chiffres, dates, heures, salutations : de quoi se présenter et comprendre l'essentiel.",
+  "levels": [
+    "A1"
+  ],
+  "icon": "icons/modules/bases.svg",
+  "color": "#2f6b3a",
+  "puzzle": {
+    "image": "puzzles/bases.svg",
+    "alt": "Un lever de soleil sur des collines vertes, avec un chemin qui commence."
+  },
+  "requires": []
+}
