@@ -42,6 +42,18 @@ describe('choix de la voix', () => {
     expect(guessGender(voice('English 3', 'en-GB'))).toBeNull();
   });
 
+  it('utilise Karen en mode automatique quand elle est disponible', () => {
+    const karen = voice('Karen', 'en-AU', { localService: true });
+    const enhanced = voice('Karen (Enhanced)', 'en-AU', { localService: true });
+    const withKaren = [...VOICES, karen, enhanced];
+    expect(pickBestVoice(withKaren, { lang: 'en-GB' })).toBe(enhanced);
+    expect(pickBestVoice(withKaren, { lang: 'en-GB', gender: 'female' })).toBe(enhanced);
+    expect(pickBestVoice(withKaren, { lang: 'en-GB', preferredName: 'Daniel' }).name).toBe('Daniel');
+    expect(pickBestVoice(withKaren, { lang: 'en-GB', gender: 'male' }).name).toMatch(/Ryan|Daniel/);
+    expect(pickBestVoice(withKaren, { lang: 'en-US' }).name).toBe('Samantha');
+    expect(pickBestVoice(VOICES, { lang: 'en-GB' }).lang).toBe('en-GB');
+  });
+
   it('ne renvoie rien sans voix anglaise', () => {
     expect(pickBestVoice([voice('Thomas', 'fr-FR')], { lang: 'en-GB' })).toBeNull();
   });

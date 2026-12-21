@@ -79,6 +79,14 @@ export function pickBestVoice(voices, { lang, gender, preferredName } = {}) {
       return preferred;
     }
   }
+  // Karen est la voix du mode automatique, si l'appareil la propose.
+  // Garder le réglage américain et les répliques masculines distinctes.
+  if (lang?.toLowerCase() !== 'en-us' && gender !== 'male') {
+    const karen = englishVoices(voices)
+      .filter((voice) => voiceLang(voice) === 'en-au' && /\bkaren\b/i.test(voice.name ?? ''))
+      .sort((a, b) => scoreVoice(b) - scoreVoice(a))[0];
+    if (karen) return karen;
+  }
   let best = null;
   let bestScore = -1;
   for (const voice of voices) {
