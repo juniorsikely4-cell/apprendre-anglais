@@ -206,9 +206,12 @@ test('@essentiel téléphone : le clavier ne cache pas « Vérifier »', async (
     };
     localStorage.setItem('apprendre-anglais', JSON.stringify(state));
   }, { l: lesson, index });
-  // Rechargement : le site relit la progression enregistrée.
-  await page.goto(`#/lecon/${LESSON}/exercices`);
+  // Rechargement d'abord : le site relit la progression enregistrée.
+  // (Changer d'adresse avant de recharger ouvrirait la séance avec l'ancien
+  // état en mémoire, qui pourrait écraser la séance injectée.)
   await page.reload();
+  await expect(page.locator('main')).not.toHaveAttribute('aria-busy', 'true');
+  await page.goto(`#/lecon/${LESSON}/exercices`);
   await expect(page.locator('main')).not.toHaveAttribute('aria-busy', 'true');
   await passInterludes(page);
   await expect(page.locator('.exercise')).toHaveAttribute('data-exercise-id', lesson.exercises[index].id);
