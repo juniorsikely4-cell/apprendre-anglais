@@ -8,11 +8,15 @@
  *   - cartes de révision : la plus avancée (boîte la plus haute) ;
  *   - XP, jetons, compteurs : le plus grand ;
  *   - série : celle de la dernière activité ;
+ *   - erreurs à revoir : la plus récente par question, sauf si elle a été
+ *     corrigée depuis sur l'un des appareils ;
  *   - pièces de puzzle, badges, achats : la réunion des deux.
  * Les réglages (thème, taille du texte…) restent ceux de cet appareil.
  *
  * Fonction pure, testée dans tests/unit/account.test.js.
  */
+
+import { MAX_MISTAKES, mistakeKey, mistakeTime, trimResolved } from '../core/mistakes.js';
 
 const max = (a, b) => Math.max(a ?? 0, b ?? 0);
 const union = (a = [], b = []) => [...new Set([...a, ...b])];
@@ -86,17 +90,27 @@ function mergePuzzles(local = {}, remote = {}) {
   return result;
 }
 
-function mergeMistakes(local = [], remote = [], max = 100) {
-  const seen = new Set();
-  const result = [];
+/** Erreurs corrigées : la date la plus récente des deux appareils. */
+function mergeResolved(local = {}, remote = {}) {
+  const result = { ...remote };
+  for (const [key, date] of Object.entries(local)) if (!result[key] || date > result[key]) result[key] = date;
+  return trimResolved(result);
+}
+
+/**
+ * Erreurs : une seule ligne par question, la plus récente. Une erreur
+ * corrigée depuis (sur l'un des appareils) ne revient pas.
+ */
+function mergeMistakes(local = [], remote = [], resolved = {}) {
+  const byKey = new Map();
   for (const mistake of [...remote, ...local]) {
-    const key = `${mistake.lessonId}:${mistake.exerciseId}`;
-    if (!seen.has(key)) {
-      seen.add(key);
-      result.push(mistake);
-    }
+    const key = mistakeKey(mistake.lessonId, mistake.exerciseId);
+    if (resolved[key] && resolved[key] >= mistakeTime(mistake)) continue;
+    const known = byKey.get(key);
+    if (!known) byKey.set(key, mistake);
+    else byKey.set(key, { ...(mistakeTime(mistake) >= mistakeTime(known) ? mistake : known), ...(known.count || mistake.count ? { count: max(known.count, mistake.count) } : {}) });
   }
-  return result.slice(-max);
+  return [...byKey.values()].sort((a, b) => mistakeTime(a).localeCompare(mistakeTime(b))).slice(-MAX_MISTAKES);
 }
 
 /**
@@ -105,6 +119,7 @@ function mergeMistakes(local = [], remote = [], max = 100) {
  */
 export function mergeStates(local, remote) {
   if (!remote) return local;
+  const resolved = mergeResolved(local.srs.resolved, remote.srs.resolved);
   return {
     ...local,
     createdAt: [local.createdAt, remote.createdAt].filter(Boolean).sort()[0] ?? local.createdAt,
@@ -127,7 +142,8 @@ export function mergeStates(local, remote) {
     streak: mergeStreak(local.streak, remote.streak),
     srs: {
       cards: mergeCards(local.srs.cards, remote.srs.cards),
-      mistakes: mergeMistakes(local.srs.mistakes, remote.srs.mistakes),
+      mistakes: mergeMistakes(local.srs.mistakes, remote.srs.mistakes, resolved),
+      resolved,
     },
     inventory: {
       ...local.inventory,

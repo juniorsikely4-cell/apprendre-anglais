@@ -1,7 +1,8 @@
 /**
  * Traductions de l'interface.
  *
- * Tous les textes affichés par le site sont dans fr.json. Dans le code, on
+ * Tous les textes affichés par le site sont dans fr.json (sauf les longues
+ * pages « À propos » et « Confidentialité » : fr-pages.json). Dans le code, on
  * écrit t('dashboard.title') au lieu du texte lui-même. Avantages : un seul
  * fichier à relire pour corriger une faute, et une traduction de l'interface
  * dans une autre langue reste possible plus tard.

@@ -1,0 +1,185 @@
+{
+  "id": "activite-c1-desaccord",
+  "level": "C1",
+  "title": "Nuancer un désaccord en réunion",
+  "titleEn": "Disagreeing diplomatically",
+  "duration": 8,
+  "objective": "Suivre un échange nuancé, puis défendre un point de vue sans heurter.",
+  "exercises": [
+    {
+      "id": "ecoute-desaccord",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez l'échange, puis répondez.",
+      "dialogue": {
+        "context": "Une responsable et un collègue parlent du télétravail.",
+        "speakers": [
+          {
+            "id": "helen",
+            "name": "Helen",
+            "voice": "female"
+          },
+          {
+            "id": "david",
+            "name": "David",
+            "voice": "male"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "helen",
+            "en": "The figures speak for themselves: remote teams close fewer tickets. I'm inclined to bring everyone back to the office.",
+            "fr": "Les chiffres parlent d'eux-mêmes : les équipes à distance ferment moins de tickets. Je suis tentée de faire revenir tout le monde au bureau."
+          },
+          {
+            "speaker": "david",
+            "en": "I see where you're coming from, but I wonder whether we're comparing like with like. Remote staff tend to handle the most complex cases.",
+            "fr": "Je comprends votre raisonnement, mais je me demande si l'on compare des choses comparables. Les équipes à distance traitent plutôt les cas les plus complexes."
+          },
+          {
+            "speaker": "helen",
+            "en": "That's a fair point, although it doesn't account for the whole gap.",
+            "fr": "C'est juste, même si cela n'explique pas tout l'écart."
+          },
+          {
+            "speaker": "david",
+            "en": "Rather than rushing into a decision, we could run a three-month trial and measure resolution time as well.",
+            "fr": "Plutôt que de décider dans la précipitation, on pourrait faire un essai de trois mois et mesurer aussi le temps de résolution."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Quel est l'argument de David ?",
+          "choices": [
+            {
+              "text": "Les deux groupes ne traitent pas les mêmes cas.",
+              "correct": true
+            },
+            {
+              "text": "Les chiffres sont faux.",
+              "correct": false,
+              "feedback": "Il ne conteste pas les chiffres, mais la comparaison."
+            },
+            {
+              "text": "Le bureau est trop petit.",
+              "correct": false,
+              "feedback": "Il n'en est pas question."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Comment Helen réagit-elle ?",
+          "choices": [
+            {
+              "text": "Elle admet une partie de l'argument.",
+              "correct": true
+            },
+            {
+              "text": "Elle le rejette entièrement.",
+              "correct": false,
+              "feedback": "« That's a fair point » : elle reconnaît sa valeur."
+            },
+            {
+              "text": "Elle change complètement d'avis.",
+              "correct": false,
+              "feedback": "« although it doesn't account for the whole gap » : elle garde une réserve."
+            }
+          ]
+        }
+      ],
+      "explanation": "**to compare like with like** = comparer ce qui est comparable. **to account for** = expliquer (ici), et non « compter ».",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "donner-avis",
+      "type": "writing",
+      "instruction": "Vous participez à la réunion. Donnez votre avis en trois ou quatre phrases.",
+      "situation": "Reconnaissez un argument de Helen, apportez une nuance, faites une proposition concrète et justifiez-la.",
+      "glossary": [
+        {
+          "en": "I take your point",
+          "fr": "je comprends votre argument"
+        },
+        {
+          "en": "that said",
+          "fr": "cela dit"
+        },
+        {
+          "en": "I'd suggest + -ing",
+          "fr": "je proposerais de"
+        },
+        {
+          "en": "otherwise",
+          "fr": "sinon"
+        }
+      ],
+      "model": "I take your point about the figures. That said, they don't tell us how complex each ticket is. I'd suggest running a three-month trial with mixed teams, because it would allow us to compare similar cases before making a decision.",
+      "keyPoints": [
+        {
+          "label": "Reconnaître l'argument de l'autre",
+          "accept": [
+            "I take your point",
+            "I see",
+            "I understand",
+            "[fair|good|valid] point",
+            "I agree",
+            "you're right"
+          ],
+          "tip": "Avant de nuancer, montrez que vous avez entendu : « I take your point about… »."
+        },
+        {
+          "label": "Apporter une nuance",
+          "accept": [
+            "that said",
+            "however",
+            "although",
+            "nevertheless",
+            "having said that",
+            "on the other hand",
+            "even so",
+            "but",
+            "yet"
+          ],
+          "tip": "« That said » nuance avec plus de tact que « but »."
+        },
+        {
+          "label": "Faire une proposition",
+          "accept": [
+            "suggest",
+            "propose",
+            "recommend",
+            "we could",
+            "why not",
+            "how about",
+            "what if"
+          ],
+          "tip": "« I'd suggest running a trial » : « suggest » est suivi de « -ing », jamais de « to »."
+        },
+        {
+          "label": "Justifier",
+          "accept": [
+            "because",
+            "since",
+            "so that",
+            "otherwise",
+            "in order to",
+            "would allow",
+            "would help",
+            "would give",
+            "therefore"
+          ],
+          "tip": "Une proposition convainc mieux avec une raison : « because it would allow us to… »."
+        }
+      ],
+      "explanation": "Les Britanniques adoucissent souvent un désaccord : **I wonder whether…**, **I'm inclined to…**, **that said…** Le fond reste ferme, la forme reste courtoise.",
+      "skills": [
+        "writing"
+      ]
+    }
+  ]
+}

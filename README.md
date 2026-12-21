@@ -67,6 +67,8 @@ supabase/          base de données des comptes (script SQL, tests, guide)
 content/           le contenu pédagogique (licence CC BY-SA 4.0)
   modules/         un fichier par parcours (bases.json, voyage.json…)
   lessons/         un fichier par leçon (voyage-03-hotel.json…)
+  activities/      activités courtes B1 à C1, proposées après le test de niveau
+  home/            phrases du mini-exercice de l'accueil
   placement/       questions du test de niveau
   gamification/    barèmes : XP, jetons, badges, boutique
   schemas/         description du format attendu (JSON Schema)

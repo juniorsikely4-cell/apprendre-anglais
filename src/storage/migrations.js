@@ -7,6 +7,7 @@
  * version 1 en version 2, ajoutée à la liste MIGRATIONS ci-dessous. Au
  * chargement, chaque migration nécessaire est appliquée dans l'ordre.
  */
+import { recoverSessionMistakes } from '../core/mistakes.js';
 import { createDefaultState, CURRENT_VERSION } from './defaults.js';
 
 /**
@@ -68,5 +69,5 @@ export function migrate(raw) {
     version += 1;
   }
   state.version = CURRENT_VERSION;
-  return fillDefaults(state, createDefaultState());
+  return recoverSessionMistakes(fillDefaults(state, createDefaultState()));
 }

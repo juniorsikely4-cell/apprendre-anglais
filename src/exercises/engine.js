@@ -14,6 +14,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { emit } from '../core/events.js';
+import { cleanAnswer } from '../core/mistakes.js';
 import { progressBar } from '../components/progress-bar.js';
 import { t } from '../i18n/i18n.js';
 import { stopSpeaking } from '../voice/tts.js';
@@ -51,7 +52,7 @@ export function playExercise(container, exercise, { lesson, position, total, ret
       complete(result) {
         if (completed) return; // sécurité : un exercice ne se termine qu'une fois
         completed = true;
-        const normalized = { success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped), mic: Boolean(result.mic) };
+        const normalized = { success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped), mic: Boolean(result.mic), answer: cleanAnswer(result.answer) };
         // Le résultat est enregistré tout de suite (avant « Continuer ») : une
         // actualisation de la page à ce moment ne fera pas refaire l'exercice.
         onResult?.(normalized);

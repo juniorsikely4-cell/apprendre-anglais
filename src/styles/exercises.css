@@ -791,3 +791,43 @@ input.gap-input {
 .next-step {
   border: 2px solid var(--module-color, var(--primary));
 }
+
+/* ---------- Écriture guidée ---------- */
+.writing-template {
+  margin-bottom: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface-alt);
+  border-radius: var(--radius-small);
+}
+
+.writing-template h3 {
+  margin: 0 0 var(--space-2);
+}
+
+.writing-template dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-1) var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+
+.writing-template dt { font-weight: 700; }
+.writing-template dd { margin: 0; }
+
+.writing-points {
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.writing-point__tip {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+}
+
+.writing-point__tip .icon { flex-shrink: 0; margin-top: 0.2em; }
+.writing-point--found .icon { color: var(--success); }
+.writing-point--missing .icon { color: var(--warning); }
+.writing-point .checkbox label { font-weight: 700; }
+.writing-point input { flex-shrink: 0; }

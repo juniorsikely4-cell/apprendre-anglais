@@ -12,12 +12,13 @@
 
 /* ---------- Accueil ---------- */
 .hero {
-  padding: var(--space-6) 0 var(--space-5);
+  padding: var(--space-3) 0 var(--space-4);
 }
 
 .hero h1 {
   font-size: 2.1rem;
   max-width: 20ch;
+  text-wrap: balance; /* pas de mot isolé sur la dernière ligne */
 }
 
 .hero__intro {
@@ -508,3 +509,115 @@
 .module-card--planned .module-card__description {
   color: var(--text-muted);
 }
+
+/* ---------- Accueil : mini-exercice ---------- */
+.mini__body {
+  min-height: 20rem; /* place réservée : rien ne saute quand l'exercice arrive */
+}
+
+.mini__text {
+  margin: 0 0 var(--space-3);
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.mini__prompt {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.mini__choices {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.mini__choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  border-radius: var(--radius-small);
+  color: var(--text);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.mini__choice:hover { background: var(--primary-soft); }
+.mini__choice[aria-disabled='true'] { background: var(--surface); cursor: default; }
+.mini__choice--good[aria-disabled='true'] { background: var(--success-soft); border-color: var(--success); }
+.mini__choice--bad[aria-disabled='true'] { background: var(--danger-soft); border-color: var(--danger); }
+
+.mini__body .feedback { margin-bottom: var(--space-3); }
+
+/* ---------- Page « Plus » et liste « Mes erreurs » ---------- */
+.more-list,
+.mistake-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more-item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+}
+
+.more-item h2 { margin: 0; }
+.more-item p { margin: 0; }
+.more-item a::after { content: ''; position: absolute; inset: 0; }
+.more-item:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
+.more-item a:focus-visible { outline: none; }
+
+.mistake__source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.mistake__question {
+  margin: var(--space-1) 0 var(--space-2);
+  font-size: 1.2rem;
+}
+
+.mistake__label {
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: 700;
+}
+
+.mistake__line {
+  margin: 0 0 var(--space-2);
+  overflow-wrap: anywhere;
+  white-space: pre-line; /* un ticket garde ses retours à la ligne */
+}
+
+.mistake__solution {
+  margin-top: var(--space-3);
+}
+
+.mistake__solution summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.mistake__solution summary::before {
+  content: '▸';
+  width: 1.2em;
+}
+
+.mistake__solution[open] summary::before { content: '▾'; }

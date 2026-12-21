@@ -6,11 +6,15 @@
  */
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { describeExercise } from '../../src/exercises/summary.js';
 import { checkAnswer, containsPattern, expandPattern, isSuccess } from '../../src/core/answer-matcher.js';
 
-const folder = new URL('../../content/lessons/', import.meta.url);
-const lessons = readdirSync(folder).filter((f) => f.endsWith('.json'))
-  .map((f) => JSON.parse(readFileSync(new URL(f, folder), 'utf8')));
+const read = (name) => {
+  const folder = new URL(`../../content/${name}/`, import.meta.url);
+  return readdirSync(folder).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, folder), 'utf8')));
+};
+// Les activités courtes sont vérifiées comme des leçons (sans mini-bilan).
+const lessons = [...read('lessons'), ...read('activities').map((a) => ({ ...a, checkpoint: { exercises: [] } }))];
 
 /** Toutes les listes de réponses d'une leçon, avec un nom lisible. */
 function answerLists(lesson) {
@@ -31,6 +35,20 @@ function answerLists(lesson) {
   }
   return lists;
 }
+
+describe('résumé pour « Mes erreurs »', () => {
+  it('chaque exercice a une question, une bonne réponse et une explication', () => {
+    for (const lesson of lessons) {
+      for (const ex of [...lesson.exercises, ...lesson.checkpoint.exercises]) {
+        const where = `${lesson.id} › ${ex.id}`;
+        const { question, expected, explanation } = describeExercise(ex, []);
+        expect(question.every((q) => typeof q === 'string' && q && !q.startsWith('exercise.')), where).toBe(true);
+        if (ex.type !== 'flashcards') expect(expected.length && expected.every((e) => typeof e === 'string' && e), where).toBeTruthy();
+        expect(explanation && !explanation.startsWith('review.'), where).toBeTruthy();
+      }
+    }
+  });
+});
 
 describe.each(lessons.map((l) => [l.id, l]))('%s', (id, lesson) => {
   it('chaque réponse listée est acceptée par le correcteur', () => {

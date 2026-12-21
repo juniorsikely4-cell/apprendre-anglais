@@ -1,10 +1,12 @@
 /**
  * Tests du test de niveau adaptatif.
  */
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
+import { buildContentIndex } from '../../scripts/vite-plugin-content.js';
 import bank from '../../content/placement/questions.json';
 import {
-  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, nextQuestion, recommendModules,
+  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, nextQuestion, plannedModulesFor, recommendedLesson,
 } from '../../src/core/placement.js';
 
 /** Simule un apprenant qui réussit toutes les questions jusqu'à un niveau donné. */
@@ -56,23 +58,42 @@ describe('escalier adaptatif', () => {
   });
 });
 
-describe('recommendModules', () => {
-  const modules = [
-    { id: 'bases', levels: ['A1'] },
-    { id: 'voyage', levels: ['A1', 'A2'] },
-    { id: 'vie-quotidienne', levels: ['A2', 'B1'] },
-    { id: 'administration', levels: ['B1', 'B2'] },
-  ];
-  const count = (id) => (['bases', 'voyage'].includes(id) ? 8 : 0);
+describe('suite conseillée après le test', () => {
+  const lessons = {
+    bases: [{ id: 'b1', level: 'A1' }, { id: 'b2', level: 'A1' }],
+    voyage: [{ id: 'v1', level: 'A1' }, { id: 'v2', level: 'A2' }],
+    travail: [],
+  };
+  const content = {
+    modules: [{ id: 'bases', levels: ['A1'] }, { id: 'voyage', levels: ['A1', 'A2'] }, { id: 'travail', levels: ['B1', 'B2'] }],
+    lessonsOfModule: (id) => lessons[id],
+  };
+  const state = (...completed) => ({ progress: { lessons: Object.fromEntries(completed.map((id) => [id, { status: 'completed' }])) } });
 
-  it('propose le premier module qui couvre le niveau', () => {
-    expect(recommendModules('A1', modules, count)).toEqual({ target: modules[0], fallback: null });
-    expect(recommendModules('A2', modules, count).target.id).toBe('voyage');
+  it('propose une leçon publiée, exactement au niveau si possible', () => {
+    expect(recommendedLesson(state(), 'A1', content).id).toBe('b1');
+    expect(recommendedLesson(state('b1'), 'A1', content).id).toBe('b2');
+    expect(recommendedLesson(state(), 'A2', content).id).toBe('v2');
   });
 
-  it('propose un module disponible si le module conseillé est vide', () => {
-    const result = recommendModules('B1', modules, count);
-    expect(result.target.id).toBe('vie-quotidienne');
-    expect(result.fallback.id).toBe('voyage');
+  it('sans leçon au niveau : la plus proche en dessous, ou null si tout est fini', () => {
+    expect(recommendedLesson(state(), 'C1', content).id).toBe('v2');
+    expect(recommendedLesson(state('v2'), 'B1', content).id).toBe('b1');
+    expect(recommendedLesson(state('b1', 'b2', 'v1', 'v2'), 'B1', content)).toBeNull();
+  });
+
+  it("dit l'état réel d'un niveau", () => {
+    expect(hasLessonsAt('A2', content)).toBe(true);
+    expect(hasLessonsAt('B1', content)).toBe(false);
+    expect(plannedModulesFor('B1', content).map((m) => m.id)).toEqual(['travail']);
+  });
+
+  it('chaque niveau mène à une leçon publiée ou à une activité', () => {
+    const index = buildContentIndex(fileURLToPath(new URL('../../content', import.meta.url)));
+    const real = { modules: index.modules, lessonsOfModule: (id) => index.lessons.filter((l) => l.module === id) };
+    for (const level of LEVELS) {
+      const ok = hasLessonsAt(level, real) || index.activities.some((a) => a.level === level);
+      expect(ok, level).toBe(true);
+    }
   });
 });

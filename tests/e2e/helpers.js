@@ -37,8 +37,12 @@ export async function solveExercise(page, card, ex) {
   };
   switch (ex.type) {
     case 'mcq':
-      await card.getByLabel(ex.choices.find((c) => c.correct).text, { exact: true }).check();
+      for (const choice of ex.choices.filter((c) => c.correct)) await card.getByLabel(choice.text, { exact: true }).check();
       return check();
+    case 'writing':
+      await page.getByLabel('Votre texte en anglais').fill(ex.model);
+      await check();
+      return page.getByRole('button', { name: 'Valider mon auto-évaluation' }).click();
     case 'gap_fill':
       for (let i = 0; i < ex.gaps.length; i++) {
         const gap = ex.gaps[i];

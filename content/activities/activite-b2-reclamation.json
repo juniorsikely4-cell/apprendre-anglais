@@ -1,0 +1,176 @@
+{
+  "id": "activite-b2-reclamation",
+  "level": "B2",
+  "title": "Répondre à un client mécontent",
+  "titleEn": "Handling a complaint",
+  "duration": 7,
+  "objective": "Comprendre une réclamation, puis proposer une solution avec tact.",
+  "exercises": [
+    {
+      "id": "ecoute-reclamation",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez l'appel, puis répondez.",
+      "dialogue": {
+        "context": "Mme Clarke appelle le service client.",
+        "speakers": [
+          {
+            "id": "client",
+            "name": "Mrs Clarke",
+            "voice": "female"
+          },
+          {
+            "id": "agent",
+            "name": "Agent",
+            "voice": "male"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "client",
+            "en": "I ordered a laptop two weeks ago, and it still hasn't been delivered. I was told it would arrive on Monday.",
+            "fr": "J'ai commandé un ordinateur portable il y a deux semaines, et il n'a toujours pas été livré. On m'avait dit qu'il arriverait lundi."
+          },
+          {
+            "speaker": "agent",
+            "en": "I'm sorry about that. It seems the parcel was sent back because the address was incomplete.",
+            "fr": "J'en suis désolé. Il semble que le colis ait été renvoyé parce que l'adresse était incomplète."
+          },
+          {
+            "speaker": "client",
+            "en": "That's strange. If somebody had contacted me, I would have given you the full address.",
+            "fr": "C'est étrange. Si quelqu'un m'avait contactée, je vous aurais donné l'adresse complète."
+          },
+          {
+            "speaker": "agent",
+            "en": "You're absolutely right. We can either send it again today or refund you.",
+            "fr": "Vous avez tout à fait raison. Nous pouvons soit le renvoyer aujourd'hui, soit vous rembourser."
+          },
+          {
+            "speaker": "client",
+            "en": "I need it by Friday. If you can't guarantee that, I'd rather have a refund.",
+            "fr": "J'en ai besoin d'ici vendredi. Si vous ne pouvez pas le garantir, je préfère être remboursée."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Pourquoi le colis n'est-il pas arrivé ?",
+          "choices": [
+            {
+              "text": "L'adresse était incomplète.",
+              "correct": true
+            },
+            {
+              "text": "Le portable n'était plus en stock.",
+              "correct": false,
+              "feedback": "Il est question de l'adresse : « the address was incomplete »."
+            },
+            {
+              "text": "La cliente était absente.",
+              "correct": false,
+              "feedback": "Personne ne dit qu'elle était absente."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Que reproche la cliente ?",
+          "choices": [
+            {
+              "text": "Personne ne l'a contactée.",
+              "correct": true
+            },
+            {
+              "text": "Le prix a augmenté.",
+              "correct": false,
+              "feedback": "Elle ne parle pas du prix."
+            },
+            {
+              "text": "L'agent refuse de la rembourser.",
+              "correct": false,
+              "feedback": "L'agent propose justement un remboursement (refund)."
+            }
+          ]
+        }
+      ],
+      "explanation": "**If somebody had contacted me, I would have given…** : on imagine un passé différent. En réalité, personne ne l'a contactée.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "repondre-cliente",
+      "type": "writing",
+      "instruction": "Vous êtes l'agent. Répondez à Mrs Clarke en trois ou quatre phrases.",
+      "situation": "Présentez des excuses, proposez une solution précise, tenez compte de la date limite (vendredi) et dites comment vous la tiendrez informée.",
+      "glossary": [
+        {
+          "en": "I apologise for…",
+          "fr": "je vous présente mes excuses pour…"
+        },
+        {
+          "en": "express delivery",
+          "fr": "une livraison express"
+        },
+        {
+          "en": "a full refund",
+          "fr": "un remboursement intégral"
+        },
+        {
+          "en": "a tracking number",
+          "fr": "un numéro de suivi"
+        }
+      ],
+      "model": "I apologise for the delay and for not contacting you. We'll send your laptop today by express delivery, so it should arrive by Thursday. I'll email you the tracking number this afternoon. If it hasn't arrived by Friday, we'll give you a full refund.",
+      "keyPoints": [
+        {
+          "label": "Des excuses",
+          "accept": [
+            "sorry",
+            "apologise",
+            "apologize",
+            "apologies"
+          ],
+          "tip": "À l'écrit, « I apologise for the delay » est plus professionnel que « sorry » seul."
+        },
+        {
+          "label": "Une solution précise",
+          "accept": [
+            "express",
+            "refund",
+            "[send|resend|ship|deliver] [it|your laptop|the laptop|your parcel|the parcel]",
+            "send it again"
+          ],
+          "tip": "Dites ce que vous allez faire, pas seulement que vous comprenez : « We'll send your laptop today by express delivery »."
+        },
+        {
+          "label": "La date limite",
+          "accept": [
+            "Friday",
+            "Thursday",
+            "tomorrow"
+          ],
+          "tip": "La cliente a donné une date : reprenez-la, par exemple « by Thursday »."
+        },
+        {
+          "label": "Le suivi",
+          "accept": [
+            "email you",
+            "tracking",
+            "call you",
+            "contact you",
+            "keep you [informed|updated|posted]",
+            "let you know"
+          ],
+          "tip": "Rassurez en annonçant la suite : « I'll email you the tracking number »."
+        }
+      ],
+      "explanation": "**We can either… or…** présente deux choix. **I'd rather** + verbe de base (ou nom) exprime une préférence.",
+      "skills": [
+        "writing"
+      ]
+    }
+  ]
+}

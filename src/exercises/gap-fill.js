@@ -65,7 +65,9 @@ export default function render(exercise, ctx) {
       ],
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success, score: skipped ? 0 : score, skipped });
+    // Ce que l'élève a écrit, dans la phrase (« … » pour un trou laissé vide).
+    const given = pieces.reduce((acc, piece, i) => acc + piece + (i < fields.length ? fields[i].input.value.trim() || '…' : ''), '');
+    ctx.complete({ success, score: skipped ? 0 : score, skipped, answer: skipped ? [] : given });
   };
 
   const check = () => {

@@ -2,7 +2,7 @@
   "$schema": "../schemas/lesson.schema.json",
   "id": "informatique-02-mot-de-passe",
   "module": "informatique",
-  "order": 2,
+  "order": 3,
   "level": "A2",
   "title": "Mot de passe oublié",
   "titleEn": "I forgot my password",
@@ -403,7 +403,7 @@
         {
           "en": "Finally, choose a new password.",
           "fr": "Enfin, choisissez un nouveau mot de passe.",
-          "focus": "« password » : le « w » ne se prononce pas, « PAAS-wurd »."
+          "focus": "« password » : accent sur la première syllabe, et le « w » s'entend : « PAAS-weurd »."
         }
       ],
       "skills": [

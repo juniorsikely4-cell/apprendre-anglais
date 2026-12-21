@@ -22,7 +22,12 @@ message « Une nouvelle version du site est disponible » leur propose de rechar
   [CONTRIBUTING.md](../CONTRIBUTING.md). Aucune ligne de code à toucher.
 - **Une question du test de niveau** : `content/placement/questions.json`.
 - **Un badge, un objet de la boutique, un barème** : `content/gamification/`.
-- **Un texte de l'interface** (bouton, message) : `src/i18n/fr.json`.
+- **Une activité courte** (proposée après le test de niveau) :
+  `content/activities/`. Elle s'affiche tant qu'aucune leçon n'est publiée à
+  son niveau ; publier une leçon B1 suffit à changer le conseil du test.
+- **Une phrase du mini-exercice de l'accueil** : `content/home/mini-exercises.json`.
+- **Un texte de l'interface** (bouton, message) : `src/i18n/fr.json` ; pages
+  « À propos » et « Confidentialité » : `src/i18n/fr-pages.json`.
 
 Avant de pousser : `npm run check:content` puis `npm test`. Les messages
 d'erreur sont en français et donnent le fichier et l'endroit exact.

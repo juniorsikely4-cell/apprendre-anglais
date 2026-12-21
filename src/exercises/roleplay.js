@@ -33,8 +33,10 @@ export default function render(exercise, ctx) {
   const turn = h('div', { class: 'roleplay__turn' });
   const userSteps = exercise.steps.filter((s) => s.who === 'user').length;
   let succeeded = 0;
+  const refused = []; // répliques non comprises, pour « Mes erreurs »
   let position = 0;
   let finished = false;
+  let micBlocked = false; // micro refusé ou absent : on ne le repropose plus dans cette conversation
 
   const bubble = (side, name, english, french) => h('li', { class: ['dialogue__line', `dialogue__line--${side}`] },
     h('p', { class: 'dialogue__speaker' }, name),
@@ -71,6 +73,7 @@ export default function render(exercise, ctx) {
       }
       const accepted = !giveUp && isReplyAccepted(reply, step);
       if (accepted) succeeded += 1;
+      else refused.push(`${step.goal} → ${reply || '…'}`);
       conversation.append(bubble('right', t('exercise.roleplay.you'), accepted ? reply : modelAnswer(step.answers),
         accepted ? t('exercise.roleplay.accepted') : `${t('exercise.roleplay.notAccepted')} « ${reply || '…'} »`));
       position += 1;
@@ -98,6 +101,7 @@ export default function render(exercise, ctx) {
    */
   function micZone(input, message) {
     const zone = h('div', { class: 'roleplay__mic' });
+    if (micBlocked) return zone;
     const show = () => {
       const availability = micAvailability();
       if (availability === 'ask') {
@@ -117,7 +121,10 @@ export default function render(exercise, ctx) {
           onError: (error) => {
             // Problème de micro : on le dit et on continue à l'écrit.
             message.replaceChildren(micNotice(error.code));
-            if (['denied', 'no-mic', 'network', 'unsupported'].includes(error.code)) zone.replaceChildren();
+            if (['denied', 'no-mic', 'network', 'unsupported'].includes(error.code)) {
+              micBlocked = true;
+              zone.replaceChildren();
+            }
             input.focus();
           },
         });
@@ -146,7 +153,7 @@ export default function render(exercise, ctx) {
     turn.replaceChildren(h('p', {}, t('exercise.roleplay.finished')));
     const score = skipped ? 0 : succeeded / userSteps;
     ctx.feedback.replaceChildren(feedbackBox({ status: skipped ? 'skipped' : score >= 0.67 ? 'correct' : score > 0 ? 'almost' : 'wrong', explanation: exercise.explanation }));
-    ctx.complete({ success: !skipped && score >= 0.67, score, skipped });
+    ctx.complete({ success: !skipped && score >= 0.67, score, skipped, answer: refused });
   }
 
   const element = h('div', { class: 'exercise-roleplay' },

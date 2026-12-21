@@ -10,14 +10,15 @@
  * un « module virtuel » nommé `virtual:content-index`. Ce module n'existe pas sur
  * le disque : Vite le génère à la volée. Il contient :
  *   - la liste complète des modules ;
- *   - un résumé de chaque leçon (sans le vocabulaire ni les exercices).
+ *   - un résumé de chaque leçon (sans le vocabulaire ni les exercices) ;
+ *   - un résumé de chaque activité courte (content/activities/).
  *
  * Le contenu complet d'une leçon est chargé seulement à son ouverture
  * (voir src/core/content.js).
  *
  * Ajouter un fichier JSON suffit donc : aucune liste à tenir à jour à la main.
  */
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 const VIRTUAL_ID = 'virtual:content-index';
@@ -66,7 +67,12 @@ export function buildContentIndex(contentDir) {
   const lessons = readJsonFolder(join(contentDir, 'lessons'))
     .map(summarizeLesson)
     .sort((a, b) => a.module.localeCompare(b.module) || a.order - b.order);
-  return { modules, lessons };
+  // Activités courtes proposées après le test de niveau (facultatives).
+  const activitiesDir = join(contentDir, 'activities');
+  const activities = (existsSync(activitiesDir) ? readJsonFolder(activitiesDir) : [])
+    .map(({ id, level, title, duration }) => ({ id, level, title, duration }))
+    .sort((a, b) => a.level.localeCompare(b.level) || a.id.localeCompare(b.id));
+  return { modules, lessons, activities };
 }
 
 export default function contentPlugin({ contentDir = 'content' } = {}) {
@@ -83,7 +89,8 @@ export default function contentPlugin({ contentDir = 'content' } = {}) {
       if (id !== RESOLVED_ID) return null;
       const index = buildContentIndex(absoluteDir);
       // On indique à Vite les fichiers lus, pour qu'il sache quand reconstruire.
-      for (const sub of ['modules', 'lessons']) {
+      for (const sub of ['modules', 'lessons', 'activities']) {
+        if (!existsSync(join(absoluteDir, sub))) continue;
         for (const name of readdirSync(join(absoluteDir, sub))) this.addWatchFile(join(absoluteDir, sub, name));
       }
       return `export default ${JSON.stringify(index)};`;

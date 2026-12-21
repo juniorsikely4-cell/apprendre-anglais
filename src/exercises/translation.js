@@ -50,7 +50,7 @@ export default function render(exercise, ctx) {
       children.push(modelLine(t('exercise.acceptedToo'), result.closest, targetLang));
     }
     ctx.feedback.replaceChildren(feedbackBox({ status: result.status, reason: result.reason, children, explanation: exercise.explanation }));
-    ctx.complete({ success, score: success ? 1 : 0, skipped });
+    ctx.complete({ success, score: success ? 1 : 0, skipped, answer: skipped ? [] : input.value });
   };
 
   /* ---------- Texte long : points clés + auto-évaluation ---------- */
@@ -81,7 +81,7 @@ export default function render(exercise, ctx) {
         for (const b of boxes) b.box.disabled = true;
         validate.remove();
         ctx.feedback.append(h('p', { class: 'feedback__title' }, t('exercise.translation.selfScore', { done, total: boxes.length })));
-        ctx.complete({ success: score >= LONG_SUCCESS_RATIO, score });
+        ctx.complete({ success: score >= LONG_SUCCESS_RATIO, score, answer: input.value });
       },
     }, t('exercise.translation.validateSelf'));
 

@@ -8,6 +8,7 @@ import { contentForNextAction } from '../core/content.js';
 import { nextAction } from '../core/next-action.js';
 import { hasProgress, totalCompleted, xpToday } from '../core/progress.js';
 import { progressBar } from '../components/progress-bar.js';
+import { forgetFinishedSession, sessionPosition } from '../components/next-step.js';
 import { showToast } from '../components/toast.js';
 import { formatNumber, t } from '../i18n/i18n.js';
 import { href } from '../router.js';
@@ -55,22 +56,27 @@ export default {
 
     // Prochaine action d'apprentissage : affichée EN PREMIER, avant les compteurs.
     const action = nextAction(state, contentForNextAction());
-    const session = action.session;
-    let detail = null;
-    if (session) {
-      detail = session.phase === 'checkpoint'
-        ? t('lesson.resumeCheckpoint', { current: session.results.checkpoint.length + 1, total: action.lesson.checkpointCount })
-        : session.phase === 'retry'
-          ? t('exercise.resumeRetry')
-          : t('lesson.resumeMain', { current: Math.min(session.results.lesson.length + 1, action.lesson.mainCount), total: action.lesson.mainCount });
-    }
-    const titleKey = { resume: 'dashboard.continueTitle', next: 'dashboard.nextTitle', start: 'dashboard.suggestedTitle', done: 'dashboard.doneTitle' }[action.kind];
+    const where = sessionPosition(action);
+    const detail = where ? t('home.resumeDetail', { title: action.lesson.title, where }) : null;
+    const titleKey = {
+      resume: 'dashboard.continueTitle', retry: 'dashboard.retryTitle', next: 'dashboard.nextTitle', start: 'dashboard.suggestedTitle', done: 'dashboard.doneTitle',
+    }[action.kind];
+    const label = {
+      resume: () => t('home.resumeLesson'),
+      retry: () => t('dashboard.retryLesson'),
+      next: () => t('dashboard.nextLesson', { title: action.lesson.title }),
+      start: () => t('home.startFirst'),
+      done: () => t('dashboard.openMap'),
+    }[action.kind]();
     const nextCard = h('section', { class: 'card continue', 'aria-labelledby': 'next-title' },
       h('h2', { id: 'next-title' }, t(titleKey)),
       action.kind === 'start' ? h('p', {}, t('dashboard.suggestedText')) : null,
       detail ? h('p', { class: 'tag tag--started' }, icon('icons/ui/clock.svg'), detail) : null,
-      h('a', { class: 'btn btn--primary btn--large', href: href(action.path) },
-        action.lesson ? t({ next: 'dashboard.nextLesson', start: 'dashboard.startLesson' }[action.kind] ?? 'dashboard.continueLesson', { title: action.lesson.title }) : t('dashboard.openMap'),
+      action.kind === 'retry' ? h('p', {}, t('home.retryDetail', { title: action.lesson.title, score: action.score })) : null,
+      h('a', {
+        class: 'btn btn--primary btn--large', href: href(action.path),
+        onclick: () => action.kind === 'retry' && forgetFinishedSession(action.lesson.id),
+      }, label,
         icon('icons/ui/arrow-right.svg')),
       action.kind === 'start'
         ? h('p', {}, h('a', { href: href('/test-de-niveau') }, t('home.placement')))

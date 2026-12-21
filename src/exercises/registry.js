@@ -15,6 +15,7 @@ import shadowing from './shadowing.js';
 import roleplay from './roleplay.js';
 import comprehension from './comprehension.js';
 import flashcards from './flashcards.js';
+import writing from './writing.js';
 
 export const EXERCISE_TYPES = {
   mcq,
@@ -28,4 +29,5 @@ export const EXERCISE_TYPES = {
   roleplay,
   comprehension,
   flashcards,
+  writing,
 };

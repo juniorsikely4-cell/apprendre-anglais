@@ -1,0 +1,67 @@
+{
+  "phrases": [
+    {
+      "id": "a-demain",
+      "en": "See you tomorrow!",
+      "choices": [
+        {
+          "text": "À demain !",
+          "correct": true
+        },
+        {
+          "text": "À tout à l'heure !",
+          "correct": false,
+          "feedback": "« À tout à l'heure » se dit « See you later »."
+        },
+        {
+          "text": "Bonne nuit !",
+          "correct": false,
+          "feedback": "« Bonne nuit » se dit « Good night »."
+        }
+      ],
+      "explanation": "**See you** + un moment = à… (*tomorrow* : demain). *See you on Monday* = à lundi."
+    },
+    {
+      "id": "repeter",
+      "en": "Could you repeat that, please?",
+      "choices": [
+        {
+          "text": "Pouvez-vous répéter, s'il vous plaît ?",
+          "correct": true
+        },
+        {
+          "text": "Pouvez-vous m'aider, s'il vous plaît ?",
+          "correct": false,
+          "feedback": "« M'aider » se dit « help me »."
+        },
+        {
+          "text": "Pouvez-vous parler moins fort ?",
+          "correct": false,
+          "feedback": "« Repeat » ressemble au français : répéter."
+        }
+      ],
+      "explanation": "**Could you…, please?** sert à demander poliment. Très utile quand on n'a pas compris !"
+    },
+    {
+      "id": "gare",
+      "en": "Excuse me, where is the station?",
+      "choices": [
+        {
+          "text": "Excusez-moi, où est la gare ?",
+          "correct": true
+        },
+        {
+          "text": "Excusez-moi, quelle heure est-il ?",
+          "correct": false,
+          "feedback": "L'heure se demande avec « What time is it? »."
+        },
+        {
+          "text": "Excusez-moi, quand part le train ?",
+          "correct": false,
+          "feedback": "« Quand » se dit « when » ; ici, on entend « where » : où."
+        }
+      ],
+      "explanation": "**Where is…?** = où est… ? **the station** = la gare (ou la station de métro)."
+    }
+  ]
+}
