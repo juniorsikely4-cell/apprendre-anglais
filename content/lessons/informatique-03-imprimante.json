@@ -1,0 +1,607 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "informatique-03-imprimante",
+  "module": "informatique",
+  "order": 3,
+  "level": "A2",
+  "title": "Imprimante hors ligne",
+  "titleEn": "The printer is offline",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Faire décrire le symptôme d'une panne d'imprimante",
+    "Proposer une vérification simple",
+    "Reformuler le résultat pour confirmer que tout est réglé"
+  ],
+  "vocabulary": [
+    {
+      "id": "printer",
+      "en": "a printer",
+      "fr": "une imprimante",
+      "ipa": "/ˈprɪntə/",
+      "pos": "noun"
+    },
+    {
+      "id": "offline",
+      "en": "offline",
+      "fr": "hors ligne",
+      "ipa": "/ˌɒfˈlaɪn/",
+      "pos": "adjective",
+      "example": {
+        "en": "The printer is offline.",
+        "fr": "L'imprimante est hors ligne."
+      }
+    },
+    {
+      "id": "what-happens",
+      "en": "What happens when you print?",
+      "fr": "Que se passe-t-il quand vous imprimez ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "error-message",
+      "en": "an error message",
+      "fr": "un message d'erreur",
+      "pos": "noun",
+      "example": {
+        "en": "Is there an error message?",
+        "fr": "Y a-t-il un message d'erreur ?"
+      }
+    },
+    {
+      "id": "nothing-happens",
+      "en": "Nothing happens.",
+      "fr": "Il ne se passe rien.",
+      "pos": "phrase"
+    },
+    {
+      "id": "turned-on",
+      "en": "turned on",
+      "fr": "allumé",
+      "pos": "adjective",
+      "example": {
+        "en": "Is the printer turned on?",
+        "fr": "L'imprimante est-elle allumée ?"
+      }
+    },
+    {
+      "id": "cable",
+      "en": "a cable",
+      "fr": "un câble",
+      "ipa": "/ˈkeɪbl/",
+      "pos": "noun"
+    },
+    {
+      "id": "plugged-in",
+      "en": "plugged in",
+      "fr": "branché",
+      "pos": "adjective",
+      "example": {
+        "en": "Is the cable plugged in?",
+        "fr": "Le câble est-il branché ?"
+      }
+    },
+    {
+      "id": "could-you-check",
+      "en": "Could you check…?",
+      "fr": "Pourriez-vous vérifier… ?",
+      "pos": "phrase",
+      "example": {
+        "en": "Could you check the cable?",
+        "fr": "Pourriez-vous vérifier le câble ?"
+      }
+    },
+    {
+      "id": "try-again",
+      "en": "Try again.",
+      "fr": "Réessayez.",
+      "pos": "phrase",
+      "example": {
+        "en": "Could you try again, please?",
+        "fr": "Pourriez-vous réessayer, s'il vous plaît ?"
+      }
+    },
+    {
+      "id": "so",
+      "en": "So, …",
+      "fr": "Donc, … / Si je résume, …",
+      "pos": "phrase",
+      "example": {
+        "en": "So, the cable was unplugged.",
+        "fr": "Donc, le câble était débranché."
+      }
+    },
+    {
+      "id": "unplugged",
+      "en": "unplugged",
+      "fr": "débranché",
+      "pos": "adjective"
+    },
+    {
+      "id": "it-works-now",
+      "en": "It works now.",
+      "fr": "Ça marche maintenant.",
+      "pos": "phrase"
+    }
+  ],
+  "dialogue": {
+    "title": "L'imprimante du deuxième étage",
+    "context": "Ana n'arrive plus à imprimer. Leo, du support, lui fait décrire le problème, propose une vérification, puis résume ce qui s'est passé.",
+    "speakers": [
+      {
+        "id": "leo",
+        "name": "Leo (support)",
+        "voice": "male"
+      },
+      {
+        "id": "ana",
+        "name": "Ana",
+        "voice": "female"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "ana",
+        "en": "Hi Leo, I can't print. The printer on the second floor isn't working.",
+        "fr": "Salut Leo, je n'arrive pas à imprimer. L'imprimante du deuxième étage ne marche pas."
+      },
+      {
+        "speaker": "leo",
+        "en": "OK. What happens when you print?",
+        "fr": "D'accord. Que se passe-t-il quand vous imprimez ?"
+      },
+      {
+        "speaker": "ana",
+        "en": "Nothing happens. My computer says \"Printer offline\".",
+        "fr": "Il ne se passe rien. Mon ordinateur affiche « Imprimante hors ligne »."
+      },
+      {
+        "speaker": "leo",
+        "en": "Is there an error message on the printer screen?",
+        "fr": "Y a-t-il un message d'erreur sur l'écran de l'imprimante ?"
+      },
+      {
+        "speaker": "ana",
+        "en": "No, the screen is black.",
+        "fr": "Non, l'écran est noir."
+      },
+      {
+        "speaker": "leo",
+        "en": "Could you check the power cable? Is it plugged in?",
+        "fr": "Pourriez-vous vérifier le câble d'alimentation ? Est-il branché ?"
+      },
+      {
+        "speaker": "ana",
+        "en": "Oh! No, it isn't. I'm plugging it in now.",
+        "fr": "Oh ! Non, il ne l'est pas. Je le branche."
+      },
+      {
+        "speaker": "leo",
+        "en": "Great. Could you try again, please?",
+        "fr": "Parfait. Pourriez-vous réessayer, s'il vous plaît ?"
+      },
+      {
+        "speaker": "ana",
+        "en": "Yes, it's printing!",
+        "fr": "Oui, ça imprime !"
+      },
+      {
+        "speaker": "leo",
+        "en": "So, the printer was offline because the cable was unplugged. It works now.",
+        "fr": "Donc, l'imprimante était hors ligne parce que le câble était débranché. Ça marche maintenant.",
+        "note": "« So, … » : on reformule pour vérifier que tout le monde a compris la même chose."
+      }
+    ]
+  },
+  "grammar": {
+    "title": "Reformuler un résultat : « So, … was … because … »",
+    "explanation": "À la fin d'une intervention, on **reformule** pour confirmer :\n- **So,** + ce qui s'est passé : *So, the printer was offline…*\n- **because** + la cause : *…because the cable was unplugged.*\n- le résultat au présent : *It works now.*\n\nAu passé, **be** devient **was** (I, he, she, it) ou **were** (you, we, they) : *The cable was unplugged. The printers were offline.*\n\nPour proposer une vérification poliment : **Could you** + verbe : *Could you check the cable? Could you try again?*",
+    "examples": [
+      {
+        "en": "Could you check the cable, please?",
+        "fr": "Pourriez-vous vérifier le câble, s'il vous plaît ?"
+      },
+      {
+        "en": "So, the paper tray was empty. It works now.",
+        "fr": "Donc, le bac à papier était vide. Ça marche maintenant."
+      },
+      {
+        "en": "If I understand correctly, nothing happens when you print.",
+        "fr": "Si je comprends bien, il ne se passe rien quand vous imprimez."
+      }
+    ],
+    "pitfalls": [
+      "« Could you check » : pas de « to » après could.",
+      "« Was » au singulier, « were » au pluriel : « The cables were unplugged ».",
+      "« Plugged in » (branché) / « unplugged » (débranché) : le « in » compte !"
+    ]
+  },
+  "groups": [
+    {
+      "title": "Faire décrire le symptôme",
+      "intro": "D'abord, comprendre ce que voit l'utilisateur.",
+      "vocabulary": [
+        "printer",
+        "offline",
+        "what-happens",
+        "nothing-happens",
+        "error-message"
+      ],
+      "startsAt": "ecoute-symptome"
+    },
+    {
+      "title": "Proposer une vérification simple",
+      "intro": "Une question polie, une action simple.",
+      "vocabulary": [
+        "could-you-check",
+        "turned-on",
+        "cable",
+        "plugged-in",
+        "try-again"
+      ],
+      "startsAt": "trous-verification"
+    },
+    {
+      "title": "Reformuler le résultat",
+      "intro": "On résume en une phrase : ce qui se passait, pourquoi, et maintenant.",
+      "vocabulary": [
+        "so",
+        "unplugged",
+        "it-works-now"
+      ],
+      "startsAt": "qcm-reformuler"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ecoute-symptome",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez la description du problème, puis répondez.",
+      "text": "When I click on \"Print\", nothing happens. My computer says the printer is offline. There is no error message on the printer.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Qu'indique l'ordinateur ?",
+          "choices": [
+            {
+              "text": "L'imprimante est hors ligne.",
+              "correct": true
+            },
+            {
+              "text": "Il n'y a plus de papier.",
+              "correct": false,
+              "feedback": "Il n'est pas question de papier (paper)."
+            },
+            {
+              "text": "L'encre est vide.",
+              "correct": false,
+              "feedback": "Il n'est pas question d'encre (ink)."
+            }
+          ]
+        },
+        {
+          "kind": "true_false",
+          "statement": "L'imprimante affiche un message d'erreur.",
+          "answer": false,
+          "justification": "There is no error message on the printer."
+        }
+      ],
+      "explanation": "**offline** = hors ligne ; **nothing happens** = il ne se passe rien.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "qcm-symptome",
+      "type": "mcq",
+      "prompt": "Quelle question invite l'utilisateur à décrire le symptôme ?",
+      "choices": [
+        {
+          "text": "What happens when you print?",
+          "correct": true
+        },
+        {
+          "text": "Why did you break the printer?",
+          "correct": false,
+          "feedback": "Une accusation n'aide pas à comprendre le problème."
+        },
+        {
+          "text": "What do you happen?",
+          "correct": false,
+          "feedback": "Cette phrase est incorrecte."
+        }
+      ],
+      "explanation": "**What happens when…?** = Que se passe-t-il quand… ?",
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "associer-imprimante",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        {
+          "en": "offline",
+          "fr": "hors ligne"
+        },
+        {
+          "en": "turned on",
+          "fr": "allumé"
+        },
+        {
+          "en": "plugged in",
+          "fr": "branché"
+        },
+        {
+          "en": "unplugged",
+          "fr": "débranché"
+        },
+        {
+          "en": "an error message",
+          "fr": "un message d'erreur"
+        }
+      ],
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "trous-verification",
+      "type": "gap_fill",
+      "instruction": "Complétez les vérifications.",
+      "text": "Is the printer turned ___? Is the cable plugged ___? ___ you try again, please?",
+      "translation": "L'imprimante est-elle allumée ? Le câble est-il branché ? Pourriez-vous réessayer, s'il vous plaît ?",
+      "gaps": [
+        {
+          "answers": [
+            "on"
+          ],
+          "options": [
+            "on",
+            "in",
+            "off"
+          ]
+        },
+        {
+          "answers": [
+            "in"
+          ],
+          "options": [
+            "in",
+            "on",
+            "at"
+          ]
+        },
+        {
+          "answers": [
+            "Could"
+          ],
+          "options": [
+            "Could",
+            "Do",
+            "Are"
+          ]
+        }
+      ],
+      "explanation": "**turned on** (allumé), **plugged in** (branché), **Could you…?** (demande polie).",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "ordre-verifier",
+      "type": "word_order",
+      "words": [
+        "Could",
+        "you",
+        "check",
+        "the",
+        "cable"
+      ],
+      "translation": "Pourriez-vous vérifier le câble ?",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "dictee-erreur",
+      "type": "dictation",
+      "text": "Is there an error message?",
+      "skills": [
+        "listening",
+        "writing"
+      ]
+    },
+    {
+      "id": "prononcer-imprimante",
+      "type": "pronunciation",
+      "text": "The printer is offline.",
+      "translation": "L'imprimante est hors ligne.",
+      "passScore": 70,
+      "tips": [
+        "« printer » : le « er » final est très court, « PRIN-teu ».",
+        "« offline » : accent sur « line », « of-LAÏNE »."
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "qcm-reformuler",
+      "type": "mcq",
+      "prompt": "Le câble était débranché ; vous l'avez branché et tout marche. Quelle reformulation est correcte ?",
+      "choices": [
+        {
+          "text": "So, the cable was unplugged. It works now.",
+          "correct": true
+        },
+        {
+          "text": "So, the cable were unplugged. It works now.",
+          "correct": false,
+          "feedback": "« cable » est singulier : « was »."
+        },
+        {
+          "text": "So, the cable is unplugged. It worked now.",
+          "correct": false,
+          "feedback": "Le problème est passé (was), le résultat est présent (works now)."
+        }
+      ],
+      "explanation": "Le problème au passé (**was**), le résultat au présent (**works now**).",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "jeu-de-role-imprimante",
+      "type": "roleplay",
+      "scenario": "Vous êtes au support. Un collègue n'arrive plus à imprimer.",
+      "userRole": "Vous (support)",
+      "npcRole": "Colleague",
+      "steps": [
+        {
+          "who": "npc",
+          "en": "Hi, I can't print. The printer isn't working.",
+          "fr": "Bonjour, je n'arrive pas à imprimer. L'imprimante ne marche pas."
+        },
+        {
+          "who": "user",
+          "goal": "Demandez ce qui se passe quand il imprime.",
+          "answers": [
+            "What happens when you print?",
+            "What happens when you try to print?",
+            "Is there an error message?"
+          ],
+          "keywords": [
+            "[happen|happens|error|message]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Nothing happens. The screen is black.",
+          "fr": "Il ne se passe rien. L'écran est noir."
+        },
+        {
+          "who": "user",
+          "goal": "Proposez de vérifier que l'imprimante est allumée ou que le câble est branché.",
+          "answers": [
+            "Could you check the cable?",
+            "Is the printer turned on?",
+            "Is the cable plugged in?",
+            "Could you check (that) the printer is [turned on|plugged in]?"
+          ],
+          "keywords": [
+            "[cable|turned on|plugged|power|switch]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Oh, the cable was unplugged! It's working now.",
+          "fr": "Oh, le câble était débranché ! Ça marche maintenant."
+        },
+        {
+          "who": "user",
+          "goal": "Reformulez le résultat en une phrase (So, …).",
+          "answers": [
+            "So, the cable was unplugged. It works now.",
+            "So the printer was offline because the cable was unplugged.",
+            "So it was the cable. (It works now.)"
+          ],
+          "keywords": [
+            "[so|cable|unplugged]"
+          ]
+        }
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "traduire-reformulation",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "Donc, le câble était débranché. Maintenant, ça marche.",
+      "answers": [
+        "So, the cable was unplugged. Now it works.",
+        "So the cable was unplugged. It works now.",
+        "So the cable was unplugged. Now it's working.",
+        "So the cable was unplugged and now it [works|is working]."
+      ],
+      "explanation": "**So** pour reformuler, **was** pour le problème passé, **now** + présent pour le résultat.",
+      "skills": [
+        "translation",
+        "writing"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Symptôme : « What happens when you print? » ; « Is there an error message? »",
+      "Vérification polie : « Could you check the cable? » ; turned on, plugged in.",
+      "Reformuler : « So, … was … because … It works now. »"
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-qcm-poli",
+        "type": "mcq",
+        "prompt": "Vous demandez poliment de réessayer.",
+        "choices": [
+          {
+            "text": "Could you try again, please?",
+            "correct": true
+          },
+          {
+            "text": "Could you to try again?",
+            "correct": false,
+            "feedback": "Pas de « to » après could."
+          },
+          {
+            "text": "You try again.",
+            "correct": false,
+            "feedback": "C'est un ordre, pas une demande polie."
+          }
+        ]
+      },
+      {
+        "id": "bilan-trous-passe",
+        "type": "gap_fill",
+        "text": "So, the printer ___ offline because the cable ___ unplugged.",
+        "gaps": [
+          {
+            "answers": [
+              "was"
+            ],
+            "options": [
+              "was",
+              "were",
+              "is"
+            ]
+          },
+          {
+            "answers": [
+              "was"
+            ],
+            "options": [
+              "was",
+              "were",
+              "did"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bilan-traduire-symptome",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Y a-t-il un message d'erreur ?",
+        "answers": [
+          "Is there an error message?",
+          "Do you have an error message?",
+          "Do you see an error message?"
+        ]
+      }
+    ]
+  }
+}

@@ -33,7 +33,7 @@ function waitForClick(button) {
  * Affiche UN exercice et attend son résultat.
  * @returns {Promise<{success: boolean, score: number, skipped?: boolean}>}
  */
-export function playExercise(container, exercise, { lesson, position, total, retry = false }) {
+export function playExercise(container, exercise, { lesson, position, total, retry = false, counterText, overview, onResult }) {
   return new Promise((resolve) => {
     const actions = h('div', { class: 'exercise__actions' });
     // Zone lue automatiquement par les lecteurs d'écran à chaque correction.
@@ -51,6 +51,10 @@ export function playExercise(container, exercise, { lesson, position, total, ret
       complete(result) {
         if (completed) return; // sécurité : un exercice ne se termine qu'une fois
         completed = true;
+        const normalized = { success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped), mic: Boolean(result.mic) };
+        // Le résultat est enregistré tout de suite (avant « Continuer ») : une
+        // actualisation de la page à ce moment ne fera pas refaire l'exercice.
+        onResult?.(normalized);
         stopSpeaking();
         stopListening();
         stopRecording();
@@ -60,7 +64,7 @@ export function playExercise(container, exercise, { lesson, position, total, ret
         hintZone.replaceChildren();
         continueButton.focus({ preventScroll: true });
         continueButton.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-        waitForClick(continueButton).then(() => resolve({ success: Boolean(result.success), score: Math.max(0, Math.min(1, result.score ?? 0)), skipped: Boolean(result.skipped), mic: Boolean(result.mic) }));
+        waitForClick(continueButton).then(() => resolve(normalized));
       },
     };
 
@@ -104,7 +108,8 @@ export function playExercise(container, exercise, { lesson, position, total, ret
 
     container.replaceChildren(
       h('div', { class: 'exercise__progress' },
-        h('p', { class: 'exercise__counter' }, retry ? `${t('exercise.secondChance')} · ` : '', t('exercise.progress', { current: position, total })),
+        overview ?? null,
+        h('p', { class: 'exercise__counter' }, retry ? `${t('exercise.secondChance')} · ` : '', counterText ?? t('exercise.progress', { current: position, total })),
         progressBar({ value: position - 1, max: total, label: t('exercise.progressLabel'), showText: false }),
       ),
       h('div', { class: ['card', 'exercise', `exercise--${exercise.type}`], dataset: { exerciseId: exercise.id } },
@@ -115,6 +120,15 @@ export function playExercise(container, exercise, { lesson, position, total, ret
       ),
     );
     window.scrollTo(0, 0);
+    // Téléphone : quand le clavier s'ouvre sur un champ de réponse, il peut
+    // cacher le bouton « Vérifier ». On le ramène en vue une fois le clavier
+    // affiché (le délai laisse au clavier le temps d'apparaître).
+    container.querySelector('.exercise')?.addEventListener('focusin', (event) => {
+      if (!event.target.matches('input:not([type=checkbox]):not([type=radio]), textarea')) return;
+      setTimeout(() => {
+        if (document.activeElement === event.target) actions.scrollIntoView({ block: 'nearest' });
+      }, 350);
+    });
     // Le focus va sur la consigne pour que le lecteur d'écran la lise, sauf si
     // l'exercice préfère un autre point de départ.
     const heading = container.querySelector('.exercise__instruction');

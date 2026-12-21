@@ -1,0 +1,624 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "informatique-01-wifi-en-panne",
+  "module": "informatique",
+  "order": 1,
+  "level": "A2",
+  "title": "Wi-Fi en panne",
+  "titleEn": "I can't connect to Wi-Fi",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Comprendre un utilisateur qui signale un problème de Wi-Fi",
+    "Poser des questions simples pour identifier le problème",
+    "Résumer l'incident en quelques lignes dans un ticket"
+  ],
+  "vocabulary": [
+    {
+      "id": "cant-connect",
+      "en": "I can't connect to Wi-Fi.",
+      "fr": "Je n'arrive pas à me connecter au Wi-Fi.",
+      "pos": "phrase",
+      "example": {
+        "en": "I can't connect to Wi-Fi on my laptop.",
+        "fr": "Je n'arrive pas à me connecter au Wi-Fi sur mon ordinateur portable."
+      }
+    },
+    {
+      "id": "network",
+      "en": "a network",
+      "fr": "un réseau",
+      "ipa": "/ˈnetwɜːk/",
+      "pos": "noun",
+      "example": {
+        "en": "Which network are you using?",
+        "fr": "Quel réseau utilisez-vous ?"
+      }
+    },
+    {
+      "id": "laptop",
+      "en": "a laptop",
+      "fr": "un ordinateur portable",
+      "ipa": "/ˈlæptɒp/",
+      "pos": "noun"
+    },
+    {
+      "id": "not-working",
+      "en": "It's not working.",
+      "fr": "Ça ne marche pas.",
+      "pos": "phrase",
+      "example": {
+        "en": "It's still not working.",
+        "fr": "Ça ne marche toujours pas."
+      }
+    },
+    {
+      "id": "since-this-morning",
+      "en": "since this morning",
+      "fr": "depuis ce matin",
+      "pos": "phrase",
+      "example": {
+        "en": "It hasn't worked since this morning.",
+        "fr": "Ça ne marche pas depuis ce matin."
+      }
+    },
+    {
+      "id": "can-you-see",
+      "en": "Can you see the network?",
+      "fr": "Voyez-vous le réseau ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "did-you-restart",
+      "en": "Did you restart your laptop?",
+      "fr": "Avez-vous redémarré votre ordinateur portable ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "does-it-work",
+      "en": "Does it work on your phone?",
+      "fr": "Est-ce que ça marche sur votre téléphone ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "router",
+      "en": "a router",
+      "fr": "un routeur (la « box »)",
+      "ipa": "/ˈruːtə/",
+      "pos": "noun",
+      "example": {
+        "en": "Did you restart the router?",
+        "fr": "Avez-vous redémarré le routeur ?"
+      }
+    },
+    {
+      "id": "password",
+      "en": "a password",
+      "fr": "un mot de passe",
+      "ipa": "/ˈpɑːswɜːd/",
+      "pos": "noun"
+    },
+    {
+      "id": "ticket",
+      "en": "a ticket",
+      "fr": "un ticket (demande d'assistance)",
+      "pos": "noun",
+      "example": {
+        "en": "I'll create a ticket.",
+        "fr": "Je vais créer un ticket."
+      }
+    },
+    {
+      "id": "issue",
+      "en": "an issue",
+      "fr": "un problème, un incident",
+      "ipa": "/ˈɪʃuː/",
+      "pos": "noun"
+    },
+    {
+      "id": "still",
+      "en": "still",
+      "fr": "toujours (encore)",
+      "pos": "adverb",
+      "example": {
+        "en": "It's still not working.",
+        "fr": "Ça ne marche toujours pas."
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Un appel au support informatique",
+    "context": "Paul, du service comptabilité, appelle le support. Sam, le technicien, lui pose quelques questions, puis crée un ticket.",
+    "speakers": [
+      {
+        "id": "paul",
+        "name": "Paul",
+        "voice": "male"
+      },
+      {
+        "id": "sam",
+        "name": "Sam (support)",
+        "voice": "female"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "sam",
+        "en": "IT support, Sam speaking. How can I help you?",
+        "fr": "Support informatique, Sam à l'appareil. Comment puis-je vous aider ?",
+        "note": "« Sam speaking » : formule habituelle pour se présenter au téléphone."
+      },
+      {
+        "speaker": "paul",
+        "en": "Hi, this is Paul from accounting. I can't connect to Wi-Fi.",
+        "fr": "Bonjour, c'est Paul, de la comptabilité. Je n'arrive pas à me connecter au Wi-Fi."
+      },
+      {
+        "speaker": "sam",
+        "en": "OK. Is it on your laptop or on your phone?",
+        "fr": "D'accord. C'est sur votre ordinateur portable ou sur votre téléphone ?"
+      },
+      {
+        "speaker": "paul",
+        "en": "On my laptop. It works on my phone.",
+        "fr": "Sur mon ordinateur portable. Ça marche sur mon téléphone."
+      },
+      {
+        "speaker": "sam",
+        "en": "Can you see the network in the list?",
+        "fr": "Voyez-vous le réseau dans la liste ?"
+      },
+      {
+        "speaker": "paul",
+        "en": "Yes, I can, but it says \"No internet\".",
+        "fr": "Oui, mais c'est écrit « Pas d'Internet »."
+      },
+      {
+        "speaker": "sam",
+        "en": "Did you restart your laptop?",
+        "fr": "Avez-vous redémarré votre ordinateur portable ?"
+      },
+      {
+        "speaker": "paul",
+        "en": "Yes, I did. It's still not working.",
+        "fr": "Oui. Ça ne marche toujours pas.",
+        "note": "« Yes, I did » : on reprend l'auxiliaire de la question (did), sans répéter le verbe."
+      },
+      {
+        "speaker": "sam",
+        "en": "When did it start?",
+        "fr": "Quand est-ce que ça a commencé ?"
+      },
+      {
+        "speaker": "paul",
+        "en": "This morning, at about nine.",
+        "fr": "Ce matin, vers neuf heures."
+      },
+      {
+        "speaker": "sam",
+        "en": "OK, I'll create a ticket and call you back in ten minutes.",
+        "fr": "Bien, je crée un ticket et je vous rappelle dans dix minutes."
+      }
+    ]
+  },
+  "grammar": {
+    "title": "Poser une question fermée : can, do / does, did",
+    "explanation": "Pour une question à laquelle on répond par oui ou non, on place un **auxiliaire** devant le sujet :\n- avec **can** : *Can you see the network?* (pouvoir, savoir faire) ;\n- au présent, avec **do / does** : *Does it work on your phone?* (**does** avec he, she, it) ;\n- au passé, avec **did** : *Did you restart your laptop?*\n\nAprès **does** et **did**, le verbe reste à la forme de base : *Did you restart…?* (et non *restarted*).\n\nPour répondre court, on reprend l'auxiliaire : *Yes, I can. / No, it doesn't. / Yes, I did.*\n\nDans un **ticket**, on écrit court et clair : qui, quel appareil, quel problème, depuis quand, ce qui a déjà été essayé.",
+    "examples": [
+      {
+        "en": "Can you see the network?",
+        "fr": "Voyez-vous le réseau ?"
+      },
+      {
+        "en": "Does it work on your phone? — Yes, it does.",
+        "fr": "Est-ce que ça marche sur votre téléphone ? — Oui."
+      },
+      {
+        "en": "Did you restart the router? — No, I didn't.",
+        "fr": "Avez-vous redémarré le routeur ? — Non."
+      },
+      {
+        "en": "Issue: user can't connect to Wi-Fi on laptop since 9 am. Phone OK. Laptop restarted, still not working.",
+        "fr": "Incident : l'utilisateur ne peut pas se connecter au Wi-Fi sur son portable depuis 9 h. Téléphone OK. Portable redémarré, ne marche toujours pas."
+      }
+    ],
+    "pitfalls": [
+      "Ne pas écrire « Did you restarted? » : après did, le verbe reste à la forme de base (restart).",
+      "« I don't can » n'existe pas : on dit « I can't » (ou « I cannot »).",
+      "« Since » suit un point de départ (since this morning, since Monday) ; « for » suit une durée (for two hours)."
+    ]
+  },
+  "groups": [
+    {
+      "title": "Comprendre le problème",
+      "intro": "L'utilisateur décrit ce qui ne marche pas.",
+      "vocabulary": [
+        "cant-connect",
+        "laptop",
+        "network",
+        "not-working",
+        "since-this-morning"
+      ],
+      "startsAt": "ecoute-probleme"
+    },
+    {
+      "title": "Poser des questions simples",
+      "intro": "Trois questions suffisent souvent à identifier le problème.",
+      "vocabulary": [
+        "can-you-see",
+        "does-it-work",
+        "did-you-restart",
+        "router",
+        "password"
+      ],
+      "startsAt": "trous-questions"
+    },
+    {
+      "title": "Résumer l'incident dans un ticket",
+      "intro": "Un ticket clair aide toute l'équipe.",
+      "vocabulary": [
+        "ticket",
+        "issue",
+        "still"
+      ],
+      "startsAt": "ticket-trous"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ecoute-probleme",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez l'appel de l'utilisateur, puis répondez.",
+      "text": "Hi, this is Paul from accounting. I can't connect to Wi-Fi on my laptop. My phone is fine. It's been like this since this morning.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Quel appareil a un problème ?",
+          "choices": [
+            {
+              "text": "L'ordinateur portable",
+              "correct": true
+            },
+            {
+              "text": "Le téléphone",
+              "correct": false,
+              "feedback": "Paul dit « My phone is fine » : le téléphone marche."
+            },
+            {
+              "text": "L'imprimante",
+              "correct": false,
+              "feedback": "Il n'est pas question d'imprimante."
+            }
+          ]
+        },
+        {
+          "kind": "true_false",
+          "statement": "Le problème a commencé ce matin.",
+          "answer": true,
+          "justification": "It's been like this since this morning."
+        }
+      ],
+      "explanation": "**since this morning** = depuis ce matin. **My phone is fine** = mon téléphone marche bien.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "qcm-cant-connect",
+      "type": "mcq",
+      "prompt": "Comment dire « Je n'arrive pas à me connecter au Wi-Fi » ?",
+      "choices": [
+        {
+          "text": "I can't connect to Wi-Fi.",
+          "correct": true
+        },
+        {
+          "text": "I don't can connect to Wi-Fi.",
+          "correct": false,
+          "feedback": "« Can » n'utilise pas « do » : la négation est « can't »."
+        },
+        {
+          "text": "I can't to connect to Wi-Fi.",
+          "correct": false,
+          "feedback": "Pas de « to » après « can » ou « can't »."
+        }
+      ],
+      "explanation": "Après **can't**, le verbe suit directement, sans **to** : *I can't connect*.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "associer-wifi",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        {
+          "en": "a network",
+          "fr": "un réseau"
+        },
+        {
+          "en": "a laptop",
+          "fr": "un ordinateur portable"
+        },
+        {
+          "en": "a password",
+          "fr": "un mot de passe"
+        },
+        {
+          "en": "a router",
+          "fr": "un routeur"
+        },
+        {
+          "en": "still",
+          "fr": "toujours (encore)"
+        }
+      ],
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "trous-questions",
+      "type": "gap_fill",
+      "instruction": "Complétez les questions du technicien avec le bon auxiliaire.",
+      "text": "___ you see the network? ___ it work on your phone? ___ you restart your laptop?",
+      "translation": "Voyez-vous le réseau ? Est-ce que ça marche sur votre téléphone ? Avez-vous redémarré votre ordinateur portable ?",
+      "gaps": [
+        {
+          "answers": [
+            "Can"
+          ],
+          "options": [
+            "Can",
+            "Do",
+            "Are"
+          ]
+        },
+        {
+          "answers": [
+            "Does"
+          ],
+          "options": [
+            "Does",
+            "Do",
+            "Is"
+          ]
+        },
+        {
+          "answers": [
+            "Did"
+          ],
+          "options": [
+            "Did",
+            "Do",
+            "Were"
+          ]
+        }
+      ],
+      "explanation": "**Can** pour la capacité, **does** au présent avec *it*, **did** pour une action passée.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "ordre-redemarrer",
+      "type": "word_order",
+      "words": [
+        "Did",
+        "you",
+        "restart",
+        "your",
+        "laptop"
+      ],
+      "translation": "Avez-vous redémarré votre ordinateur portable ?",
+      "explanation": "Auxiliaire **did** + sujet + verbe à la forme de base.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "dictee-routeur",
+      "type": "dictation",
+      "text": "Did you restart the router?",
+      "skills": [
+        "listening",
+        "writing"
+      ]
+    },
+    {
+      "id": "prononcer-wifi",
+      "type": "pronunciation",
+      "text": "I can't connect to Wi-Fi.",
+      "translation": "Je n'arrive pas à me connecter au Wi-Fi.",
+      "passScore": 70,
+      "tips": [
+        "« Wi-Fi » se dit « waï-faï ».",
+        "En anglais britannique, « can't » se prononce avec un « a » long : « kaant »."
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "jeu-de-role-support",
+      "type": "roleplay",
+      "scenario": "Vous travaillez au support informatique. Un collègue vous appelle : son Wi-Fi ne marche pas.",
+      "userRole": "Vous (support)",
+      "npcRole": "Colleague",
+      "steps": [
+        {
+          "who": "npc",
+          "en": "Hi, I can't connect to Wi-Fi.",
+          "fr": "Bonjour, je n'arrive pas à me connecter au Wi-Fi."
+        },
+        {
+          "who": "user",
+          "goal": "Demandez si c'est sur son ordinateur portable ou sur son téléphone.",
+          "answers": [
+            "Is it on your laptop or on your phone?",
+            "Is it your laptop or your phone?",
+            "Which device [is it|are you using]?"
+          ],
+          "keywords": [
+            "[laptop|phone|device|computer]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "On my laptop. My phone works fine.",
+          "fr": "Sur mon ordinateur portable. Mon téléphone marche bien."
+        },
+        {
+          "who": "user",
+          "goal": "Demandez s'il a redémarré son ordinateur portable.",
+          "answers": [
+            "Did you restart your laptop?",
+            "Have you restarted your laptop?",
+            "Did you restart it?"
+          ],
+          "keywords": [
+            "restart"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Yes, I did. It's still not working.",
+          "fr": "Oui. Ça ne marche toujours pas."
+        },
+        {
+          "who": "user",
+          "goal": "Dites que vous créez un ticket (et que vous le rappelez).",
+          "answers": [
+            "OK, I'll create a ticket and call you back.",
+            "I'll [create|open] a ticket.",
+            "I'm going to [create|open] a ticket."
+          ],
+          "keywords": [
+            "ticket"
+          ]
+        }
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "ticket-trous",
+      "type": "gap_fill",
+      "instruction": "Complétez le ticket de l'incident.",
+      "text": "Issue: user ___ connect to Wi-Fi on laptop ___ 9 am. Phone: OK. Laptop restarted, ___ not working.",
+      "translation": "Incident : l'utilisateur ne peut pas se connecter au Wi-Fi sur son portable depuis 9 h. Téléphone : OK. Portable redémarré, ne marche toujours pas.",
+      "gaps": [
+        {
+          "answers": [
+            "can't",
+            "cannot"
+          ]
+        },
+        {
+          "answers": [
+            "since"
+          ],
+          "options": [
+            "since",
+            "for",
+            "during"
+          ]
+        },
+        {
+          "answers": [
+            "still"
+          ],
+          "options": [
+            "still",
+            "yet",
+            "already"
+          ]
+        }
+      ],
+      "explanation": "Un ticket va à l'essentiel : **can't** + verbe, **since** + point de départ, **still** = toujours.",
+      "skills": [
+        "writing"
+      ]
+    },
+    {
+      "id": "ticket-traduire",
+      "type": "translation",
+      "direction": "fr-en",
+      "instruction": "Traduisez la première ligne du ticket en anglais.",
+      "source": "L'utilisateur ne peut pas se connecter au Wi-Fi depuis ce matin.",
+      "answers": [
+        "The user can't connect to (the) Wi-Fi since this morning.",
+        "The user hasn't been able to connect to (the) Wi-Fi since this morning.",
+        "User [can't|cannot] connect to (the) Wi-Fi since this morning.",
+        "Since this morning the user [can't|cannot] connect to (the) Wi-Fi."
+      ],
+      "explanation": "Dans un ticket, on accepte la forme courte *can't connect … since this morning*. La forme la plus correcte est *hasn't been able to connect … since this morning*.",
+      "skills": [
+        "translation",
+        "writing"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "« I can't connect to Wi-Fi » : pas de « to » après can't.",
+      "Questions fermées : Can you…? / Does it…? / Did you + verbe de base ?",
+      "Ticket : appareil, problème, depuis quand (since), ce qui a été essayé, still not working."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-question-passe",
+        "type": "mcq",
+        "prompt": "Vous voulez savoir si l'utilisateur a déjà redémarré le routeur.",
+        "choices": [
+          {
+            "text": "Did you restart the router?",
+            "correct": true
+          },
+          {
+            "text": "Did you restarted the router?",
+            "correct": false,
+            "feedback": "Après did, le verbe reste à la forme de base."
+          },
+          {
+            "text": "Do you restarted the router?",
+            "correct": false,
+            "feedback": "Pour le passé, on utilise did + verbe de base."
+          }
+        ]
+      },
+      {
+        "id": "bilan-trous-ticket",
+        "type": "gap_fill",
+        "text": "Laptop restarted, ___ not working. Problem ___ this morning.",
+        "gaps": [
+          {
+            "answers": [
+              "still"
+            ]
+          },
+          {
+            "answers": [
+              "since"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bilan-traduire-question",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Est-ce que ça marche sur votre téléphone ?",
+        "answers": [
+          "Does it work on your phone?",
+          "Is it working on your phone?",
+          "Does it work on your mobile (phone)?"
+        ]
+      }
+    ]
+  }
+}

@@ -352,3 +352,8 @@ input[type='checkbox'] {
   border: 2px solid var(--border);
   padding: 0.15rem;
 }
+
+/* Étiquettes « disponible » / « en préparation » : icône absente, mais le
+   texte dit tout (jamais la couleur seule). */
+.tag--available { background: var(--success-soft); color: var(--text); }
+.tag--planned { background: transparent; border: 1px dashed var(--border); color: var(--text); }

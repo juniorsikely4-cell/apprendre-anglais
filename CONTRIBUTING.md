@@ -54,6 +54,26 @@ Ouvrez http://localhost:5173/apprendre-anglais/ : la nouvelle leçon apparaît d
 
 Créez une branche, faites un commit et ouvrez une pull request. Les vérifications automatiques (GitHub Actions) contrôlent de nouveau la leçon.
 
+## Découper une leçon en petits groupes (recommandé)
+
+Le champ facultatif `groups` rend la leçon plus active : avant l'exercice
+`startsAt`, l'apprenant découvre les expressions du groupe (écouter, écouter
+lentement, répéter), puis les pratique tout de suite.
+
+```json
+"groups": [
+  { "title": "Saluer selon le moment", "intro": "Une phrase de présentation.", "vocabulary": ["hello", "hi"], "startsAt": "premier-exercice" }
+]
+```
+
+- `vocabulary` : identifiants du vocabulaire, 6 au maximum ;
+- `startsAt` : un exercice de la leçon (pas du mini-bilan), dans l'ordre ;
+- progression conseillée par groupe : écouter → répondre → répéter → réutiliser
+  dans une situation (jeu de rôle).
+
+Le niveau de la leçon doit figurer dans les `levels` de son module, sinon
+`npm run check:content` refuse la leçon.
+
 ## Écrire les réponses acceptées
 
 Dans les exercices écrits, la liste `answers` contient les réponses acceptées. **La première est la réponse modèle** affichée après correction.

@@ -51,6 +51,9 @@ function summarizeLesson(lesson) {
     titleEn: lesson.titleEn,
     duration: lesson.duration,
     exerciseCount: (lesson.exercises?.length ?? 0) + (lesson.checkpoint?.exercises?.length ?? 0),
+    // Comptés séparément : exercices de la leçon, puis questions du mini-bilan.
+    mainCount: lesson.exercises?.length ?? 0,
+    checkpointCount: lesson.checkpoint?.exercises?.length ?? 0,
     vocabularyCount: lesson.vocabulary?.length ?? 0,
   };
 }

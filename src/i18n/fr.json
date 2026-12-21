@@ -20,23 +20,22 @@
   "nav": {
     "label": "Navigation principale",
     "home": "Accueil",
-    "dashboard": "Tableau de bord",
-    "dashboardShort": "Accueil",
+    "dashboard": "Apprendre",
+    "dashboardShort": "Apprendre",
     "map": "Parcours",
     "review": "Réviser",
-    "chest": "Coffre",
+    "chest": "Récompenses",
     "shop": "Boutique",
     "leaderboard": "Classement",
     "profile": "Profil",
     "about": "À propos",
     "privacy": "Confidentialité",
-    "account": "Compte"
+    "account": "Compte",
+    "chestShort": "Coffre"
   },
   "home": {
     "title": "Apprendre l'anglais, pas à pas",
     "intro": "Des leçons courtes, des exercices variés, de la prononciation au micro et des puzzles à compléter. Gratuit, sans publicité, sans compte obligatoire.",
-    "start": "Commencer",
-    "continue": "Continuer mon apprentissage",
     "placement": "Faire le test de niveau",
     "featuresTitle": "Ce que vous trouverez ici",
     "features": [
@@ -57,10 +56,18 @@
         "text": "Installez le site sur votre téléphone : il fonctionne hors ligne."
       }
     ],
-    "privacyNote": "Votre progression reste sur votre appareil. Un compte est facultatif."
+    "privacyNote": "Votre progression reste sur votre appareil. Un compte est facultatif.",
+    "startLesson": "Commencer : {title}",
+    "resume": "Reprendre : {title}",
+    "nextLesson": "Leçon suivante : {title}",
+    "nextDetail": "Votre dernière leçon est terminée, bravo !",
+    "allDone": "Voir tous les parcours",
+    "dashboard": "Mon tableau de bord",
+    "catalogTitle": "{count} leçons, niveaux {levels}",
+    "catalogText": "Disponibles aujourd'hui : {available}. {planned} autres parcours sont en préparation pour aller jusqu'au C1. Le test de niveau estime déjà votre niveau de A1 à C1."
   },
   "dashboard": {
-    "title": "Tableau de bord",
+    "title": "Apprendre",
     "greeting": "Bonjour !",
     "greetingNamed": "Bonjour {name} !",
     "dailyGoal": "Objectif du jour",
@@ -72,9 +79,9 @@
     "tokens": "Jetons",
     "lessonsDone": "Leçons terminées",
     "continueTitle": "Reprendre",
-    "continueLesson": "Continuer « {title} »",
+    "continueLesson": "Reprendre « {title} »",
     "suggestedTitle": "Pour commencer",
-    "suggestedText": "Nous vous conseillons de commencer par le premier module, ou de passer le test de niveau pour savoir où démarrer.",
+    "suggestedText": "Commencez par la première leçon, ou passez le test de niveau pour savoir où démarrer.",
     "openMap": "Voir tous les parcours",
     "exportReminderTitle": "Pensez à sauvegarder",
     "exportReminderText": "Votre progression est enregistrée dans ce navigateur uniquement. Exportez-la de temps en temps pour ne pas la perdre.",
@@ -95,14 +102,18 @@
     "jokerBought": "Jokers achetés : {count}.",
     "openChest": "Ouvrir le coffre du jour",
     "chestOpened": "Coffre du jour ouvert. Revenez demain !",
-    "chestLocked": "Atteignez l'objectif pour ouvrir le coffre du jour."
+    "chestLocked": "Atteignez l'objectif pour ouvrir le coffre du jour.",
+    "nextTitle": "Continuer",
+    "nextLesson": "Leçon suivante : « {title} »",
+    "doneTitle": "Toutes les leçons sont terminées",
+    "startLesson": "Commencer « {title} »"
   },
   "map": {
     "title": "Parcours",
     "intro": "Choisissez un parcours. Vous pouvez suivre l'ordre conseillé ou aller directement à ce qui vous intéresse.",
-    "levels": "Niveaux {levels}",
+    "levels": "Niveau(x) {levels}",
     "lessonCount": "{done} / {total} leçon(s)",
-    "noLessons": "Leçons en préparation",
+    "noLessons": "En préparation",
     "transversal": "À consulter à tout moment",
     "recommended": "Conseillé avant : {modules}",
     "moduleNotFound": "Ce parcours n'existe pas.",
@@ -114,7 +125,15 @@
       "completed": "Terminée"
     },
     "puzzleTitle": "Puzzle du parcours",
-    "puzzleText": "Chaque leçon terminée ajoute une pièce. Toutes les pièces seront visibles dans le coffre (phase 5)."
+    "puzzleText": "Chaque leçon terminée (mini-bilan réussi) révèle une pièce de ce puzzle. Tous vos puzzles et badges sont réunis dans le coffre.",
+    "summary": "Aujourd'hui : {count} leçons dans {modules} parcours, niveaux {levels}.",
+    "availableTitle": "Parcours disponibles",
+    "plannedTitle": "En préparation",
+    "plannedText": "Ces parcours n'ont pas encore de leçons. Ils apparaîtront ici dès leur publication.",
+    "available": "{count} leçon(s) disponible(s)",
+    "plannedLevels": "Prévu : {levels}",
+    "puzzlePlanned": "Les pièces du puzzle arriveront avec les leçons de ce parcours.",
+    "puzzleChest": "Voir mes puzzles dans le coffre"
   },
   "lesson": {
     "notFound": "Cette leçon n'existe pas ou a été déplacée.",
@@ -129,15 +148,21 @@
     "pitfalls": "Erreurs fréquentes",
     "examples": "Exemples",
     "exercises": "Exercices",
-    "exercisesCount": "{count} exercice(s), dont le mini-bilan",
-    "startExercises": "Commencer les exercices",
+    "exercisesCount": "{main} exercices, puis un mini-bilan de {checkpoint} questions",
+    "startExercises": "Commencer la leçon",
     "summary": "À retenir",
     "variantUK": "anglais britannique",
     "variantUS": "anglais américain",
     "reportError": "Signaler une erreur dans cette leçon",
     "imageCredit": "Image : {credit}",
-    "restartExercises": "Refaire les exercices",
-    "completed": "Leçon terminée (meilleur score : {score} %)"
+    "restartExercises": "Refaire la leçon",
+    "completed": "Leçon terminée (meilleur score : {score} %)",
+    "practiceTitle": "Pratiquer",
+    "resume": "Reprendre la leçon",
+    "resumeMain": "En cours : exercice {current} sur {total}",
+    "resumeCheckpoint": "En cours : mini-bilan, question {current} sur {total}",
+    "sheetTitle": "Fiche de la leçon",
+    "sheetText": "Tout le contenu de la leçon, à consulter avant, pendant ou après les exercices."
   },
   "profile": {
     "title": "Profil et réglages",
@@ -152,8 +177,8 @@
     "themeDark": "Sombre",
     "textSize": "Taille du texte",
     "textSizes": {
-      "0.9": "Petite",
       "1": "Normale",
+      "0.9": "Petite",
       "1.15": "Grande",
       "1.3": "Très grande"
     },
@@ -306,10 +331,10 @@
     "secondChance": "Deuxième chance",
     "secondChanceText": "On reprend les exercices ratés. Ils ne changent plus le score, mais ils aident à retenir.",
     "checkpointTitle": "Mini-bilan",
-    "checkpointText": "Dernière étape : réussissez au moins {score} % du bilan pour terminer la leçon.",
+    "checkpointText": "Dernière étape : {count} questions. Réussissez au moins {score} % pour terminer la leçon.",
     "startCheckpoint": "Commencer le bilan",
     "quit": "Quitter",
-    "quitConfirm": "Quitter les exercices ? Votre avancement dans cette série sera perdu.",
+    "quitConfirm": "Quitter les exercices ? Vos réponses sont gardées : vous pourrez reprendre plus tard.",
     "diffLegend": "Mots en trop barrés, mots manquants soulignés.",
     "missingWord": "mot manquant : {word}",
     "extraWord": "mot en trop : {word}",
@@ -379,10 +404,10 @@
     },
     "pronunciation": {
       "tips": "Conseils",
-      "score": "Score : {score} %",
+      "score": "Indice de reconnaissance : {score} % (approximatif)",
       "heard": "Le navigateur a compris :",
       "missed": "mal reconnu",
-      "legend": "Mots surlignés : mal reconnus. La reconnaissance vocale n'est pas parfaite : un mot mal reconnu n'est pas forcément mal prononcé (bruit, micro…).",
+      "legend": "Cet indice compare la phrase attendue à ce que la reconnaissance vocale du navigateur a écrit. Il reste approximatif : un mot mal reconnu n'est pas forcément mal prononcé (bruit, micro, accent de la reconnaissance).",
       "passed": "Bravo, objectif atteint ({pass} %) !",
       "notYet": "Objectif : {pass} %. Réécoutez le modèle, en lent si besoin, puis réessayez.",
       "keepBest": "Continuer avec mon meilleur score ({score} %)",
@@ -425,22 +450,42 @@
       "back": "Verso"
     },
     "hintWithCost": "Indice ({cost} jetons)",
-    "hintNotEnough": "Il faut {cost} jetons pour un indice (vous en avez {tokens}). Vous en gagnez en terminant des leçons et en ouvrant le coffre du jour."
+    "hintNotEnough": "Il faut {cost} jetons pour un indice (vous en avez {tokens}). Vous en gagnez en terminant des leçons et en ouvrant le coffre du jour.",
+    "overviewLabel": "Avancement de la leçon",
+    "overviewMain": "Exercices",
+    "overviewCheckpoint": "Mini-bilan",
+    "checkpointProgress": "Mini-bilan : question {current} sur {total}",
+    "groupStep": "Découverte {number} sur {count}",
+    "groupHowTo": "Écoutez chaque expression, puis répétez-la à voix haute. Ensuite, vous la pratiquez tout de suite.",
+    "groupListenAll": "Tout écouter",
+    "groupPractice": "Je m'entraîne",
+    "resumeTitle": "On reprend",
+    "resumeMain": "Vous reprenez à l'exercice {current} sur {total}. Les exercices déjà faits restent acquis.",
+    "resumeRetry": "Vous reprenez la deuxième chance. Les exercices déjà faits restent acquis.",
+    "resumeCheckpoint": "Vous reprenez le mini-bilan à la question {current} sur {total}.",
+    "resumeButton": "Reprendre"
   },
   "results": {
     "title": "Résultats",
     "score": "Score : {score} %",
-    "firstTry": "{count} exercice(s) réussi(s) du premier coup sur {total}",
     "checkpointPassed": "Mini-bilan réussi ({score} %) : leçon terminée !",
     "checkpointFailed": "Mini-bilan : {score} %. Il faut {pass} % pour terminer la leçon.",
-    "retryCheckpoint": "Recommencer le bilan",
+    "retryCheckpoint": "Retenter le mini-bilan",
     "retryLesson": "Refaire toute la leçon",
     "backToLesson": "Revoir la leçon",
     "nextLesson": "Leçon suivante : {title}",
     "backToModule": "Retour au parcours",
     "summaryTitle": "À retenir",
     "puzzleTitle": "Nouvelle pièce de puzzle !",
-    "openChest": "Voir tous mes puzzles et badges dans le coffre"
+    "openChest": "Voir tous mes puzzles et badges dans le coffre",
+    "mainPart": "Exercices : {count} réussi(s) du premier coup sur {total}",
+    "checkpointPart": "Mini-bilan : {count} bonne(s) réponse(s) sur {total}",
+    "nextTitle": "Prochaine étape",
+    "nextRetry": "Il faut {pass} % au mini-bilan pour terminer la leçon. Relisez « À retenir » plus bas, puis retentez le mini-bilan : seules ses questions sont reposées.",
+    "nextWithMistakes": "Leçon terminée ! {count} erreur(s) de cette leçon vous attendent dans « Mes erreurs » : les revoir maintenant aide à retenir.",
+    "nextContinue": "Leçon terminée sans erreur : passez à la suite.",
+    "reviewMistakes": "Revoir mes erreurs ({count})",
+    "allDone": "Voir tous les parcours"
   },
   "review": {
     "title": "Révision",
@@ -616,7 +661,7 @@
     "next": "Valider",
     "dontKnow": "Je ne sais pas",
     "resultTitle": "Votre résultat",
-    "yourLevel": "Niveau estimé :",
+    "yourLevel": "Niveau estimé (indicatif) :",
     "score": "{correct} bonne(s) réponse(s) sur {total} questions.",
     "levels": {
       "A1": "Débutant : vous comprenez et utilisez des expressions familières et des phrases très simples (se présenter, compter, demander quelque chose).",
@@ -634,6 +679,8 @@
     "colLevel": "Niveau",
     "colResult": "Bonnes réponses",
     "cell": "{correct} sur {asked}",
-    "disclaimer": "Ce test donne une estimation, pas une certification officielle. Vous pouvez suivre n'importe quel parcours, quel que soit le résultat."
+    "disclaimer": "Ce test donne une estimation, pas une certification officielle. Vous pouvez suivre n'importe quel parcours, quel que soit le résultat.",
+    "lessonAdvice": "Leçon conseillée pour démarrer : « {title} » (niveau {level}).",
+    "startLesson": "Commencer « {title} »"
   }
 }

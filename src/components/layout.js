@@ -22,13 +22,15 @@ import { createToastRegion } from './toast.js';
  * (5 au maximum, pour des boutons assez grands au doigt).
  */
 const NAV_ITEMS = [
+  // D'abord apprendre ; puis les récompenses et le profil, toujours visibles
+  // dans la barre du bas ; enfin la boutique et le classement (menu du haut).
   { path: '/tableau-de-bord', label: 'nav.dashboard', shortLabel: 'nav.dashboardShort', icon: 'dashboard', match: ['/tableau-de-bord'], mobile: true },
   { path: '/parcours', label: 'nav.map', icon: 'map', match: ['/parcours', '/lecon'], mobile: true },
   { path: '/revision', label: 'nav.review', icon: 'cards', match: ['/revision'], mobile: true },
-  { path: '/coffre', label: 'nav.chest', icon: 'chest', match: ['/coffre'], mobile: true },
+  { path: '/coffre', label: 'nav.chest', shortLabel: 'nav.chestShort', icon: 'chest', match: ['/coffre'], mobile: true },
+  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil', '/compte'], mobile: true },
   { path: '/boutique', label: 'nav.shop', icon: 'shop', match: ['/boutique'] },
   { path: '/classement', label: 'nav.leaderboard', icon: 'trophy', match: ['/classement'] },
-  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil', '/compte'], mobile: true },
 ];
 
 /**

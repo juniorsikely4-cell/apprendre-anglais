@@ -22,6 +22,14 @@ export default defineConfig({
   projects: [
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
     { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
+    // WebKit (moteur de Safari) en émulation d'iPhone : les tests marqués
+    // @essentiel. Ce n'est PAS un vrai iPhone (pas de vraie voix, pas de
+    // vrai micro, pas de clavier virtuel) : voir docs/MAINTENANCE.md.
+    // Lancé dans la CI ; en local : WEBKIT=1 npm run test:e2e
+    // (après npx playwright install webkit).
+    ...(process.env.CI || process.env.WEBKIT
+      ? [{ name: 'iphone-webkit', use: { ...devices['iPhone 13'] }, grep: /@essentiel/ }]
+      : []),
   ],
   // Construit le site puis le sert localement, comme sur GitHub Pages.
   webServer: {

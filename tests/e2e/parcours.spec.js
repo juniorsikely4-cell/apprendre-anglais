@@ -7,11 +7,11 @@ import { lessonIds, openPage, playLesson } from './helpers.js';
 /** Lit la progression enregistrée dans le navigateur. */
 const savedState = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('apprendre-anglais')));
 
-test('premier pas : accueil, tableau de bord, navigation', async ({ page }) => {
+test('premier pas : accueil, première leçon, navigation', async ({ page }) => {
   await openPage(page, '/');
-  await page.getByRole('link', { name: 'Commencer' }).click();
+  await page.getByRole('link', { name: /Commencer : / }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
-  await expect(page).toHaveURL(/#\/tableau-de-bord/);
+  await expect(page).toHaveURL(/#\/lecon\/bases-01-salutations/);
   await page.getByRole('link', { name: 'Parcours' }).first().click();
   await expect(page.getByRole('link', { name: /Les bases/ })).toBeVisible();
 });
@@ -89,6 +89,7 @@ test('hors ligne : le site et les leçons fonctionnent sans réseau', async ({ p
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await context.setOffline(true);
   await page.reload();
+  // Leçon jamais ouverte : servie par le cache du service worker.
   await openPage(page, '/lecon/voyage-05-transports');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('train');
   await openPage(page, '/classement');
@@ -104,7 +105,8 @@ for (const id of lessonIds()) {
     page.on('pageerror', (e) => errors.push(e.message));
     await openPage(page, `/lecon/${id}`);
     await openPage(page, `/lecon/${id}/exercices`);
-    await expect(page.locator('.exercise[data-exercise-id]')).toBeVisible();
+    // Premier écran : la découverte d'un groupe d'expressions, ou directement un exercice.
+    await expect(page.locator('.exercise[data-exercise-id], .group-intro').first()).toBeVisible();
     expect(errors).toEqual([]);
   });
 }

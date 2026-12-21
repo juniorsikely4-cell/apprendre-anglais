@@ -4,13 +4,16 @@
  * structure de la page, démarre le routeur et le mode hors ligne.
  */
 
-// Polices hébergées avec le site (pas d'appel à Google Fonts) : seuls les
-// caractères latins sont inclus, pour rester léger.
-import '@fontsource/atkinson-hyperlegible/latin-400.css';
-import '@fontsource/atkinson-hyperlegible/latin-700.css';
-import '@fontsource/atkinson-hyperlegible/latin-400-italic.css';
-import '@fontsource/atkinson-hyperlegible/latin-ext-400.css';
-import '@fontsource/atkinson-hyperlegible/latin-ext-700.css';
+// Polices hébergées avec le site (pas d'appel à Google Fonts).
+// Ces fichiers déclarent une « plage de caractères » (unicode-range) pour
+// chaque sous-ensemble : le navigateur ne télécharge le sous-ensemble
+// « latin étendu » que si la page contient de tels caractères (ex. alphabet
+// phonétique). Mesure : 2 fichiers (≈ 18 Ko) de moins au premier affichage.
+import '@fontsource/atkinson-hyperlegible/400.css';
+import '@fontsource/atkinson-hyperlegible/700.css';
+import '@fontsource/atkinson-hyperlegible/400-italic.css';
+// Police pour la dyslexie : téléchargée seulement si le réglage est activé
+// (et alors mise en cache pour le hors-ligne, voir vite.config.js).
 import '@fontsource/opendyslexic/latin-400.css';
 import '@fontsource/opendyslexic/latin-700.css';
 
@@ -90,6 +93,22 @@ store.subscribe((state) => {
     applyShopTheme(previousTheme);
   }
 });
+
+// Téléphone : pendant la saisie au clavier virtuel, la barre du bas est
+// masquée (classe keyboard-open, voir layout.css) pour laisser la place à
+// la question et au bouton « Vérifier ».
+if (window.matchMedia('(pointer: coarse)').matches) {
+  const isTextField = (el) => el?.matches?.('input:not([type=checkbox]):not([type=radio]):not([type=range]), textarea');
+  document.addEventListener('focusin', (event) => {
+    if (isTextField(event.target)) document.documentElement.classList.add('keyboard-open');
+  });
+  document.addEventListener('focusout', () => {
+    // Petit délai : le focus peut passer directement à un autre champ.
+    setTimeout(() => {
+      if (!isTextField(document.activeElement)) document.documentElement.classList.remove('keyboard-open');
+    }, 100);
+  });
+}
 
 // 2. Structure de la page.
 const layout = createLayout();

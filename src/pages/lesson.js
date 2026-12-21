@@ -11,6 +11,7 @@ import { h, icon, uid } from '../core/dom.js';
 import { assetUrl, getModule, loadLesson } from '../core/content.js';
 import { renderRichText } from '../core/rich-text.js';
 import { lessonStatus } from '../core/progress.js';
+import { clearSession, unfinishedSession } from '../core/lesson-session.js';
 import { audioButton } from '../components/audio-button.js';
 import { isTtsSupported, speakSequence, stopSpeaking } from '../voice/tts.js';
 import { t } from '../i18n/i18n.js';
@@ -30,7 +31,7 @@ function reportUrl(lesson) {
 
 function vocabularySection(lesson) {
   return h('section', { class: 'lesson-section', 'aria-labelledby': 'vocab-title' },
-    h('h2', { id: 'vocab-title' }, t('lesson.vocabulary')),
+    h('h3', { id: 'vocab-title' }, t('lesson.vocabulary')),
     h('ul', { class: 'vocab-grid' },
       lesson.vocabulary.map((word) => h('li', { class: 'card vocab' },
         word.image
@@ -119,7 +120,7 @@ function dialogueSection(dialogue, lessonAccent) {
     : null;
 
   return h('section', { class: 'lesson-section', 'aria-labelledby': 'dialogue-title' },
-    h('h2', { id: 'dialogue-title' }, t('lesson.dialogue'), dialogue.title ? ` : ${dialogue.title}` : ''),
+    h('h3', { id: 'dialogue-title' }, t('lesson.dialogue'), dialogue.title ? ` : ${dialogue.title}` : ''),
     h('p', { class: 'lead' }, dialogue.context),
     h('div', { class: 'button-row' }, playAll, toggle),
     list,
@@ -128,15 +129,15 @@ function dialogueSection(dialogue, lessonAccent) {
 
 function grammarSection(grammar) {
   return h('section', { class: 'lesson-section', 'aria-labelledby': 'grammar-title' },
-    h('h2', { id: 'grammar-title' }, t('lesson.grammar'), ` : ${grammar.title}`),
+    h('h3', { id: 'grammar-title' }, t('lesson.grammar'), ` : ${grammar.title}`),
     h('div', { class: 'card rich-text' }, renderRichText(grammar.explanation)),
-    h('h3', {}, t('lesson.examples')),
+    h('h4', {}, t('lesson.examples')),
     h('ul', { class: 'examples' },
       grammar.examples.map((ex) => h('li', {}, h('span', { lang: 'en', class: 'examples__en' }, ex.en), h('span', { class: 'muted' }, ex.fr))),
     ),
     grammar.pitfalls?.length
       ? h('div', { class: 'card card--warning' },
-        h('h3', {}, t('lesson.pitfalls')),
+        h('h4', {}, t('lesson.pitfalls')),
         h('ul', {}, grammar.pitfalls.map((p) => h('li', {}, p))),
       )
       : null,
@@ -156,9 +157,37 @@ export default {
       s.progress.lastLessonId = lesson.id;
     });
 
-    const exerciseCount = lesson.exercises.length + lesson.checkpoint.exercises.length;
     const progress = store.get().progress.lessons[lesson.id] ?? {};
     const completed = lessonStatus(store.get(), lesson.id) === 'completed';
+    const session = unfinishedSession(store.get(), lesson.id, lesson);
+
+    // Bouton principal, en haut de page : commencer, reprendre où l'on en
+    // était (même après une actualisation) ou refaire la leçon.
+    let startLabel = completed ? t('lesson.restartExercises') : t('lesson.startExercises');
+    let startPath = `/lecon/${lesson.id}/exercices`;
+    let resumeNote = null;
+    if (session) {
+      startLabel = t('lesson.resume');
+      startPath = session.mode === 'checkpoint' ? `/lecon/${lesson.id}/bilan` : startPath;
+      resumeNote = session.phase === 'checkpoint'
+        ? t('lesson.resumeCheckpoint', { current: session.results.checkpoint.length + 1, total: lesson.checkpoint.exercises.length })
+        : session.phase === 'retry'
+          ? t('exercise.resumeRetry')
+          : t('lesson.resumeMain', { current: session.results.lesson.length + 1, total: lesson.exercises.length });
+    }
+    const start = h('section', { class: 'card lesson__cta', 'aria-labelledby': 'exercises-title' },
+      h('h2', { id: 'exercises-title' }, t('lesson.practiceTitle')),
+      h('p', {}, t('lesson.exercisesCount', { main: lesson.exercises.length, checkpoint: lesson.checkpoint.exercises.length })),
+      resumeNote ? h('p', { class: 'tag tag--started' }, icon('icons/ui/clock.svg'), resumeNote) : null,
+      completed
+        ? h('p', { class: 'tag tag--completed' }, icon('icons/ui/check.svg'), t('lesson.completed', { score: progress.bestScore ?? 0 }))
+        : null,
+      h('a', {
+        class: 'btn btn--primary btn--large', href: href(startPath),
+        // « Refaire » repart de zéro : on oublie une éventuelle séance terminée.
+        onclick: () => { if (!session) clearSession(lesson.id); },
+      }, startLabel, icon('icons/ui/arrow-right.svg')),
+    );
 
     return h('article', { class: 'page lesson', style: { '--module-color': module?.color ?? 'var(--primary)' } },
       h('p', { class: 'breadcrumb' },
@@ -176,20 +205,13 @@ export default {
         h('h2', { id: 'objectives-title' }, icon('icons/ui/target.svg'), t('lesson.objectives')),
         h('ul', {}, lesson.objectives.map((o) => h('li', {}, o))),
       ),
+      start,
 
+      h('h2', { class: 'lesson__sheet-title' }, t('lesson.sheetTitle')),
+      h('p', { class: 'muted' }, t('lesson.sheetText')),
       vocabularySection(lesson),
       lesson.dialogue ? dialogueSection(lesson.dialogue, lesson.accent) : null,
       lesson.grammar ? grammarSection(lesson.grammar) : null,
-
-      h('section', { class: 'card lesson__cta', 'aria-labelledby': 'exercises-title' },
-        h('h2', { id: 'exercises-title' }, t('lesson.exercises')),
-        h('p', {}, t('lesson.exercisesCount', { count: exerciseCount })),
-        completed
-          ? h('p', { class: 'tag tag--completed' }, icon('icons/ui/check.svg'), t('lesson.completed', { score: progress.bestScore ?? 0 }))
-          : null,
-        h('a', { class: 'btn btn--primary btn--large', href: href(`/lecon/${lesson.id}/exercices`) },
-          completed ? t('lesson.restartExercises') : t('lesson.startExercises'), icon('icons/ui/arrow-right.svg')),
-      ),
 
       h('p', { class: 'lesson__report' },
         h('a', { href: reportUrl(lesson), rel: 'noopener', target: '_blank' }, icon('icons/ui/flag.svg'), t('lesson.reportError'),

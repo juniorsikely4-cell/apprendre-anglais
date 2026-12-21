@@ -33,7 +33,7 @@ export function markLessonStarted(lessonId) {
  * @param {string[]} result.failedIds     exercices ratés au premier passage
  * @returns {{ firstCompletion: boolean }}
  */
-export function recordLessonResult(lesson, { score, checkpointScore, passed, failedIds }) {
+export function recordLessonResult(lesson, { score, checkpointScore, passed, failedIds }, sessionSummary = null) {
   const today = localDateKey();
   let firstCompletion = false;
   store.update((s) => {
@@ -55,6 +55,12 @@ export function recordLessonResult(lesson, { score, checkpointScore, passed, fai
       if (!existing.has(`${lesson.id}:${exerciseId}`)) s.srs.mistakes.push({ lessonId: lesson.id, exerciseId, date: today });
     }
     s.srs.mistakes = s.srs.mistakes.slice(-MAX_MISTAKES);
+    // Séance terminée, dans la MÊME écriture que le résultat : une
+    // actualisation ne peut pas enregistrer la leçon deux fois.
+    if (sessionSummary && s.progress.session?.lessonId === lesson.id) {
+      s.progress.session.phase = 'done';
+      s.progress.session.summary = sessionSummary;
+    }
   });
   if (firstCompletion) emit('lesson:completed', { lessonId: lesson.id, module: lesson.module, score });
   emit('lesson:finished', { lessonId: lesson.id, score, passed });

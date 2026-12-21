@@ -268,3 +268,13 @@
     padding-bottom: var(--space-5);
   }
 }
+
+/* ---------- Téléphone : clavier ouvert ----------
+   Quand le clavier virtuel est affiché (voir main.js), la barre du bas
+   prendrait une place précieuse au-dessus de lui : on la masque le temps
+   de la saisie. */
+@media (max-width: 59.99rem) {
+  .keyboard-open .nav--bottom {
+    display: none;
+  }
+}

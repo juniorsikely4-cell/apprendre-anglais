@@ -290,7 +290,9 @@ for (const path of listJson(join(CONTENT, 'lessons'))) {
     if (!data.id.startsWith(data.module + '-')) warn(file, `par convention, l'id devrait commencer par « ${data.module}- »`);
     const module = modules.get(data.module);
     if (!module.levels.includes(data.level)) {
-      warn(file, `le niveau ${data.level} ne fait pas partie des niveaux du module (${module.levels.join(', ')})`);
+      // Erreur (et non simple avertissement) : la carte des parcours afficherait
+      // un niveau que le module ne prévoit pas.
+      error(file, `le niveau ${data.level} ne fait pas partie des niveaux du module (${module.levels.join(', ')}) : ajoutez-le dans content/modules/${data.module}.json`);
     }
   }
   const orderKey = `${data.module}#${data.order}`;
@@ -324,6 +326,23 @@ for (const path of listJson(join(CONTENT, 'lessons'))) {
     if (exerciseIds.has(ex.id)) error(file, `${where} : id d'exercice « ${ex.id} » en double`);
     exerciseIds.add(ex.id);
     checkExercise(file, `${where} (${ex.id})`, ex, vocabIds);
+  }
+
+  // Groupes d'expressions : mots du vocabulaire, et chaque groupe commence
+  // par un exercice de la leçon, dans l'ordre des exercices.
+  if (data.groups) {
+    const mainIds = data.exercises.map((ex) => ex.id);
+    let previous = -1;
+    data.groups.forEach((group, i) => {
+      for (const id of group.vocabulary) {
+        if (!vocabIds.has(id)) error(file, `groups[${i}] : le mot « ${id} » n'existe pas dans le vocabulaire`);
+      }
+      const position = mainIds.indexOf(group.startsAt);
+      if (position < 0) error(file, `groups[${i}] : startsAt « ${group.startsAt} » n'est pas un exercice de la leçon (hors mini-bilan)`);
+      else if (position <= previous) error(file, `groups[${i}] : les groupes doivent suivre l'ordre des exercices`);
+      previous = Math.max(previous, position);
+    });
+    if (data.groups.length && mainIds.indexOf(data.groups[0].startsAt) !== 0) warn(file, 'groups[0] devrait commencer au premier exercice');
   }
 
   if (data.grammar?.seeAlso) lessonsSeeAlso.push([file, data.grammar.seeAlso]);

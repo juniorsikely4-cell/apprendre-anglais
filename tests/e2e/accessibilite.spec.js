@@ -11,7 +11,10 @@ import { openPage } from './helpers.js';
 
 const PAGES = [
   '/', '/tableau-de-bord', '/test-de-niveau', '/parcours', '/parcours/bases', '/parcours/voyage',
+  '/parcours/informatique', '/parcours/vie-quotidienne',
   '/lecon/bases-01-salutations', '/lecon/voyage-03-hotel', '/lecon/bases-07-famille/exercices',
+  // Découverte d'un groupe d'expressions (premier écran de la leçon 1), nouvelles leçons.
+  '/lecon/bases-01-salutations/exercices', '/lecon/informatique-01-wifi-en-panne', '/lecon/vie-quotidienne-01-rendez-vous',
   '/revision', '/revision/cartes', '/revision/erreurs', '/coffre', '/boutique', '/classement', '/compte',
   '/profil', '/a-propos', '/confidentialite', '/page-qui-n-existe-pas',
 ];
@@ -43,6 +46,16 @@ test('exercices : chaque type, une fois corrigé, reste accessible', async ({ pa
   await openPage(page, '/lecon/voyage-03-hotel/exercices');
   await audit(page);
   await page.getByRole('button', { name: 'Vérifier', exact: true }).click();
+  await audit(page);
+});
+
+test('exercices : écran de reprise après actualisation', async ({ page }) => {
+  await openPage(page, '/lecon/bases-01-salutations/exercices');
+  await page.locator('.interlude .btn--primary').click();
+  await page.getByLabel("L'après-midi", { exact: true }).check();
+  await page.getByRole('button', { name: 'Vérifier', exact: true }).click();
+  await page.reload();
+  await expect(page.locator('.interlude')).toContainText('On reprend');
   await audit(page);
 });
 

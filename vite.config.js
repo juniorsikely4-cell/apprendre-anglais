@@ -53,11 +53,21 @@ export default defineConfig({
         // Le routeur utilise des adresses avec # : la page index.html suffit toujours.
         // Sauf la bibliothèque Supabase (comptes) : elle ne sert qu'en ligne,
         // inutile de la faire télécharger à tout le monde.
-        globIgnores: ['**/supabase-*.js'],
+        // Idem pour la police OpenDyslexic (≈ 230 Ko, la moitié du
+        // téléchargement hors ligne) : elle ne sert qu'aux personnes qui
+        // activent ce réglage ; elle est mise en cache dès sa première utilisation
+        // (voir runtimeCaching ci-dessous).
+        globIgnores: ['**/supabase-*.js', '**/opendyslexic-*'],
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         // Les éventuels enregistrements audio sont mis en cache à la première écoute.
         runtimeCaching: [
+          {
+            // Police OpenDyslexic : gardée après le premier affichage, pour le hors-ligne.
+            urlPattern: ({ url }) => url.pathname.includes('/assets/opendyslexic-'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'polices-facultatives', expiration: { maxEntries: 8 } },
+          },
           {
             urlPattern: ({ url }) => url.pathname.includes('/audio/'),
             handler: 'CacheFirst',

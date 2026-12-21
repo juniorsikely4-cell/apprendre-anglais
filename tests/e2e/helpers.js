@@ -112,7 +112,7 @@ export async function playLesson(page, lessonId, overrides = {}) {
   await openPage(page, `/lecon/${lessonId}/exercices`);
   for (let step = 0; step < 80; step++) {
     if (await page.locator('.results__title').count()) break;
-    const interlude = page.locator('.interlude button');
+    const interlude = page.locator('.interlude .btn--primary');
     if (await interlude.count()) {
       await interlude.click();
       continue;
