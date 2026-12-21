@@ -84,7 +84,7 @@ describe('prochaine action', () => {
   it('test de niveau passé, aucune leçon ouverte : une leçon à ce niveau', () => {
     const levels = { ...content, lessonsOfModule: (id) => (lessons[id] ?? []).map((l) => ({ ...l, level: id === 'm2' ? 'A2' : 'A1' })) };
     const state = createDefaultState();
-    state.progress.placement = { level: 'A2' };
+    state.progress.placement = { level: 'A2', confirmed: true };
     expect(nextAction(state, levels)).toMatchObject({ kind: 'start', path: '/lecon/m2-a', level: 'A2' });
   });
 

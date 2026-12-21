@@ -677,10 +677,10 @@
   },
   "placement": {
     "title": "Test de niveau",
-    "intro": "15 à 20 questions pour estimer votre niveau d'anglais, de A1 (débutant) à C1 (avancé), et savoir par quel parcours commencer.",
+    "intro": "De {min} à {max} questions, selon vos réponses, pour estimer votre niveau d'anglais, de A1 (débutant) à C1 (avancé), et savoir par quel parcours commencer.",
     "rules": [
       "Les questions s'adaptent : plus difficiles quand vous réussissez, plus faciles sinon.",
-      "Environ 10 minutes. Certaines questions sont à écouter : montez le son.",
+      "Entre 5 et 10 minutes environ. Certaines questions sont à écouter : montez le son.",
       "Ne devinez pas au hasard : le bouton « Je ne sais pas » donne un résultat plus juste.",
       "Pas de correction pendant le test : le bilan s'affiche à la fin."
     ],
@@ -688,7 +688,7 @@
     "start": "Commencer le test",
     "restart": "Refaire le test",
     "progress": "Avancement du test",
-    "questionNumber": "Question {number} (sur {max} au plus)",
+    "questionNumber": "Question {number}",
     "listenFirst": "Écoutez d'abord la phrase (vous pouvez la réécouter).",
     "listen": "Écouter la phrase",
     "chooseOne": "Choisissez une réponse, ou cliquez sur « Je ne sais pas ».",
@@ -720,7 +720,15 @@
     "advancedNone": "Aucune leçon de niveau {level} n'est encore publiée. Le niveau {level} est prévu dans : {modules}.",
     "advancedNow": "En attendant, entraînez-vous tout de suite avec une activité {level} : un court dialogue à écouter, puis une réponse à formuler.",
     "startActivity": "Commencer « {title} » ({count} min)",
-    "consolidate": "Consolider avec une leçon {level} : « {title} »"
+    "consolidate": "Consolider avec une leçon {level} : « {title} »",
+    "left": "Encore {min} à {max} questions ensuite, selon vos réponses.",
+    "leftExact": "Encore {count} question(s) ensuite.",
+    "maybeLast": "Peut-être la dernière, sinon {max} de plus au maximum.",
+    "last": "Dernière question.",
+    "unconfirmed": "Niveau à confirmer — commencez par le parcours A1",
+    "unconfirmedNone": "Aucune bonne réponse cette fois : ce n'est pas grave, le parcours A1 part de zéro. Vous pourrez refaire le test après quelques leçons.",
+    "unconfirmedFew": "Il y a trop peu de réponses pour estimer votre niveau. Le parcours A1 est un bon départ, et vous pouvez refaire le test quand vous voulez.",
+    "previousUnconfirmed": "Votre dernier résultat : niveau à confirmer, le {date}."
   },
   "more": {
     "title": "Plus",

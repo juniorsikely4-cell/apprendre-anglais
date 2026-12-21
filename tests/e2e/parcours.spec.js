@@ -56,16 +56,38 @@ test('une erreur va dans « Mes erreurs » et peut être retravaillée', async (
   await expect(page.locator('.exercise[data-exercise-id="trous-to-be"]')).toBeVisible();
 });
 
-test('test de niveau : un apprenant qui ne sait rien obtient A1', async ({ page }) => {
+test('test de niveau : tout « Je ne sais pas » donne un niveau à confirmer', async ({ page }) => {
   await openPage(page, '/test-de-niveau');
+  await expect(page.locator('.lead')).toContainText('De 9 à 20 questions');
   await page.getByRole('button', { name: 'Commencer le test' }).click();
+  await expect(page.locator('.placement')).toContainText('Encore 8 à 19 questions ensuite');
+  let asked = 0;
+  let bar = -1;
   while (await page.getByRole('button', { name: 'Je ne sais pas' }).count()) {
+    const value = parseInt(await page.getByRole('progressbar').getAttribute('aria-valuetext'), 10);
+    expect(value).toBeGreaterThan(bar);
+    bar = value;
+    asked += 1;
+    if (asked === 9) await expect(page.locator('.placement')).toContainText('Dernière question.');
     await page.getByRole('button', { name: 'Je ne sais pas' }).click();
   }
-  await expect(page.locator('.placement__level')).toContainText('A1');
+  expect(asked).toBe(9);
+  expect(bar).toBeGreaterThanOrEqual(85);
+  await expect(page.locator('.placement__level')).toHaveText('Niveau à confirmer — commencez par le parcours A1');
+  expect((await savedState(page)).progress.placement).toMatchObject({ level: 'A1', confirmed: false });
+  // L'accueil ne présente pas ce résultat comme un niveau acquis.
+  await openPage(page, '/');
+  await expect(page.locator('.hero__detail')).not.toContainText("d'après votre test");
+  await page.goBack();
+  await expect(page.locator('.card--notice')).toContainText('niveau à confirmer');
+});
+
+test('test de niveau à confirmer : lien vers la première leçon', async ({ page }) => {
+  await openPage(page, '/test-de-niveau');
+  await page.getByRole('button', { name: 'Commencer le test' }).click();
+  while (await page.getByRole('button', { name: 'Je ne sais pas' }).count()) await page.getByRole('button', { name: 'Je ne sais pas' }).click();
   await page.getByRole('link', { name: 'Commencer « Dire bonjour et au revoir »' }).click();
   await expect(page.locator('main h1')).toHaveText('Dire bonjour et au revoir');
-  expect((await savedState(page)).progress.placement.level).toBe('A1');
 });
 
 test('réglages : thème sombre et taille du texte appliqués et gardés', async ({ page }) => {

@@ -1,5 +1,6 @@
 /**
- * Test de niveau : 20 questions au plus, qui s'adaptent aux réponses.
+ * Test de niveau : des questions qui s'adaptent aux réponses. Leur nombre
+ * dépend du parcours de l'élève : il est calculé, voir remainingQuestions().
  * Les questions sont dans content/placement/questions.json, l'algorithme
  * dans core/placement.js. Pas de correction pendant le test (on ne veut pas
  * stresser l'apprenant) : le bilan est donné à la fin.
@@ -8,8 +9,8 @@ import bank from '../../content/placement/questions.json';
 import { h, icon, uid } from '../core/dom.js';
 import { getActivities, getLessonsOfModule, getModules } from '../core/content.js';
 import {
-  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, nextQuestion, plannedModulesFor,
-  recommendedLesson, scoresByLevel,
+  LEVELS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, isPlacementConfirmed, isReliable, nextQuestion,
+  plannedModulesFor, progressPercent, recommendedLesson, remainingQuestions, scoresByLevel,
 } from '../core/placement.js';
 import { audioButton } from '../components/audio-button.js';
 import { progressBar } from '../components/progress-bar.js';
@@ -30,25 +31,35 @@ function introScreen(container, previous) {
     previous ? t('placement.restart') : t('placement.start'));
   container.replaceChildren(h('section', { class: 'page' },
     h('h1', { tabindex: '-1' }, t('placement.title')),
-    h('p', { class: 'lead' }, t('placement.intro')),
+    h('p', { class: 'lead' }, t('placement.intro', remainingQuestions(createPlacement(), bank.questions))),
     h('ul', {}, t('placement.rules').map((rule) => h('li', {}, rule))),
     previous ? h('div', { class: 'card card--notice' },
       icon('icons/ui/target.svg', 'icon--large'),
-      h('p', {}, t('placement.previous', { level: previous.level, date: formatDate(previous.date) })),
+      h('p', {}, t(isPlacementConfirmed(previous) ? 'placement.previous' : 'placement.previousUnconfirmed', { level: previous.level, date: formatDate(previous.date) })),
     ) : null,
     h('div', { class: 'button-row' }, start),
   ));
   focusTitle(container);
 }
 
+/** Ce qui reste après la question affichée. */
+function remainingText({ min, max }) {
+  if (max === 1) return t('placement.last');
+  if (min === 1) return t('placement.maybeLast', { max: max - 1 });
+  if (min === max) return t('placement.leftExact', { count: min - 1 });
+  return t('placement.left', { min: min - 1, max: max - 1 });
+}
+
 /** Une question. */
-function questionScreen(container, state) {
+function questionScreen(container, state, previousPercent = 0) {
   const question = nextQuestion(state, bank.questions);
   if (!question) {
     resultScreen(container, state);
     return;
   }
   const number = state.answers.length + 1;
+  const remaining = remainingQuestions(state, bank.questions);
+  const percent = progressPercent(state.answers.length, remaining, previousPercent);
   const name = uid('placement');
   const choices = shuffle(question.choices).map((choice) => {
     const id = uid('choice');
@@ -65,13 +76,14 @@ function questionScreen(container, state) {
       return;
     }
     stopSpeaking();
-    questionScreen(container, answerQuestion(state, question, Boolean(selected?.choice.correct) && !skip));
+    questionScreen(container, answerQuestion(state, question, Boolean(selected?.choice.correct) && !skip, skip), percent);
   };
 
   container.replaceChildren(h('section', { class: 'page placement' },
     h('h1', { class: 'visually-hidden' }, t('placement.title')),
-    progressBar({ value: number - 1, max: MAX_QUESTIONS, label: t('placement.progress'), showText: false }),
-    h('h2', { tabindex: '-1' }, t('placement.questionNumber', { number, max: MAX_QUESTIONS })),
+    progressBar({ value: percent, max: 100, label: t('placement.progress'), showText: false }),
+    h('h2', { tabindex: '-1' }, t('placement.questionNumber', { number })),
+    h('p', { class: 'muted' }, remainingText(remaining)),
     question.listen ? h('div', { class: 'placement__listen' },
       h('p', {}, t('placement.listenFirst')),
       audioButton(question.listen, { compact: false, label: t('placement.listen') }),
@@ -133,10 +145,11 @@ function adviceCard(level) {
 
 /** Bilan : niveau estimé, parcours conseillé, détail par niveau. */
 function resultScreen(container, state) {
-  const level = estimateLevel(state.answers);
+  const confirmed = isReliable(state.answers);
+  const level = confirmed ? estimateLevel(state.answers) : 'A1';
   const scores = scoresByLevel(state.answers);
   store.update((s) => {
-    s.progress.placement = { level, date: new Date().toISOString(), scores };
+    s.progress.placement = { level, confirmed, date: new Date().toISOString(), scores };
   });
 
   const correct = state.answers.filter((a) => a.correct).length;
@@ -144,8 +157,15 @@ function resultScreen(container, state) {
   container.replaceChildren(h('section', { class: 'page placement' },
     h('h1', { tabindex: '-1' }, t('placement.resultTitle')),
     h('div', { class: 'card placement__result' },
-      h('p', { class: 'placement__level' }, t('placement.yourLevel'), ' ', h('strong', {}, level)),
-      h('p', {}, t(`placement.levels.${level}`)),
+      confirmed
+        ? [
+          h('p', { class: 'placement__level' }, t('placement.yourLevel'), ' ', h('strong', {}, level)),
+          h('p', {}, t(`placement.levels.${level}`)),
+        ]
+        : [
+          h('p', { class: 'placement__level placement__level--unconfirmed' }, t('placement.unconfirmed')),
+          h('p', {}, t(correct ? 'placement.unconfirmedFew' : 'placement.unconfirmedNone')),
+        ],
       h('p', {}, t('placement.evaluates')),
       h('p', { class: 'field__help' }, t('placement.score', { correct, total: state.answers.length })),
     ),

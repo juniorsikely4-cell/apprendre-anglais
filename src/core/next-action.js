@@ -11,7 +11,7 @@
  *      été passé).
  * Fonctions pures (on leur donne l'état et le contenu) : faciles à tester.
  */
-import { recommendedLesson } from './placement.js';
+import { isPlacementConfirmed, recommendedLesson } from './placement.js';
 import { lessonStatus, suggestedLesson, totalCompleted } from './progress.js';
 
 /** Leçon suivante non terminée du même module, sinon la prochaine leçon conseillée ailleurs. */
@@ -59,7 +59,8 @@ export function nextAction(state, content) {
     const next = nextLessonAfter(state, last.id, content);
     if (next) return { kind: 'next', lesson: next, path: `/lecon/${next.id}`, session: null, justCompleted: true };
   } else {
-    const level = state.progress.placement?.level;
+    const { placement } = state.progress;
+    const level = isPlacementConfirmed(placement) ? placement.level : undefined;
     const first = level ? recommendedLesson(state, level, content) : suggestedLesson(state, content.modules, content.lessonsOfModule);
     if (first) return { kind: beginner ? 'start' : 'next', lesson: first, path: `/lecon/${first.id}`, session: null, level };
   }

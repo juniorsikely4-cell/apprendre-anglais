@@ -6,7 +6,8 @@ import { describe, expect, it } from 'vitest';
 import { buildContentIndex } from '../../scripts/vite-plugin-content.js';
 import bank from '../../content/placement/questions.json';
 import {
-  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, nextQuestion, plannedModulesFor, recommendedLesson,
+  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, isPlacementConfirmed, isReliable, nextQuestion,
+  plannedModulesFor, progressPercent, recommendedLesson, remainingQuestions,
 } from '../../src/core/placement.js';
 
 /** Simule un apprenant qui réussit toutes les questions jusqu'à un niveau donné. */
@@ -55,6 +56,75 @@ describe('escalier adaptatif', () => {
 
   it('donne A1 quand presque tout est faux', () => {
     expect(estimateLevel([{ id: 'a', level: 'A1', correct: false }, { id: 'b', level: 'A1', correct: false }])).toBe('A1');
+  });
+});
+
+describe('durée réelle du test', () => {
+  /** Joue un test ; renvoie, avant chaque question, ce qui était annoncé. */
+  function play(isCorrect) {
+    let state = createPlacement();
+    const announced = [];
+    for (let q = nextQuestion(state, bank.questions, () => 0); q; q = nextQuestion(state, bank.questions, () => 0)) {
+      announced.push(remainingQuestions(state, bank.questions));
+      state = answerQuestion(state, q, isCorrect(q, state.answers.length));
+    }
+    return { announced, total: state.answers.length };
+  }
+
+  it('de 9 à 20 questions avec la banque actuelle', () => {
+    expect(remainingQuestions(createPlacement(), bank.questions)).toEqual({ min: 9, max: 20 });
+    expect(play(() => false).total).toBe(9);
+    expect(play(() => true).total).toBe(14);
+  });
+
+  it('annonce toujours vrai, et la barre ne recule jamais', () => {
+    let seed = 7;
+    const random = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    const runs = [play(() => false), play(() => true), ...LEVELS.map((l) => play((q) => LEVELS.indexOf(q.level) <= LEVELS.indexOf(l)))];
+    for (let i = 0; i < 40; i++) runs.push(play(() => random() < 0.5));
+    for (const { announced, total } of runs) {
+      let previous = 0;
+      announced.forEach(({ min, max }, done) => {
+        expect(total - done).toBeGreaterThanOrEqual(min);
+        expect(total - done).toBeLessThanOrEqual(max);
+        const bar = progressPercent(done, { min }, previous);
+        expect(bar).toBeGreaterThanOrEqual(previous);
+        expect(bar).toBeLessThan(100);
+        previous = bar;
+      });
+      expect(previous).toBeGreaterThan(85);
+    }
+  });
+});
+
+describe('résultat à confirmer', () => {
+  const answers = (right, wrong, skipped) => [
+    ...Array(right).fill({ correct: true }), ...Array(wrong).fill({ correct: false }), ...Array(skipped).fill({ correct: false, skipped: true }),
+  ];
+
+  it('rien de juste, ou presque que des « Je ne sais pas »', () => {
+    expect(isReliable(answers(0, 0, 9))).toBe(false);
+    expect(isReliable(answers(0, 9, 0))).toBe(false);
+    expect(isReliable(answers(4, 0, 8))).toBe(false);
+    expect(isReliable(answers(4, 1, 8))).toBe(true);
+  });
+
+  it('un élève honnête (« Je ne sais pas » au-dessus de son niveau) garde un résultat', () => {
+    for (const level of LEVELS) {
+      let state = createPlacement();
+      for (let q = nextQuestion(state, bank.questions, () => 0); q; q = nextQuestion(state, bank.questions, () => 0)) {
+        const knows = LEVELS.indexOf(q.level) <= LEVELS.indexOf(level);
+        state = answerQuestion(state, q, knows, !knows);
+      }
+      expect(isReliable(state.answers), level).toBe(true);
+      expect(estimateLevel(state.answers)).toBe(level);
+    }
+  });
+
+  it('comprend les résultats enregistrés avant ce changement', () => {
+    expect(isPlacementConfirmed({ level: 'A1', scores: { A1: { asked: 8, correct: 0 } } })).toBe(false);
+    expect(isPlacementConfirmed({ level: 'A1', scores: { A1: { asked: 8, correct: 3 } } })).toBe(true);
+    expect(isPlacementConfirmed(null)).toBe(false);
   });
 });
 

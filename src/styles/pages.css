@@ -460,6 +460,12 @@
   font-size: 2.5rem;
   color: var(--primary);
 }
+.placement__level--unconfirmed {
+  font-weight: 700;
+}
+.placement form .button-row {
+  margin-top: var(--space-3);
+}
 .placement__table {
   border-collapse: collapse;
   min-width: 16rem;
