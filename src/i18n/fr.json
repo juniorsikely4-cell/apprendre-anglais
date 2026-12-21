@@ -744,7 +744,7 @@
       "correct": "Bonnes réponses : {count}",
       "wrong": "Réponses incorrectes : {count}",
       "dontKnow": "« Je ne sais pas » : {count}",
-      "noAudio": "Audio indisponible (question remplacée, sans pénalité) : {count}"
+      "noAudio": "Audio indisponible (question retirée, sans pénalité) : {count}"
     },
     "skillsTitle": "Ce qui a été évalué",
     "colSkill": "Compétence",
@@ -756,7 +756,8 @@
       "reading": "Compréhension écrite"
     },
     "listeningResult": "À l'écoute, vous avez compris {correct} phrase(s) sur {asked}.",
-    "readingResult": "À la lecture, vous avez compris {correct} phrase(s) sur {asked}."
+    "readingResult": "À la lecture, vous avez compris {correct} phrase(s) sur {asked}.",
+    "skipToResult": "Passer et voir mon résultat"
   },
   "more": {
     "title": "Plus",

@@ -83,15 +83,22 @@ for (const [mode, label] of [['erreur', 'lecture en erreur'], ['francais', 'aucu
     const before = await currentQuestion(page);
     await page.getByRole('button', { name: 'Écouter la phrase' }).click();
     await expect(page.locator('.placement__audio-help')).toContainText('ne compte pas comme une erreur', { timeout: 9000 });
-    await page.getByRole('button', { name: 'Remplacer la question' }).click();
-    // Même numéro, même niveau, plus aucune écoute ensuite.
-    await expect(page.locator('.placement h2')).toHaveText(number);
-    expect((await currentQuestion(page)).level).toBe(before.level);
+    const replace = page.getByRole('button', { name: 'Remplacer la question' });
+    if (await replace.count()) {
+      await replace.click();
+      // Même numéro, même niveau, plus aucune écoute ensuite.
+      await expect(page.locator('.placement h2')).toHaveText(number);
+      expect((await currentQuestion(page)).level).toBe(before.level);
+    } else {
+      // Dernière question de son niveau : le bouton annonce la fin du test.
+      await page.getByRole('button', { name: 'Passer et voir mon résultat' }).click();
+      await expect(page.locator('.placement__level')).toBeVisible();
+    }
     while (!await page.locator('.placement__level').count()) {
       await expect(page.locator('.placement__listen')).toHaveCount(0);
       await page.getByRole('button', { name: 'Je ne sais pas' }).click();
     }
-    await expect(page.locator('.placement')).toContainText('Audio indisponible (question remplacée, sans pénalité) : 1');
+    await expect(page.locator('.placement')).toContainText('Audio indisponible (question retirée, sans pénalité) : 1');
     expect((await savedState(page)).progress.placement.counts.noAudio).toBe(1);
   });
 }

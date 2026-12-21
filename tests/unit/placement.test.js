@@ -130,6 +130,18 @@ describe('test sans audio', () => {
     expect(state.answers.length).toBe(seen.length + 1);
   });
 
+  it('dernière question du niveau en panne : le test se termine, avec assez de réponses', () => {
+    let state = createPlacement();
+    for (const id of ['a2-past', 'a2-some-any', 'b1-relative', 'b1-passive', 'b2-wish', 'b2-phrasal']) state = answerQuestion(state, bank.questions.find((q) => q.id === id), true);
+    for (const q of bank.questions.filter((x) => x.level === 'C1' && !x.listen)) state = answerQuestion(state, q, true);
+    const last = nextQuestion(state, bank.questions);
+    expect(last.id).toBe('c1-listen-nuance');
+    state = audioUnavailable(state, last);
+    expect(nextQuestion(state, bank.questions)).toBeNull();
+    expect(isReliable(state.answers)).toBe(true);
+    expect(provenLevel(state.answers)).toBe('C1');
+  });
+
   it('distingue juste, faux, « je ne sais pas », audio en panne et phrase lue', () => {
     const [a, b] = bank.questions.filter((q) => q.level === 'A2' && !q.listen);
     const listen = bank.questions.find((q) => q.listen && q.level === 'A2');

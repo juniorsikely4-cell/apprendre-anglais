@@ -55,9 +55,10 @@ function remainingText({ min, max }) {
  * Zone d'écoute d'une question. L'élève n'est jamais bloqué ni pénalisé par
  * son appareil : si la lecture échoue (ou s'il ne peut pas écouter), il peut
  * remplacer la question ou lire la phrase.
- * @param {{ onReplace: Function, onRead: Function }} actions
+ * @param {{ onReplace: Function, onRead: Function, hasReplacement: boolean }} actions
+ *   hasReplacement : false si le niveau n'a plus d'autre question (le test se termine alors)
  */
-function listenZone(question, { onReplace, onRead }) {
+function listenZone(question, { onReplace, onRead, hasReplacement }) {
   const message = h('p', { role: 'status' });
   const text = h('p', { class: 'placement__transcript', lang: 'en', hidden: true }, question.listen);
   const readButton = h('button', {
@@ -73,7 +74,7 @@ function listenZone(question, { onReplace, onRead }) {
   const help = h('div', { class: 'placement__audio-help', hidden: true },
     message,
     h('div', { class: 'button-row' },
-      h('button', { class: 'btn btn--primary', type: 'button', onclick: onReplace }, t('placement.replaceQuestion')),
+      h('button', { class: 'btn btn--primary', type: 'button', onclick: onReplace }, t(hasReplacement ? 'placement.replaceQuestion' : 'placement.skipToResult')),
       readButton),
     text);
   const cant = h('button', { class: 'btn btn--ghost btn--small', type: 'button', 'aria-expanded': 'false', onclick: () => openHelp('placement.cantListenText') }, t('placement.cantListen'));
@@ -138,6 +139,7 @@ function questionScreen(container, state, previousPercent = 0) {
         questionScreen(container, audioUnavailable(state, question), percent);
       },
       onRead: () => { read = true; },
+      hasReplacement: Boolean(nextQuestion(audioUnavailable(state, question), bank.questions)),
     }) : null,
     h('form', {
       onsubmit: (event) => {
