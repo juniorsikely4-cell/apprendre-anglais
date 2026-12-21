@@ -47,7 +47,10 @@ export default function render(exercise, ctx) {
       h('ul', { class: 'shadowing-summary' }, exercise.lines.map((line) => h('li', {}, h('span', { lang: 'en' }, line.en), h('br'), h('span', { class: 'muted' }, line.fr)))),
     );
     ctx.feedback.replaceChildren(feedbackBox({ status: skipped ? 'skipped' : score >= 0.75 ? 'correct' : score >= 0.5 ? 'almost' : 'wrong', explanation: exercise.explanation }));
-    ctx.complete({ success: !skipped && score >= 0.5, score, skipped });
+    ctx.complete({
+      success: !skipped && score >= 0.5, score, skipped,
+      answer: exercise.lines.filter((_, i) => (scores[i] ?? 1) < 1).map((line) => line.en),
+    });
   }
 
   showLine(0);

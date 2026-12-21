@@ -63,7 +63,8 @@ export function createDefaultState(now = new Date()) {
     /** Répétition espacée des flashcards (phase 3). */
     srs: {
       cards: {}, // cards['lecon:mot'] = { box, due }
-      mistakes: [], // exercices ratés à retravailler
+      mistakes: [], // exercices ratés à retravailler (forme : voir core/mistakes.js)
+      resolved: {}, // erreurs corrigées : { 'lecon:exercice': date }, pour la synchronisation
     },
 
     /** Coffre : pièces de puzzle, badges, objets de la boutique. */

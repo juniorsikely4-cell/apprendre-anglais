@@ -69,6 +69,13 @@
   font-size: 0.95rem;
 }
 
+/* Au doigt, même les petits boutons font 44 px de haut. */
+@media (pointer: coarse) {
+  .btn--small {
+    min-height: var(--touch-target);
+  }
+}
+
 .btn--large {
   min-height: 3.25rem;
   padding: var(--space-3) var(--space-5);

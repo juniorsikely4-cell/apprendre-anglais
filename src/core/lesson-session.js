@@ -15,7 +15,7 @@
  * {
  *   lessonId, mode: 'full' | 'checkpoint', signature,
  *   phase: 'lesson' | 'retry' | 'checkpoint' | 'done',
- *   results: { lesson: [r], retry: [r], checkpoint: [r] }, // r = { id, success, score, skipped }
+ *   results: { lesson: [r], retry: [r], checkpoint: [r] }, // r = { id, success, score, skipped, noted }
  *   retryIds: [],            // exercices ratés reproposés en « deuxième chance »
  *   rewards: { xp, tokens, notes }, // gains de la séance, pour le résumé final
  *   summary: null | {…},     // résultat final, une fois la leçon finie
@@ -23,6 +23,7 @@
  * }
  */
 import { store } from '../storage/index.js';
+import { addMistake } from './mistakes.js';
 
 /**
  * Empreinte des exercices d'une leçon. Si la leçon change (nouvelle version
@@ -95,7 +96,9 @@ export function startSession(lesson, mode) {
  * @param {string} lessonId
  * @param {'lesson'|'retry'|'checkpoint'} phase
  * @param {number} index position de l'exercice dans la phase (0 = premier)
- * @param {{id, success, score, skipped}} result
+ * Une réponse fausse entre dans « Mes erreurs » dans la MÊME écriture : elle
+ * y est donc visible tout de suite, même si l'élève quitte la leçon.
+ * @param {{id, success, score, skipped, answer}} result
  */
 export function recordAnswer(lessonId, phase, index, result) {
   let recorded = false;
@@ -104,7 +107,12 @@ export function recordAnswer(lessonId, phase, index, result) {
     if (!session || session.lessonId !== lessonId || session.phase !== phase) return;
     const list = session.results[phase];
     if (list.length !== index) return; // déjà enregistrée (ou position incohérente)
-    list.push({ id: result.id, success: Boolean(result.success), score: result.score, skipped: Boolean(result.skipped) });
+    const entry = { id: result.id, success: Boolean(result.success), score: result.score, skipped: Boolean(result.skipped) };
+    if (!entry.success) {
+      entry.noted = true; // déjà dans « Mes erreurs » (voir recoverSessionMistakes)
+      addMistake(s.srs, { lessonId, exerciseId: result.id, answer: result.answer, skipped: result.skipped });
+    }
+    list.push(entry);
     session.updatedAt = new Date().toISOString();
     recorded = true;
   });

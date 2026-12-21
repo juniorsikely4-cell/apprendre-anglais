@@ -21,6 +21,7 @@ export default function render(exercise, ctx) {
   const rightItems = shuffle(pairs);
   let selected = null; // { side: 'left' | 'right', pair }
   let mistakes = 0;
+  const wrongPairs = new Set(); // paires fausses essayées, pour « Mes erreurs »
   let matchedCount = 0;
   let finished = false;
 
@@ -87,6 +88,7 @@ export default function render(exercise, ctx) {
       else (leftColumn.querySelector('button:not(:disabled)') ?? rightColumn.querySelector('button:not(:disabled)'))?.focus();
     } else {
       mistakes += 1;
+      wrongPairs.add(`${left.en} = ${rightLabel(right)}`);
       mistakesText.textContent = t('exercise.matching.mistakes', { count: mistakes });
       live.textContent = t('exercise.matching.wrongPair', { left: left.en, right: rightLabel(right) });
       // Petite secousse visuelle (désactivée si les animations sont coupées).
@@ -112,7 +114,7 @@ export default function render(exercise, ctx) {
       ],
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success, score, skipped });
+    ctx.complete({ success, score, skipped, answer: [...wrongPairs] });
   }
 
   return {

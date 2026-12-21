@@ -1,0 +1,166 @@
+{
+  "id": "activite-b1-reunion",
+  "level": "B1",
+  "title": "Déplacer une réunion",
+  "titleEn": "Moving a meeting",
+  "duration": 5,
+  "objective": "Comprendre un imprévu entre collègues, puis confirmer un nouveau rendez-vous par écrit.",
+  "exercises": [
+    {
+      "id": "ecoute-reunion",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez Emma et Karim, puis répondez.",
+      "dialogue": {
+        "context": "Emma appelle son collègue Karim.",
+        "speakers": [
+          {
+            "id": "emma",
+            "name": "Emma",
+            "voice": "female"
+          },
+          {
+            "id": "karim",
+            "name": "Karim",
+            "voice": "male"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "emma",
+            "en": "Hi Karim. I'm afraid I can't make it to Thursday's meeting. My train has been cancelled.",
+            "fr": "Bonjour Karim. Je crains de ne pas pouvoir venir à la réunion de jeudi. Mon train a été annulé."
+          },
+          {
+            "speaker": "karim",
+            "en": "Oh, that's annoying. Shall we move it to Friday morning?",
+            "fr": "Oh, c'est embêtant. Et si on la déplaçait à vendredi matin ?"
+          },
+          {
+            "speaker": "emma",
+            "en": "Friday would be fine, as long as we finish before noon.",
+            "fr": "Vendredi m'irait, à condition de finir avant midi."
+          },
+          {
+            "speaker": "karim",
+            "en": "No problem. I'll send everyone a new invitation. Could you send me your slides before then?",
+            "fr": "Pas de problème. J'enverrai une nouvelle invitation à tout le monde. Pourrais-tu m'envoyer tes diapositives d'ici là ?"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Pourquoi Emma ne peut-elle pas venir jeudi ?",
+          "choices": [
+            {
+              "text": "Son train est annulé.",
+              "correct": true
+            },
+            {
+              "text": "Elle est malade.",
+              "correct": false,
+              "feedback": "« My train has been cancelled » : son train a été annulé."
+            },
+            {
+              "text": "Elle a une autre réunion.",
+              "correct": false,
+              "feedback": "Elle parle de son train, pas d'une autre réunion."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "À quelle condition accepte-t-elle vendredi ?",
+          "choices": [
+            {
+              "text": "Finir avant midi.",
+              "correct": true
+            },
+            {
+              "text": "Commencer après midi.",
+              "correct": false,
+              "feedback": "« before noon » = avant midi."
+            },
+            {
+              "text": "Faire la réunion en ligne.",
+              "correct": false,
+              "feedback": "Personne ne parle de réunion en ligne."
+            }
+          ]
+        }
+      ],
+      "explanation": "**I can't make it** = je ne peux pas venir. **as long as** = à condition que.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "repondre-karim",
+      "type": "writing",
+      "instruction": "Vous êtes Emma. Répondez à Karim en deux ou trois phrases.",
+      "situation": "Remerciez Karim, confirmez vendredi matin, et dites quand vous lui enverrez vos diapositives (slides).",
+      "glossary": [
+        {
+          "en": "Friday works for me.",
+          "fr": "Vendredi me convient."
+        },
+        {
+          "en": "my slides",
+          "fr": "mes diapositives"
+        },
+        {
+          "en": "by tomorrow evening",
+          "fr": "d'ici demain soir"
+        }
+      ],
+      "model": "Thanks for your help, Karim. Friday morning works for me. I'll send you my slides by tomorrow evening.",
+      "keyPoints": [
+        {
+          "label": "Un remerciement",
+          "accept": [
+            "thanks",
+            "thank you",
+            "I appreciate"
+          ],
+          "tip": "Commencez simplement : « Thanks for your help »."
+        },
+        {
+          "label": "La confirmation de vendredi",
+          "accept": [
+            "Friday"
+          ],
+          "tip": "Répétez le jour pour éviter un malentendu : « Friday morning works for me »."
+        },
+        {
+          "label": "L'engagement d'envoyer les diapositives",
+          "accept": [
+            "I'll [send|email|share]",
+            "I will [send|email|share]",
+            "I'm going to [send|email|share]",
+            "I can [send|email|share]"
+          ],
+          "tip": "Pour une promesse, on utilise « I'll » + verbe : « I'll send you my slides »."
+        },
+        {
+          "label": "Le moment de l'envoi",
+          "accept": [
+            "tomorrow",
+            "tonight",
+            "today",
+            "this [morning|afternoon|evening]",
+            "on Wednesday",
+            "on Thursday",
+            "before [Friday|Thursday|the meeting|noon]",
+            "by [Friday|Thursday|Wednesday|noon]"
+          ],
+          "tip": "« by » indique la date limite : « by tomorrow evening » = d'ici demain soir."
+        }
+      ],
+      "explanation": "**by** et **until** se traduisent tous deux par « jusqu'à » ou « d'ici », mais **by** fixe une limite (*by Friday*) et **until** une durée (*I'm here until Friday*).",
+      "skills": [
+        "writing"
+      ]
+    }
+  ]
+}

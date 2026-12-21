@@ -210,6 +210,12 @@
 }
 
 /* ---------- Pied de page ---------- */
+/* Pendant le tout premier chargement, la zone principale est vide : le pied
+   de page s'afficherait en haut, puis sauterait. On le montre ensuite. */
+.main:empty ~ .footer {
+  visibility: hidden;
+}
+
 .footer {
   /* Sur téléphone, on laisse la place à la barre de navigation fixe. */
   padding: var(--space-5) var(--space-4) calc(var(--bottom-nav-height) + var(--space-5) + env(safe-area-inset-bottom));

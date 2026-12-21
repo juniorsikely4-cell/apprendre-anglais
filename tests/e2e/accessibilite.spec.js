@@ -15,7 +15,7 @@ const PAGES = [
   '/lecon/bases-01-salutations', '/lecon/voyage-03-hotel', '/lecon/bases-07-famille/exercices',
   // Découverte d'un groupe d'expressions (premier écran de la leçon 1), nouvelles leçons.
   '/lecon/bases-01-salutations/exercices', '/lecon/informatique-01-wifi-en-panne', '/lecon/vie-quotidienne-01-rendez-vous',
-  '/revision', '/revision/cartes', '/revision/erreurs', '/coffre', '/boutique', '/classement', '/compte',
+  '/revision', '/revision/cartes', '/revision/erreurs', '/coffre', '/plus', '/activite/activite-b1-reunion', '/lecon/informatique-04-support-wifi', '/boutique', '/classement', '/compte',
   '/profil', '/a-propos', '/confidentialite', '/page-qui-n-existe-pas',
 ];
 

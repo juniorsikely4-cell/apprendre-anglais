@@ -81,7 +81,7 @@ export default function render(exercise, ctx) {
       ],
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success, score: success ? 1 : 0, skipped });
+    ctx.complete({ success, score: success ? 1 : 0, skipped, answer: skipped ? [] : given });
   };
 
   const check = () => {

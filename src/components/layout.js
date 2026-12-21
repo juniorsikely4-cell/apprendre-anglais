@@ -18,31 +18,30 @@ import { createToastRegion } from './toast.js';
 /**
  * Liens de navigation. « match » indique les adresses pour lesquelles le
  * lien est considéré comme actif (ex. une leçon fait partie de « Parcours »).
- * « mobile: true » : le lien apparaît dans la barre du bas sur téléphone
- * (5 au maximum, pour des boutons assez grands au doigt).
+ *
+ * Sur téléphone, la barre du bas donne la priorité à l'apprentissage :
+ * Apprendre, Parcours, Réviser. Tout le reste est à un geste, derrière
+ * « Plus » (page /plus). Sur grand écran, tous les liens sont visibles.
  */
 const NAV_ITEMS = [
-  // D'abord apprendre ; puis les récompenses et le profil, toujours visibles
-  // dans la barre du bas ; enfin la boutique et le classement (menu du haut).
-  { path: '/tableau-de-bord', label: 'nav.dashboard', shortLabel: 'nav.dashboardShort', icon: 'dashboard', match: ['/tableau-de-bord'], mobile: true },
-  { path: '/parcours', label: 'nav.map', icon: 'map', match: ['/parcours', '/lecon'], mobile: true },
+  { path: '/tableau-de-bord', label: 'nav.dashboard', icon: 'dashboard', match: ['/tableau-de-bord'], mobile: true },
+  { path: '/parcours', label: 'nav.map', icon: 'map', match: ['/parcours', '/lecon', '/activite'], mobile: true },
   { path: '/revision', label: 'nav.review', icon: 'cards', match: ['/revision'], mobile: true },
-  { path: '/coffre', label: 'nav.chest', shortLabel: 'nav.chestShort', icon: 'chest', match: ['/coffre'], mobile: true },
-  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil', '/compte'], mobile: true },
+  { path: '/coffre', label: 'nav.chest', icon: 'chest', match: ['/coffre'] },
+  { path: '/profil', label: 'nav.profile', icon: 'user', match: ['/profil', '/compte'] },
   { path: '/boutique', label: 'nav.shop', icon: 'shop', match: ['/boutique'] },
   { path: '/classement', label: 'nav.leaderboard', icon: 'trophy', match: ['/classement'] },
 ];
+const MORE_ITEM = {
+  path: '/plus', label: 'nav.more', icon: 'more',
+  match: ['/plus', '/coffre', '/boutique', '/classement', '/profil', '/compte', '/test-de-niveau'],
+};
 
-/**
- * Lien de menu. Dans la barre du bas (téléphone), la place est comptée :
- * on utilise le libellé court s'il existe (« Accueil » au lieu de
- * « Tableau de bord »).
- */
-function navLink(item, { short = false } = {}) {
-  const label = short && item.shortLabel ? item.shortLabel : item.label;
+/** Lien de menu. */
+function navLink(item) {
   return h('a', { class: 'nav__link', href: href(item.path), dataset: { path: item.path } },
     icon(`icons/ui/${item.icon}.svg`),
-    h('span', { class: 'nav__label' }, t(label)),
+    h('span', { class: 'nav__label' }, t(item.label)),
   );
 }
 
@@ -93,7 +92,7 @@ export function createLayout() {
   const main = h('main', { id: 'contenu', class: 'main', tabindex: '-1' });
 
   const bottomNav = h('nav', { class: 'nav nav--bottom', 'aria-label': t('nav.label') },
-    h('ul', {}, NAV_ITEMS.filter((i) => i.mobile).map((item) => h('li', {}, navLink(item, { short: true })))),
+    h('ul', {}, [...NAV_ITEMS.filter((i) => i.mobile), MORE_ITEM].map((item) => h('li', {}, navLink(item)))),
   );
 
   const footer = h('footer', { class: 'footer' },
@@ -124,7 +123,7 @@ export function createLayout() {
   /** Met en évidence le lien de la page affichée (visuellement ET pour les lecteurs d'écran). */
   function setActive(path) {
     for (const link of root.querySelectorAll('.nav__link')) {
-      const item = NAV_ITEMS.find((i) => i.path === link.dataset.path);
+      const item = [...NAV_ITEMS, MORE_ITEM].find((i) => i.path === link.dataset.path);
       const active = item.match.some((prefix) => path === prefix || path.startsWith(`${prefix}/`));
       if (active) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

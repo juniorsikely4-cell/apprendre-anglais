@@ -1,0 +1,20 @@
+{
+  "privacy": [
+    "**En résumé** : sans compte, aucune donnée ne quitte votre appareil. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.",
+    "**Sans compte**\nVotre progression (leçons, jetons, réglages) est enregistrée dans le stockage local de votre navigateur (localStorage). Elle n'est envoyée à personne. Vous pouvez l'exporter, l'importer ou l'effacer depuis la page Profil.",
+    "**Reconnaissance vocale**\nLes exercices oraux peuvent utiliser la reconnaissance vocale de votre navigateur, seulement si vous l'acceptez (une question vous est posée la première fois, et le choix se modifie dans votre profil). Dans Chrome et Edge, le son de votre voix est alors envoyé aux serveurs de Google ou de Microsoft pour être transcrit ; dans Safari, à ceux d'Apple, selon leurs propres conditions. Ce site ne reçoit que le texte reconnu, le temps de calculer un score, et n'en conserve rien. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
+    "**Enregistrements de votre voix**\nLe bouton « M'enregistrer » enregistre votre voix pour que vous puissiez vous réécouter. Rien n'est envoyé : cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
+    "**Avec un compte (facultatif)**\nSi vous créez un compte, nous enregistrons : votre adresse e-mail (uniquement pour vous envoyer le lien de connexion, jamais affichée ni partagée), le pseudo et l'avatar que vous choisissez, une copie de votre progression (pour la retrouver sur un autre appareil) et la liste de vos activités réussies avec leur date (pour calculer les XP du classement). Ces données sont hébergées par Supabase, dans un centre de données de l'Union européenne. Elles servent uniquement au fonctionnement du site.\nVous pouvez ne pas apparaître au classement (case à décocher dans la page Compte). Le bouton « Supprimer mon compte » de la page Compte efface immédiatement et définitivement votre compte et toutes ces données du serveur.",
+    "**Durée de conservation**\nLes données d'un compte sont conservées tant que le compte existe. Les comptes inactifs depuis plus de 2 ans pourront être supprimés.",
+    "**Hébergement**\nLe site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub peut enregistrer temporairement l'adresse IP des visiteurs pour des raisons de sécurité.",
+    "**Vos droits**\nConformément au RGPD, vous pouvez accéder à vos données, les corriger ou les supprimer. Sans compte, vous les contrôlez entièrement depuis la page Profil. Pour toute question, ouvrez un ticket sur le dépôt GitHub du projet."
+  ],
+  "about": [
+    "**Anglais pas à pas** est un site gratuit et open source pour apprendre l'anglais quand on parle français : de l'anglais de voyage à l'anglais administratif et professionnel.",
+    "Le site ne contient ni publicité ni achat. Les jetons se gagnent uniquement en apprenant.",
+    "**Licences**\n- Code : licence MIT.\n- Contenu pédagogique (leçons, textes, images de puzzle) : licence Creative Commons CC BY-SA 4.0.\n- Images de vocabulaire : OpenMoji (CC BY-SA 4.0).\n- Polices : Atkinson Hyperlegible et OpenDyslexic (SIL Open Font License).",
+    "**Contribuer**\nUne erreur dans une leçon ? Une idée de leçon ? Le code et le contenu sont sur GitHub. Ajouter une leçon revient à ajouter un fichier : le guide CONTRIBUTING.md explique tout pas à pas.",
+    "**Accessibilité**\nLe site vise le niveau WCAG 2.1 AA : navigation au clavier, lecteurs d'écran, contrastes vérifiés, texte agrandissable, police adaptée à la dyslexie, et chaque exercice oral est faisable sans micro. Le détail et les limites connues sont dans le fichier docs/ACCESSIBILITE.md du dépôt GitHub. Un problème ? Signalez-le dans l'onglet « Issues » du dépôt.",
+    "**Niveaux**\nLes niveaux indiqués (A1 à C1) suivent le Cadre européen commun de référence pour les langues (CECRL). Ce sont des repères : ce site ne délivre pas de certification."
+  ]
+}

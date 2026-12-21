@@ -36,7 +36,7 @@ async function answerCurrent(page) {
 
 test('@essentiel premier clic : l\'accueil ouvre la première leçon', async ({ page }) => {
   await openPage(page, '/');
-  const start = page.getByRole('link', { name: /Commencer : Dire bonjour et au revoir/ });
+  const start = page.getByRole('link', { name: 'Commencer ma première leçon' });
   await expect(start).toBeInViewport();
   // Le test de niveau reste proposé, en second.
   await expect(page.getByRole('link', { name: 'Faire le test de niveau' })).toBeVisible();
@@ -79,8 +79,8 @@ test('@essentiel reprise après actualisation, sans récompense en double', asyn
 
   // L'accueil et le tableau de bord proposent de reprendre au bon endroit.
   await openPage(page, '/');
-  await expect(page.getByRole('link', { name: /Reprendre : Dire bonjour et au revoir/ })).toBeVisible();
-  await expect(page.locator('.hero__detail')).toHaveText(`En cours : exercice 3 sur ${lesson.exercises.length}`);
+  await expect(page.getByRole('link', { name: 'Reprendre ma leçon' })).toBeVisible();
+  await expect(page.locator('.hero__detail')).toHaveText(`Dire bonjour et au revoir · exercice 3 sur ${lesson.exercises.length}`);
   await openPage(page, '/tableau-de-bord');
   // La prochaine action est AVANT les compteurs.
   const order = await page.evaluate(() => {
@@ -158,7 +158,7 @@ test('clavier : de l\'accueil au premier exercice sans souris', async ({ page, i
     }
     throw new Error(`Élément introuvable au clavier : ${name}`);
   };
-  await tabTo(/Commencer : Dire bonjour/);
+  await tabTo(/Commencer ma première leçon/);
   await page.keyboard.press('Enter');
   await expect(page.locator('main h1')).toBeFocused();
   await tabTo(/Commencer la leçon/);
@@ -180,7 +180,7 @@ test('clavier : de l\'accueil au premier exercice sans souris', async ({ page, i
 
 test('@essentiel téléphone : écrans principaux sans défilement horizontal', async ({ page, isMobile }) => {
   test.skip(!isMobile, 'Vérification propre au téléphone');
-  for (const path of ['/', '/tableau-de-bord', '/parcours', '/parcours/informatique', `/lecon/${LESSON}`, '/coffre', '/profil']) {
+  for (const path of ['/', '/tableau-de-bord', '/parcours', '/parcours/informatique', `/lecon/${LESSON}`, '/coffre', '/profil', '/plus', '/revision', '/activite/activite-b1-reunion']) {
     await openPage(page, path);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflow, path).toBeLessThanOrEqual(1);

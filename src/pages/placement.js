@@ -6,9 +6,10 @@
  */
 import bank from '../../content/placement/questions.json';
 import { h, icon, uid } from '../core/dom.js';
-import { getLessonsOfModule, getModules } from '../core/content.js';
+import { getActivities, getLessonsOfModule, getModules } from '../core/content.js';
 import {
-  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, nextQuestion, recommendModules, scoresByLevel,
+  LEVELS, MAX_QUESTIONS, answerQuestion, createPlacement, estimateLevel, hasLessonsAt, nextQuestion, plannedModulesFor,
+  recommendedLesson, scoresByLevel,
 } from '../core/placement.js';
 import { audioButton } from '../components/audio-button.js';
 import { progressBar } from '../components/progress-bar.js';
@@ -96,14 +97,38 @@ function questionScreen(container, state) {
 }
 
 /**
- * Leçon conseillée dans le parcours recommandé : la première leçon non
- * terminée dont le niveau ne dépasse pas le niveau estimé (sinon la
- * première non terminée). Toujours une leçon publiée, ou null.
+ * Suite conseillée. S'il existe des leçons au niveau estimé (A1, A2
+ * aujourd'hui) : l'une d'elles. Sinon : l'état réel des parcours à ce niveau
+ * et une activité utilisable tout de suite. Tout est calculé depuis le
+ * contenu : publier une leçon B1 suffit à changer ce conseil.
  */
-export function recommendLesson(progress, moduleId, level, lessonsOfModule) {
-  const rank = LEVELS.indexOf(level);
-  const open = lessonsOfModule(moduleId).filter((l) => progress.progress.lessons[l.id]?.status !== 'completed');
-  return open.find((l) => LEVELS.indexOf(l.level) <= rank) ?? open[0] ?? null;
+function adviceCard(level) {
+  const content = { modules: getModules(), lessonsOfModule: getLessonsOfModule };
+  const lesson = recommendedLesson(store.get(), level, content);
+  const activity = getActivities().find((a) => a.level === level);
+  const advanced = !hasLessonsAt(level, content) && activity;
+  const lessonLink = (primary, label) => (lesson
+    ? h('a', { class: ['btn', primary ? 'btn--primary btn--large' : 'btn--secondary'], href: href(`/lecon/${lesson.id}`) }, label)
+    : null);
+  const seeAll = h('a', { class: ['btn', lesson || advanced ? 'btn--secondary' : 'btn--primary'], href: href('/parcours') }, t('placement.seeAll'));
+
+  if (advanced) {
+    return h('section', { class: 'card next-step', 'aria-labelledby': 'reco-title' },
+      h('h2', { id: 'reco-title' }, t('placement.advancedTitle', { level })),
+      h('p', {}, t('placement.advancedNone', { level, modules: plannedModulesFor(level, content).map((m) => m.title).join(', ') })),
+      h('p', {}, t('placement.advancedNow', { level })),
+      h('div', { class: 'button-row' },
+        h('a', { class: 'btn btn--primary btn--large', href: href(`/activite/${activity.id}`) }, t('placement.startActivity', { title: activity.title, count: activity.duration })),
+        lesson ? lessonLink(false, t('placement.consolidate', { level: lesson.level, title: lesson.title })) : null,
+        seeAll,
+      ),
+    );
+  }
+  return h('section', { class: 'card next-step', 'aria-labelledby': 'reco-title' },
+    h('h2', { id: 'reco-title' }, t('placement.recommendTitle')),
+    h('p', {}, lesson ? t('placement.lessonAdvice', { title: lesson.title, level: lesson.level, count: lesson.duration }) : t('placement.allLessonsDone')),
+    h('div', { class: 'button-row' }, lesson ? lessonLink(true, t('placement.startLesson', { title: lesson.title })) : null, seeAll),
+  );
 }
 
 /** Bilan : niveau estimé, parcours conseillé, détail par niveau. */
@@ -114,35 +139,17 @@ function resultScreen(container, state) {
     s.progress.placement = { level, date: new Date().toISOString(), scores };
   });
 
-  const modules = getModules();
-  const { target, fallback } = recommendModules(level, modules, (id) => getLessonsOfModule(id).length);
   const correct = state.answers.filter((a) => a.correct).length;
-  const lesson = recommendLesson(store.get(), (fallback ?? target).id, level, getLessonsOfModule);
 
   container.replaceChildren(h('section', { class: 'page placement' },
     h('h1', { tabindex: '-1' }, t('placement.resultTitle')),
     h('div', { class: 'card placement__result' },
       h('p', { class: 'placement__level' }, t('placement.yourLevel'), ' ', h('strong', {}, level)),
       h('p', {}, t(`placement.levels.${level}`)),
+      h('p', {}, t('placement.evaluates')),
       h('p', { class: 'field__help' }, t('placement.score', { correct, total: state.answers.length })),
     ),
-    h('section', { class: 'card', 'aria-labelledby': 'reco-title' },
-      h('h2', { id: 'reco-title' }, t('placement.recommendTitle')),
-      h('p', {}, t('placement.recommend', { module: target.title })),
-      fallback
-        ? h('p', {}, t('placement.comingSoon', { fallback: fallback.title }))
-        : null,
-      lesson ? h('p', {}, t('placement.lessonAdvice', { title: lesson.title, level: lesson.level })) : null,
-      h('div', { class: 'button-row' },
-        // Action principale : une leçon réellement disponible.
-        lesson
-          ? h('a', { class: 'btn btn--primary btn--large', href: href(`/lecon/${lesson.id}`) }, t('placement.startLesson', { title: lesson.title }))
-          : null,
-        h('a', { class: ['btn', lesson ? 'btn--secondary' : 'btn--primary'], href: href(`/parcours/${(fallback ?? target).id}`) },
-          t('placement.goTo', { module: (fallback ?? target).title })),
-        h('a', { class: 'btn btn--secondary', href: href('/parcours') }, t('placement.seeAll')),
-      ),
-    ),
+    adviceCard(level),
     h('section', { class: 'card', 'aria-labelledby': 'detail-title' },
       h('h2', { id: 'detail-title' }, t('placement.detailTitle')),
       h('table', { class: 'placement__table', 'aria-labelledby': 'detail-title' },

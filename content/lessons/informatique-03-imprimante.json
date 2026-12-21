@@ -2,7 +2,7 @@
   "$schema": "../schemas/lesson.schema.json",
   "id": "informatique-03-imprimante",
   "module": "informatique",
-  "order": 3,
+  "order": 4,
   "level": "A2",
   "title": "Imprimante hors ligne",
   "titleEn": "The printer is offline",

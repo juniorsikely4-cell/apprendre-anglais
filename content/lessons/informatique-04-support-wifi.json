@@ -1,0 +1,886 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "informatique-04-support-wifi",
+  "module": "informatique",
+  "order": 2,
+  "level": "A2",
+  "title": "Mise en situation : dépanner le Wi-Fi",
+  "titleEn": "Helping a user with a Wi-Fi problem",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Comprendre une utilisatrice qui signale une panne",
+    "Choisir les bonnes questions à poser",
+    "Proposer une consigne simple et polie",
+    "Rédiger un court ticket en anglais, avec un modèle"
+  ],
+  "vocabulary": [
+    {
+      "id": "device",
+      "en": "a device",
+      "fr": "un appareil",
+      "ipa": "/dɪˈvaɪs/",
+      "pos": "noun",
+      "example": {
+        "en": "How many devices are affected?",
+        "fr": "Combien d'appareils sont concernés ?"
+      }
+    },
+    {
+      "id": "urgent",
+      "en": "It's quite urgent.",
+      "fr": "C'est assez urgent.",
+      "pos": "phrase"
+    },
+    {
+      "id": "online-meeting",
+      "en": "an online meeting",
+      "fr": "une réunion en ligne",
+      "pos": "noun",
+      "example": {
+        "en": "I have an online meeting at ten.",
+        "fr": "J'ai une réunion en ligne à dix heures."
+      }
+    },
+    {
+      "id": "other-devices",
+      "en": "Are other devices connected?",
+      "fr": "D'autres appareils sont-ils connectés ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "when-start",
+      "en": "When did the problem start?",
+      "fr": "Quand le problème a-t-il commencé ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "see-network",
+      "en": "Can you see the office network?",
+      "fr": "Voyez-vous le réseau du bureau ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "reconnect",
+      "en": "to reconnect",
+      "fr": "se reconnecter",
+      "ipa": "/ˌriːkəˈnekt/",
+      "pos": "verb",
+      "example": {
+        "en": "Please reconnect to the office network.",
+        "fr": "Reconnectez-vous au réseau du bureau, s'il vous plaît."
+      }
+    },
+    {
+      "id": "try-reconnecting",
+      "en": "Could you try reconnecting?",
+      "fr": "Pourriez-vous essayer de vous reconnecter ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "let-me-know",
+      "en": "Let me know if it works.",
+      "fr": "Dites-moi si ça marche.",
+      "pos": "phrase"
+    },
+    {
+      "id": "checks-done",
+      "en": "checks done",
+      "fr": "vérifications effectuées",
+      "pos": "phrase",
+      "example": {
+        "en": "Checks done: laptop restarted.",
+        "fr": "Vérifications effectuées : portable redémarré."
+      }
+    },
+    {
+      "id": "next-step",
+      "en": "the next step",
+      "fr": "l'étape suivante, la suite prévue",
+      "pos": "noun",
+      "example": {
+        "en": "Next step: a technician will call the user.",
+        "fr": "Suite prévue : un technicien appellera l'utilisatrice."
+      }
+    },
+    {
+      "id": "call-back",
+      "en": "to call someone back",
+      "fr": "rappeler quelqu'un",
+      "pos": "verb",
+      "example": {
+        "en": "A technician will call you back.",
+        "fr": "Un technicien vous rappellera."
+      }
+    }
+  ],
+  "dialogue": {
+    "title": "Nadia appelle le support",
+    "context": "Nadia, du service commercial, a une réunion en ligne dans une heure. Sam, au support, trouve d'où vient le problème, puis ouvre un ticket.",
+    "speakers": [
+      {
+        "id": "sam",
+        "name": "Sam (support)",
+        "voice": "male"
+      },
+      {
+        "id": "nadia",
+        "name": "Nadia",
+        "voice": "female"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "sam",
+        "en": "IT support, Sam speaking. How can I help?",
+        "fr": "Support informatique, Sam à l'appareil. Comment puis-je vous aider ?"
+      },
+      {
+        "speaker": "nadia",
+        "en": "Hello, this is Nadia from sales. I can't connect to the Wi-Fi.",
+        "fr": "Bonjour, c'est Nadia, du service commercial. Je n'arrive pas à me connecter au Wi-Fi."
+      },
+      {
+        "speaker": "sam",
+        "en": "I'm sorry about that. Are other devices connected?",
+        "fr": "J'en suis désolé. D'autres appareils sont-ils connectés ?",
+        "note": "On cherche d'abord si la panne touche un seul appareil ou tout le monde."
+      },
+      {
+        "speaker": "nadia",
+        "en": "Yes, my phone is connected. Only my laptop has a problem.",
+        "fr": "Oui, mon téléphone est connecté. Seul mon ordinateur portable a un problème."
+      },
+      {
+        "speaker": "sam",
+        "en": "When did the problem start?",
+        "fr": "Quand le problème a-t-il commencé ?"
+      },
+      {
+        "speaker": "nadia",
+        "en": "This morning, at half past eight.",
+        "fr": "Ce matin, à huit heures et demie."
+      },
+      {
+        "speaker": "sam",
+        "en": "OK. Could you try reconnecting to the office network?",
+        "fr": "D'accord. Pourriez-vous essayer de vous reconnecter au réseau du bureau ?"
+      },
+      {
+        "speaker": "nadia",
+        "en": "I'm trying now… No, it's still not working.",
+        "fr": "J'essaie… Non, ça ne marche toujours pas."
+      },
+      {
+        "speaker": "sam",
+        "en": "No problem. I'll create a ticket, and a technician will call you back before ten.",
+        "fr": "Pas de souci. Je crée un ticket, et un technicien vous rappellera avant dix heures."
+      },
+      {
+        "speaker": "nadia",
+        "en": "Great, thank you for your help.",
+        "fr": "Parfait, merci pour votre aide."
+      }
+    ]
+  },
+  "grammar": {
+    "title": "Proposer une action : « Could you try » + verbe en -ing",
+    "explanation": "Pour demander un essai avec tact, on dit **Could you try** + verbe en **-ing** :\n- *Could you try reconnecting?* (Pourriez-vous essayer de vous reconnecter ?)\n- *Could you try restarting your laptop?*\n\n**try + -ing** veut dire « faire un essai pour voir si ça règle le problème ». **try to** + verbe existe aussi : *Try to remember your password* (faites un effort pour vous en souvenir).\n\nPour savoir combien d'appareils sont touchés, on utilise **are** avec un pluriel : *Are other devices connected?* On ne met pas de **s** à *other* : c'est un adjectif.",
+    "examples": [
+      {
+        "en": "Are other devices connected?",
+        "fr": "D'autres appareils sont-ils connectés ?"
+      },
+      {
+        "en": "Could you try reconnecting?",
+        "fr": "Pourriez-vous essayer de vous reconnecter ?"
+      },
+      {
+        "en": "Let me know if it works.",
+        "fr": "Dites-moi si ça marche."
+      }
+    ],
+    "pitfalls": [
+      "« Others devices » est incorrect : on dit « other devices », sans « s » à « other ».",
+      "« Could you try reconnect? » est incorrect : « try » est suivi de « -ing » ou de « to ».",
+      "Ne demandez jamais son mot de passe à un utilisateur, même pour l'aider."
+    ]
+  },
+  "groups": [
+    {
+      "title": "Comprendre la panne",
+      "intro": "L'utilisatrice décrit le problème et dit si c'est urgent.",
+      "vocabulary": [
+        "device",
+        "urgent",
+        "online-meeting"
+      ],
+      "startsAt": "ecoute-panne"
+    },
+    {
+      "title": "Poser les bonnes questions",
+      "intro": "Qui est touché, depuis quand, que voit-on à l'écran ?",
+      "vocabulary": [
+        "other-devices",
+        "when-start",
+        "see-network"
+      ],
+      "startsAt": "choisir-questions"
+    },
+    {
+      "title": "Proposer une consigne simple",
+      "intro": "Une seule action à la fois, avec politesse.",
+      "vocabulary": [
+        "reconnect",
+        "try-reconnecting",
+        "let-me-know"
+      ],
+      "startsAt": "choisir-consigne"
+    },
+    {
+      "title": "Écrire le ticket",
+      "intro": "Un ticket clair permet à un collègue de continuer sans tout redemander.",
+      "vocabulary": [
+        "checks-done",
+        "next-step",
+        "call-back"
+      ],
+      "startsAt": "lire-ticket"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ecoute-panne",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez l'appel de Nadia, puis répondez.",
+      "text": "Hello, this is Nadia from sales. I can't connect to the Wi-Fi on my laptop. It worked fine yesterday. I have an online meeting at ten, so it's quite urgent.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Quel est le problème ?",
+          "choices": [
+            {
+              "text": "Son ordinateur portable ne se connecte pas au Wi-Fi.",
+              "correct": true
+            },
+            {
+              "text": "Son téléphone ne marche plus.",
+              "correct": false,
+              "feedback": "Elle parle de « my laptop », son ordinateur portable."
+            },
+            {
+              "text": "Elle a oublié son mot de passe.",
+              "correct": false,
+              "feedback": "Elle ne parle pas de mot de passe (password)."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Pourquoi est-ce urgent ?",
+          "choices": [
+            {
+              "text": "Elle a une réunion en ligne à dix heures.",
+              "correct": true
+            },
+            {
+              "text": "Elle part en vacances.",
+              "correct": false,
+              "feedback": "« an online meeting » = une réunion en ligne."
+            },
+            {
+              "text": "Son ordinateur est neuf.",
+              "correct": false,
+              "feedback": "Elle ne le dit pas."
+            }
+          ]
+        }
+      ],
+      "explanation": "**It worked fine yesterday** = ça marchait bien hier. La panne est donc récente : c'est une information utile pour le ticket.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "choisir-questions",
+      "type": "mcq",
+      "instruction": "Cochez les trois questions utiles.",
+      "prompt": "Que demandez-vous à Nadia pour trouver d'où vient la panne ?",
+      "choices": [
+        {
+          "text": "Are other devices connected?",
+          "correct": true,
+          "feedback": "utile pour savoir si un seul appareil est touché, ou tout le réseau."
+        },
+        {
+          "text": "When did the problem start?",
+          "correct": true,
+          "feedback": "utile pour relier la panne à un changement récent."
+        },
+        {
+          "text": "Can you see the office network?",
+          "correct": true,
+          "feedback": "utile pour savoir si l'ordinateur capte le Wi-Fi."
+        },
+        {
+          "text": "What's your password?",
+          "correct": false,
+          "feedback": "à ne jamais demander : un mot de passe reste personnel."
+        },
+        {
+          "text": "Why did you break the Wi-Fi?",
+          "correct": false,
+          "feedback": "c'est une accusation. Elle n'aide pas à comprendre la panne."
+        }
+      ],
+      "explanation": "On va du général au précis : **combien d'appareils**, **depuis quand**, **ce que l'on voit à l'écran**.",
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "trous-questions-support",
+      "type": "gap_fill",
+      "instruction": "Complétez les questions du support.",
+      "text": "___ other devices connected? When ___ the problem start? ___ you see the office network?",
+      "translation": "D'autres appareils sont-ils connectés ? Quand le problème a-t-il commencé ? Voyez-vous le réseau du bureau ?",
+      "gaps": [
+        {
+          "answers": [
+            "Are"
+          ],
+          "options": [
+            "Are",
+            "Is",
+            "Do"
+          ]
+        },
+        {
+          "answers": [
+            "did"
+          ],
+          "options": [
+            "did",
+            "does",
+            "was"
+          ]
+        },
+        {
+          "answers": [
+            "Can"
+          ],
+          "options": [
+            "Can",
+            "Are",
+            "Have"
+          ]
+        }
+      ],
+      "explanation": "**Are** avec un pluriel (*devices*), **did** pour le passé, **can** pour ce que l'on arrive à voir.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "ecoute-reponses",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez la suite de l'appel, puis répondez.",
+      "dialogue": {
+        "context": "Sam pose ses questions à Nadia.",
+        "speakers": [
+          {
+            "id": "sam",
+            "name": "Sam",
+            "voice": "male"
+          },
+          {
+            "id": "nadia",
+            "name": "Nadia",
+            "voice": "female"
+          }
+        ],
+        "lines": [
+          {
+            "speaker": "sam",
+            "en": "Are other devices connected?",
+            "fr": "D'autres appareils sont-ils connectés ?"
+          },
+          {
+            "speaker": "nadia",
+            "en": "Yes, my phone is connected. Only my laptop has a problem.",
+            "fr": "Oui, mon téléphone est connecté. Seul mon portable a un problème."
+          },
+          {
+            "speaker": "sam",
+            "en": "When did the problem start?",
+            "fr": "Quand le problème a-t-il commencé ?"
+          },
+          {
+            "speaker": "nadia",
+            "en": "This morning, at half past eight.",
+            "fr": "Ce matin, à huit heures et demie."
+          }
+        ]
+      },
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Que peut-on en déduire ?",
+          "choices": [
+            {
+              "text": "Le Wi-Fi marche : seul le portable de Nadia est touché.",
+              "correct": true
+            },
+            {
+              "text": "Le Wi-Fi est en panne pour tout le monde.",
+              "correct": false,
+              "feedback": "Son téléphone est connecté : le réseau marche."
+            },
+            {
+              "text": "Le téléphone de Nadia est en panne.",
+              "correct": false,
+              "feedback": "« my phone is connected » : il marche."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "Depuis quand ?",
+          "choices": [
+            {
+              "text": "8 h 30",
+              "correct": true
+            },
+            {
+              "text": "7 h 30",
+              "correct": false,
+              "feedback": "« half past eight » = huit heures et demie."
+            },
+            {
+              "text": "9 h 30",
+              "correct": false,
+              "feedback": "« half past eight » : on ajoute une demi-heure à huit heures."
+            }
+          ]
+        }
+      ],
+      "explanation": "Si un autre appareil se connecte, le réseau marche. **half past eight** = 8 h 30.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "choisir-consigne",
+      "type": "mcq",
+      "prompt": "Vous proposez un premier essai. Quelle consigne est simple, polie et correcte ?",
+      "choices": [
+        {
+          "text": "Could you try reconnecting to the office network?",
+          "correct": true
+        },
+        {
+          "text": "Reconnect now!",
+          "correct": false,
+          "feedback": "la phrase se comprend, mais c'est un ordre. « Could you… » est plus poli."
+        },
+        {
+          "text": "Could you try reconnect to the office network?",
+          "correct": false,
+          "feedback": "après « try », il faut « reconnecting » ou « to reconnect »."
+        }
+      ],
+      "explanation": "**Could you try** + verbe en **-ing** : on propose un essai, sans donner un ordre.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "ordre-reconnecter",
+      "type": "word_order",
+      "words": [
+        "Could",
+        "you",
+        "try",
+        "reconnecting",
+        "to",
+        "the",
+        "network"
+      ],
+      "translation": "Pourriez-vous essayer de vous reconnecter au réseau ?",
+      "explanation": "**Could you** + **try** + verbe en **-ing** + **to the network**.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "prononcer-reconnecter",
+      "type": "pronunciation",
+      "text": "Could you try reconnecting?",
+      "translation": "Pourriez-vous essayer de vous reconnecter ?",
+      "passScore": 70,
+      "tips": [
+        "Le « l » de « could » ne se prononce pas : « koud ».",
+        "« reconnecting » : accent sur « nec », « ri-keu-NEC-ting »."
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "jeu-de-role-nadia",
+      "type": "roleplay",
+      "scenario": "Vous êtes au support. Nadia vous appelle : son Wi-Fi ne marche pas. Menez l'appel jusqu'au ticket.",
+      "userRole": "Vous (support)",
+      "npcRole": "Nadia",
+      "steps": [
+        {
+          "who": "npc",
+          "en": "Hello, this is Nadia from sales. I can't connect to the Wi-Fi.",
+          "fr": "Bonjour, c'est Nadia, du service commercial. Je n'arrive pas à me connecter au Wi-Fi."
+        },
+        {
+          "who": "user",
+          "goal": "Demandez si d'autres appareils sont connectés.",
+          "answers": [
+            "Are other devices connected?",
+            "Are your other devices connected?",
+            "Is your phone connected?",
+            "Does it work on [your phone|other devices]?"
+          ],
+          "keywords": [
+            "[device|devices|phone]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Yes, my phone is connected. Only my laptop has a problem.",
+          "fr": "Oui, mon téléphone est connecté. Seul mon portable a un problème."
+        },
+        {
+          "who": "user",
+          "goal": "Demandez quand le problème a commencé.",
+          "answers": [
+            "When did the problem start?",
+            "When did it start?",
+            "When did this start?"
+          ],
+          "keywords": [
+            "when",
+            "[start|started|begin]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "This morning, at half past eight.",
+          "fr": "Ce matin, à huit heures et demie."
+        },
+        {
+          "who": "user",
+          "goal": "Proposez-lui d'essayer de se reconnecter.",
+          "answers": [
+            "Could you try reconnecting?",
+            "Can you try reconnecting?",
+            "Could you try to reconnect?",
+            "Could you reconnect to the network?"
+          ],
+          "keywords": [
+            "[reconnect|reconnecting|connect again|connecting again]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "I'm trying now… No, it's still not working.",
+          "fr": "J'essaie… Non, ça ne marche toujours pas."
+        },
+        {
+          "who": "user",
+          "goal": "Dites que vous créez un ticket et qu'un technicien la rappellera.",
+          "answers": [
+            "I'll create a ticket, and a technician will call you back.",
+            "I'll [create|open] a ticket.",
+            "I'll [create|open] a ticket and call you back."
+          ],
+          "keywords": [
+            "ticket"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Great, thank you for your help.",
+          "fr": "Parfait, merci pour votre aide."
+        }
+      ],
+      "explanation": "Un bon appel suit toujours le même ordre : **questions**, **essai simple**, puis **suite prévue**.",
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "lire-ticket",
+      "type": "gap_fill",
+      "instruction": "Voici un ticket modèle, pour une autre panne. Complétez-le.",
+      "text": "User: Paul, accounting. Device: printer. ___: can't print. Since: Monday morning. ___ done: cable checked, printer restarted. Next ___: replace the cable.",
+      "translation": "Utilisateur : Paul, comptabilité. Appareil : imprimante. Problème : impossible d'imprimer. Depuis : lundi matin. Vérifications effectuées : câble vérifié, imprimante redémarrée. Suite prévue : remplacer le câble.",
+      "gaps": [
+        {
+          "answers": [
+            "Issue"
+          ],
+          "options": [
+            "Issue",
+            "Password",
+            "Meeting"
+          ]
+        },
+        {
+          "answers": [
+            "Checks"
+          ],
+          "options": [
+            "Checks",
+            "Users",
+            "Devices"
+          ]
+        },
+        {
+          "answers": [
+            "step"
+          ],
+          "options": [
+            "step",
+            "name",
+            "week"
+          ]
+        }
+      ],
+      "explanation": "Six rubriques suffisent : **User, Device, Issue, Since, Checks done, Next step**. On écrit court, sans phrase complète.",
+      "skills": [
+        "reading",
+        "writing"
+      ]
+    },
+    {
+      "id": "rediger-ticket",
+      "type": "writing",
+      "instruction": "Rédigez le ticket de Nadia en anglais.",
+      "situation": "Nadia, du service commercial (sales), ne peut pas se connecter au Wi-Fi du bureau avec son ordinateur portable, depuis 8 h 30 ce matin. Son téléphone est connecté. Elle a essayé de se reconnecter : ça ne marche toujours pas.\nUn technicien la rappellera avant 10 h.",
+      "templateTitle": "Modèle de ticket",
+      "template": "User: \nDevice: \nIssue: \nSince: \nChecks done: \nNext step: ",
+      "templateFields": [
+        {
+          "en": "User",
+          "fr": "l'utilisateur : nom et service"
+        },
+        {
+          "en": "Device",
+          "fr": "l'appareil concerné"
+        },
+        {
+          "en": "Issue",
+          "fr": "le problème, en quelques mots"
+        },
+        {
+          "en": "Since",
+          "fr": "depuis quand"
+        },
+        {
+          "en": "Checks done",
+          "fr": "ce qui a déjà été vérifié ou essayé"
+        },
+        {
+          "en": "Next step",
+          "fr": "la suite prévue"
+        }
+      ],
+      "glossary": [
+        {
+          "en": "sales",
+          "fr": "le service commercial"
+        },
+        {
+          "en": "a laptop",
+          "fr": "un ordinateur portable"
+        },
+        {
+          "en": "can't connect to",
+          "fr": "ne peut pas se connecter à"
+        },
+        {
+          "en": "this morning",
+          "fr": "ce matin"
+        },
+        {
+          "en": "tried reconnecting",
+          "fr": "a essayé de se reconnecter"
+        },
+        {
+          "en": "still not working",
+          "fr": "ne marche toujours pas"
+        },
+        {
+          "en": "a technician will call her back",
+          "fr": "un technicien la rappellera"
+        },
+        {
+          "en": "before 10 am",
+          "fr": "avant 10 h"
+        }
+      ],
+      "model": "User: Nadia, sales\nDevice: laptop\nIssue: can't connect to the office Wi-Fi\nSince: 8:30 this morning\nChecks done: phone connected, tried reconnecting, still not working\nNext step: a technician will call her back before 10 am",
+      "keyPoints": [
+        {
+          "label": "Qui est concerné (Nadia)",
+          "accept": [
+            "Nadia"
+          ],
+          "tip": "Sans le nom, personne ne sait qui rappeler : « User: Nadia, sales »."
+        },
+        {
+          "label": "L'appareil",
+          "accept": [
+            "laptop",
+            "computer",
+            "notebook",
+            "PC"
+          ],
+          "tip": "Précisez l'appareil : « Device: laptop ». Le téléphone, lui, marche."
+        },
+        {
+          "label": "Le problème",
+          "accept": [
+            "[cannot|can't|could not] connect",
+            "unable to connect",
+            "[not|isn't] connected",
+            "doesn't connect",
+            "not connecting",
+            "no Wi-Fi",
+            "Wi-Fi [problem|issue|connection|not working|doesn't work]"
+          ],
+          "tip": "Décrivez le symptôme, sans « to » après can't : « can't connect to the office Wi-Fi »."
+        },
+        {
+          "label": "Depuis quand",
+          "accept": [
+            "this morning",
+            "8:30",
+            "8.30",
+            "half past eight",
+            "08:30",
+            "8h30"
+          ],
+          "tip": "Donnez le début de la panne : « Since: 8:30 this morning »."
+        },
+        {
+          "label": "Ce qui a été vérifié ou essayé",
+          "accept": [
+            "reconnecting",
+            "reconnected",
+            "reconnect",
+            "phone [connected|OK|works|is connected|is OK]",
+            "still not working"
+          ],
+          "tip": "Le technicien ne refera pas deux fois la même chose : « tried reconnecting, still not working »."
+        },
+        {
+          "label": "La suite prévue",
+          "accept": [
+            "technician",
+            "call her",
+            "call back",
+            "will call",
+            "call Nadia"
+          ],
+          "tip": "Dites qui fait quoi, et quand : « a technician will call her back before 10 am »."
+        }
+      ],
+      "explanation": "Dans un ticket, on supprime souvent le sujet et l'article : *tried reconnecting* au lieu de *she tried reconnecting*. C'est normal et plus rapide à lire.",
+      "skills": [
+        "writing"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Trois questions utiles : « Are other devices connected? », « When did the problem start? », « Can you see the office network? »",
+      "Consigne polie : « Could you try reconnecting? » (try + -ing).",
+      "Ticket : User, Device, Issue, Since, Checks done, Next step."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-premiere-question",
+        "type": "mcq",
+        "prompt": "Vous voulez savoir si la panne touche un seul appareil.",
+        "choices": [
+          {
+            "text": "Are other devices connected?",
+            "correct": true
+          },
+          {
+            "text": "Are others devices connected?",
+            "correct": false,
+            "feedback": "« other » ne prend pas de « s » devant un nom."
+          },
+          {
+            "text": "Is other devices connected?",
+            "correct": false,
+            "feedback": "« devices » est un pluriel : « Are »."
+          }
+        ],
+        "explanation": "**Are** + **other** (sans « s ») + nom au pluriel.",
+        "skills": [
+          "grammar"
+        ]
+      },
+      {
+        "id": "bilan-trous-consigne",
+        "type": "gap_fill",
+        "text": "Could you try ___ to the network? Let me ___ if it works.",
+        "translation": "Pourriez-vous essayer de vous reconnecter au réseau ? Dites-moi si ça marche.",
+        "gaps": [
+          {
+            "answers": [
+              "reconnecting"
+            ],
+            "options": [
+              "reconnecting",
+              "reconnect",
+              "reconnected"
+            ]
+          },
+          {
+            "answers": [
+              "know"
+            ],
+            "options": [
+              "know",
+              "tell",
+              "say"
+            ]
+          }
+        ],
+        "explanation": "**try** + **-ing** pour un essai ; **let me know** = dites-moi, tenez-moi au courant.",
+        "skills": [
+          "grammar"
+        ]
+      },
+      {
+        "id": "bilan-traduire-debut",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Quand le problème a-t-il commencé ?",
+        "answers": [
+          "When did the problem start?",
+          "When did the problem begin?",
+          "When did the issue [start|begin]?"
+        ],
+        "explanation": "Au passé, **did** se place devant le sujet et le verbe reste à la forme de base : *start*, et non *started*.",
+        "skills": [
+          "translation"
+        ]
+      }
+    ]
+  }
+}

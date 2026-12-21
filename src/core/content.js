@@ -11,6 +11,8 @@ import index from 'virtual:content-index';
 // Vite remplace cette ligne par la liste de toutes les leçons trouvées sur le
 // disque, chacune associée à une fonction qui la charge à la demande.
 const lessonLoaders = import.meta.glob('/content/lessons/*.json', { import: 'default' });
+// Activités courtes, hors leçons (proposées par le test de niveau).
+const activityLoaders = import.meta.glob('/content/activities/*.json', { import: 'default' });
 
 /** Tous les modules, dans l'ordre de la carte des parcours. */
 export function getModules() {
@@ -38,6 +40,28 @@ export function getAllLessonSummaries() {
 export async function loadLesson(id) {
   const loader = lessonLoaders[`/content/lessons/${id}.json`];
   return loader ? loader() : null;
+}
+
+/** Résumés des activités (identifiant, niveau, titre, durée). */
+export function getActivities() {
+  return index.activities;
+}
+
+/** Charge une activité (ou null si elle n'existe pas). */
+export async function loadActivity(id) {
+  const loader = activityLoaders[`/content/activities/${id}.json`];
+  return loader ? loader() : null;
+}
+
+/**
+ * Leçon ou activité, sous une forme commune : { id, title, exercises (bilan
+ * compris), … }. Sert à retrouver un exercice raté, d'où qu'il vienne.
+ */
+export async function loadExerciseSource(id) {
+  const lesson = await loadLesson(id);
+  if (lesson) return { ...lesson, allExercises: [...lesson.exercises, ...lesson.checkpoint.exercises] };
+  const activity = await loadActivity(id);
+  return activity ? { ...activity, vocabulary: [], allExercises: activity.exercises } : null;
 }
 
 /**

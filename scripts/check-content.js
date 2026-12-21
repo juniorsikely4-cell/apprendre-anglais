@@ -19,6 +19,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
+import { containsPattern } from '../src/core/answer-matcher.js';
 
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const CONTENT = join(ROOT, 'content');
@@ -91,6 +92,7 @@ const EXERCISE_DEFS = {
   mcq: 'mcq', gap_fill: 'gapFill', translation: 'translation', word_order: 'wordOrder',
   matching: 'matching', dictation: 'dictation', pronunciation: 'pronunciation',
   shadowing: 'shadowing', roleplay: 'roleplay', comprehension: 'comprehension', flashcards: 'flashcards',
+  writing: 'writing',
 };
 
 /** Vérifie la syntaxe des réponses : crochets et parenthèses bien fermés. */
@@ -135,8 +137,8 @@ const ajv = new Ajv2020({ allErrors: true, strict: false });
 const validateModule = ajv.compile(readJson(join(CONTENT, 'schemas', 'module.schema.json')));
 const validateLesson = ajv.compile(readJson(join(CONTENT, 'schemas', 'lesson.schema.json')));
 // Un validateur par type d'exercice. Pourquoi ? Le schéma d'une leçon dit
-// « un exercice est l'un des onze types ». Quand un exercice est faux, Ajv
-// signale alors des erreurs pour les onze types à la fois : illisible.
+// « un exercice est l'un des douze types ». Quand un exercice est faux, Ajv
+// signale alors des erreurs pour les douze types à la fois : illisible.
 // On vérifie donc chaque exercice avec le seul schéma de SON type.
 const exerciseValidators = Object.fromEntries(
   Object.entries(EXERCISE_DEFS).map(([type, def]) => [type, ajv.getSchema(`lesson.schema.json#/$defs/${def}`)]),
@@ -237,6 +239,19 @@ function checkExercise(file, where, ex, vocabIds) {
       }
     });
     if (!ex.steps.some((s) => s.who === 'user')) error(file, `${where} : le jeu de rôle n'a aucune réplique « user »`);
+  }
+  if (ex.type === 'writing') {
+    ex.keyPoints.forEach((k, i) => {
+      answerLists.push([`keyPoints[${i}].accept`, k.accept]);
+      if (!containsPattern(ex.model, k.accept)) error(file, `${where} : le modèle ne contient pas le point clé « ${k.label} »`);
+      if (ex.template && containsPattern(ex.template, k.accept)) error(file, `${where} : le modèle vide valide déjà le point clé « ${k.label} »`);
+    });
+  }
+  if (ex.dialogue) {
+    const speakers = new Set(ex.dialogue.speakers.map((s) => s.id));
+    ex.dialogue.lines.forEach((line, i) => {
+      if (!speakers.has(line.speaker)) error(file, `${where}.dialogue.lines[${i}] : interlocuteur inconnu « ${line.speaker} »`);
+    });
   }
   if (ex.type === 'comprehension') {
     ex.questions.forEach((q, i) => {
@@ -354,6 +369,47 @@ for (const path of listJson(join(CONTENT, 'lessons'))) {
 for (const [file, ids] of lessonsSeeAlso) {
   for (const id of ids) {
     if (!lessonIds.has(id)) warn(file, `grammar.seeAlso renvoie vers « ${id} », qui n'existe pas encore`);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Activités courtes et mini-exercices de l'accueil                    */
+/* ------------------------------------------------------------------ */
+
+const LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+let activityCount = 0;
+for (const path of listJson(join(CONTENT, 'activities'))) {
+  const file = relative(path);
+  const data = readJson(path);
+  if (!data) continue;
+  activityCount += 1;
+  if (data.id !== basename(path, '.json')) error(file, `l'id « ${data.id} » doit être identique au nom du fichier`);
+  if (lessonIds.has(data.id)) error(file, `id déjà utilisé par une leçon : « ${data.id} »`);
+  if (!LEVELS.includes(data.level)) error(file, `level doit être l'un de ${LEVELS.join(', ')}`);
+  for (const key of ['title', 'titleEn', 'objective']) if (typeof data[key] !== 'string' || !data[key]) error(file, `champ « ${key} » manquant`);
+  if (!(Number.isInteger(data.duration) && data.duration > 0)) error(file, 'duration doit être un nombre entier de minutes');
+  const ids = new Set();
+  if (!Array.isArray(data.exercises) || !data.exercises.length) error(file, 'il faut au moins un exercice');
+  (Array.isArray(data.exercises) ? data.exercises : []).forEach((ex, i) => {
+    const where = `exercises[${i}] (${ex.id})`;
+    if (ids.has(ex.id)) error(file, `${where} : id en double`);
+    ids.add(ex.id);
+    const validate = exerciseValidators[ex.type];
+    if (!validate) error(file, `${where} : type d'exercice inconnu « ${ex.type} »`);
+    else if (!validate(ex)) {
+      for (const e of validate.errors) error(file, explainAjvError({ ...e, instancePath: `/exercises/${i}${e.instancePath}` }));
+    } else checkExercise(file, where, ex, new Set());
+  });
+}
+
+{
+  const file = 'content/home/mini-exercises.json';
+  const data = readJson(join(ROOT, file));
+  if (data && !data.phrases?.length) error(file, 'la liste « phrases » est vide');
+  for (const p of data?.phrases ?? []) {
+    if (!p.id || !p.en || !p.explanation) error(file, `phrase « ${p.id ?? p.en} » : champs id, en et explanation obligatoires`);
+    if (p.choices?.filter((c) => c.correct === true).length !== 1) error(file, `phrase « ${p.id} » : il faut exactement une bonne réponse`);
+    if (p.choices?.some((c) => !c.correct && !c.feedback)) error(file, `phrase « ${p.id} » : chaque mauvais choix doit avoir un feedback`);
   }
 }
 
@@ -508,7 +564,7 @@ checkPlacement();
 /* Bilan                                                               */
 /* ------------------------------------------------------------------ */
 
-console.log(`Contenu vérifié : ${modules.size} module(s), ${lessonIds.size} leçon(s), badges, boutique et barèmes.`);
+console.log(`Contenu vérifié : ${modules.size} module(s), ${lessonIds.size} leçon(s), ${activityCount} activité(s), badges, boutique et barèmes.`);
 if (warnings.length) {
   console.log(`\n${warnings.length} avertissement(s) (n'empêchent pas la publication) :`);
   for (const w of warnings) console.log(`  ⚠ ${w}`);

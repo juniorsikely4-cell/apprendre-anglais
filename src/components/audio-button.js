@@ -5,7 +5,7 @@
  */
 import { h, icon } from '../core/dom.js';
 import { t } from '../i18n/i18n.js';
-import { isTtsSupported, speak } from '../voice/tts.js';
+import { isTtsSupported, speak, speakSequence } from '../voice/tts.js';
 
 /**
  * @param {string} text texte anglais à lire
@@ -35,4 +35,20 @@ export function audioButton(text, { label, slow = false, compact = true, lang, o
   icon(slow ? 'icons/ui/volume-slow.svg' : 'icons/ui/volume.svg'),
   compact ? null : h('span', {}, visible),
   );
+}
+
+/**
+ * Bouton qui lit un dialogue entier, une voix par personnage.
+ * @param {{speakers: object[], lines: object[]}} dialogue
+ * @param {{slow?: boolean}} [options]
+ */
+export function dialogueButton(dialogue, { slow = false } = {}) {
+  if (!isTtsSupported()) return null;
+  const voices = Object.fromEntries(dialogue.speakers.map((s) => [s.id, s]));
+  const items = dialogue.lines.map((line) => ({
+    text: line.en, gender: voices[line.speaker]?.voice, lang: voices[line.speaker]?.accent, rate: slow ? 0.7 : undefined,
+  }));
+  return h('button', { class: 'btn btn--audio btn--small btn--secondary', type: 'button', onclick: () => speakSequence(items) },
+    icon(slow ? 'icons/ui/volume-slow.svg' : 'icons/ui/volume.svg'),
+    h('span', {}, slow ? t('voice.listenSlow') : t('voice.listen')));
 }

@@ -49,9 +49,11 @@ export default function render(exercise, ctx) {
     }
     lock(fieldset);
     // Retours propres aux choix sélectionnés (ou au bon choix si on abandonne).
-    const notes = (skipped ? correctSet : selected).filter((i) => i.choice.feedback).map((i) => h('p', {}, `« ${i.choice.text} » : ${i.choice.feedback}`));
+    // Avec plusieurs bonnes réponses, on explique aussi celles qui ont été oubliées.
+    const explained = skipped ? correctSet : multiple ? inputs.filter((i) => i.input.checked || i.choice.correct) : selected;
+    const notes = explained.filter((i) => i.choice.feedback).map((i) => h('p', {}, `« ${i.choice.text} » : ${i.choice.feedback}`));
     ctx.feedback.replaceChildren(feedbackBox({ status: skipped ? 'skipped' : success ? 'correct' : 'wrong', children: notes, explanation: exercise.explanation }));
-    ctx.complete({ success, score: success ? 1 : 0, skipped });
+    ctx.complete({ success, score: success ? 1 : 0, skipped, answer: selected.map((i) => i.choice.text) });
   };
 
   ctx.actions.append(checkButton(check));

@@ -9,9 +9,7 @@ import { localDateKey } from './dates.js';
 import { emit } from './events.js';
 import { store } from '../storage/index.js';
 import { addLessonCards, reviewCard } from '../srs/leitner.js';
-
-/** Nombre maximal d'erreurs gardées (les plus anciennes sont oubliées). */
-const MAX_MISTAKES = 100;
+import { addMistake, removeMistake } from './mistakes.js';
 
 /** Note qu'une leçon est commencée (sans effacer un statut « terminée »). */
 export function markLessonStarted(lessonId) {
@@ -30,10 +28,11 @@ export function markLessonStarted(lessonId) {
  * @param {number} result.score           score global en %
  * @param {number} result.checkpointScore score du bilan en %
  * @param {boolean} result.passed         bilan réussi ?
- * @param {string[]} result.failedIds     exercices ratés au premier passage
+ * Les exercices ratés sont déjà dans « Mes erreurs » : ils y entrent dès la
+ * validation de la réponse (voir recordAnswer dans lesson-session.js).
  * @returns {{ firstCompletion: boolean }}
  */
-export function recordLessonResult(lesson, { score, checkpointScore, passed, failedIds }, sessionSummary = null) {
+export function recordLessonResult(lesson, { score, checkpointScore, passed }, sessionSummary = null) {
   const today = localDateKey();
   let firstCompletion = false;
   store.update((s) => {
@@ -49,12 +48,6 @@ export function recordLessonResult(lesson, { score, checkpointScore, passed, fai
       s.srs.cards = addLessonCards(s.srs.cards, lesson, today);
     }
     s.progress.lessons[lesson.id] = entry;
-    // Exercices ratés : ajoutés à « Mes erreurs » (sans doublon).
-    const existing = new Set(s.srs.mistakes.map((m) => `${m.lessonId}:${m.exerciseId}`));
-    for (const exerciseId of failedIds) {
-      if (!existing.has(`${lesson.id}:${exerciseId}`)) s.srs.mistakes.push({ lessonId: lesson.id, exerciseId, date: today });
-    }
-    s.srs.mistakes = s.srs.mistakes.slice(-MAX_MISTAKES);
     // Séance terminée, dans la MÊME écriture que le résultat : une
     // actualisation ne peut pas enregistrer la leçon deux fois.
     if (sessionSummary && s.progress.session?.lessonId === lesson.id) {
@@ -67,11 +60,22 @@ export function recordLessonResult(lesson, { score, checkpointScore, passed, fai
   return { firstCompletion };
 }
 
+/** Note une erreur faite hors d'une séance de leçon (révision, activité). */
+export function recordMistake(lessonId, exerciseId, { answer, skipped } = {}) {
+  store.update((s) => { addMistake(s.srs, { lessonId, exerciseId, answer, skipped }); });
+}
+
+/** Oublie des erreurs dont la question n'existe plus dans le contenu. */
+export function forgetMistakes(list) {
+  const gone = new Set(list);
+  store.update((s) => {
+    s.srs.mistakes = s.srs.mistakes.filter((m) => ![...gone].some((g) => g.lessonId === m.lessonId && g.exerciseId === m.exerciseId));
+  });
+}
+
 /** Une erreur retravaillée avec succès quitte la liste. */
 export function resolveMistake(lessonId, exerciseId) {
-  store.update((s) => {
-    s.srs.mistakes = s.srs.mistakes.filter((m) => !(m.lessonId === lessonId && m.exerciseId === exerciseId));
-  });
+  store.update((s) => { removeMistake(s.srs, lessonId, exerciseId); });
   emit('mistake:resolved', { lessonId, exerciseId });
 }
 

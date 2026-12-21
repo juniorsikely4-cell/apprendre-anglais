@@ -9,7 +9,7 @@ const savedState = (page) => page.evaluate(() => JSON.parse(localStorage.getItem
 
 test('premier pas : accueil, première leçon, navigation', async ({ page }) => {
   await openPage(page, '/');
-  await page.getByRole('link', { name: /Commencer : / }).click();
+  await page.getByRole('link', { name: 'Commencer ma première leçon' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expect(page).toHaveURL(/#\/lecon\/bases-01-salutations/);
   await page.getByRole('link', { name: 'Parcours' }).first().click();
@@ -51,6 +51,8 @@ test('une erreur va dans « Mes erreurs » et peut être retravaillée', async (
   expect(failures).toContain('trous-to-be');
   expect((await savedState(page)).srs.mistakes.map((m) => m.exerciseId)).toContain('trous-to-be');
   await openPage(page, '/revision/erreurs');
+  await expect(page.locator('.mistake')).toHaveCount(1);
+  await page.getByRole('link', { name: 'Refaire la question' }).click();
   await expect(page.locator('.exercise[data-exercise-id="trous-to-be"]')).toBeVisible();
 });
 
@@ -61,7 +63,8 @@ test('test de niveau : un apprenant qui ne sait rien obtient A1', async ({ page 
     await page.getByRole('button', { name: 'Je ne sais pas' }).click();
   }
   await expect(page.locator('.placement__level')).toContainText('A1');
-  await expect(page.getByRole('link', { name: /Les bases/ })).toBeVisible();
+  await page.getByRole('link', { name: 'Commencer « Dire bonjour et au revoir »' }).click();
+  await expect(page.locator('main h1')).toHaveText('Dire bonjour et au revoir');
   expect((await savedState(page)).progress.placement.level).toBe('A1');
 });
 

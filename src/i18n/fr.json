@@ -21,7 +21,6 @@
     "label": "Navigation principale",
     "home": "Accueil",
     "dashboard": "Apprendre",
-    "dashboardShort": "Apprendre",
     "map": "Parcours",
     "review": "Réviser",
     "chest": "Récompenses",
@@ -31,11 +30,11 @@
     "about": "À propos",
     "privacy": "Confidentialité",
     "account": "Compte",
-    "chestShort": "Coffre"
+    "more": "Plus"
   },
   "home": {
     "title": "Apprendre l'anglais, pas à pas",
-    "intro": "Des leçons courtes, des exercices variés, de la prononciation au micro et des puzzles à compléter. Gratuit, sans publicité, sans compte obligatoire.",
+    "intro": "Des leçons courtes pour comprendre et se faire comprendre. Gratuit, sans publicité, sans compte.",
     "placement": "Faire le test de niveau",
     "featuresTitle": "Ce que vous trouverez ici",
     "features": [
@@ -57,14 +56,23 @@
       }
     ],
     "privacyNote": "Votre progression reste sur votre appareil. Un compte est facultatif.",
-    "startLesson": "Commencer : {title}",
-    "resume": "Reprendre : {title}",
     "nextLesson": "Leçon suivante : {title}",
-    "nextDetail": "Votre dernière leçon est terminée, bravo !",
+    "nextDetail": "Votre dernière leçon est terminée, bravo ! Voici la suite.",
     "allDone": "Voir tous les parcours",
-    "dashboard": "Mon tableau de bord",
     "catalogTitle": "{count} leçons, niveaux {levels}",
-    "catalogText": "Disponibles aujourd'hui : {available}. {planned} autres parcours sont en préparation pour aller jusqu'au C1. Le test de niveau estime déjà votre niveau de A1 à C1."
+    "catalogText": "Disponibles aujourd'hui : {available}. {planned} autres parcours sont en préparation pour aller jusqu'au C1. Le test de niveau estime déjà votre niveau de A1 à C1.",
+    "startFirst": "Commencer ma première leçon",
+    "startDetail": "{title} · niveau {level} · environ {count} min",
+    "startDetailPlacement": "{title} · conseillée d'après votre test ({level})",
+    "resumeLesson": "Reprendre ma leçon",
+    "resumeDetail": "{title} · {where}",
+    "retryLesson": "Retenter le mini-bilan",
+    "retryDetail": "{title} · dernier score : {score} %",
+    "nextOpen": "Leçon ouverte, pas encore commencée.",
+    "whereMain": "exercice {current} sur {total}",
+    "whereCheckpoint": "mini-bilan, question {current} sur {total}",
+    "whereRetry": "deuxième chance",
+    "mistakes": "Revoir mes erreurs ({count})"
   },
   "dashboard": {
     "title": "Apprendre",
@@ -79,7 +87,6 @@
     "tokens": "Jetons",
     "lessonsDone": "Leçons terminées",
     "continueTitle": "Reprendre",
-    "continueLesson": "Reprendre « {title} »",
     "suggestedTitle": "Pour commencer",
     "suggestedText": "Commencez par la première leçon, ou passez le test de niveau pour savoir où démarrer.",
     "openMap": "Voir tous les parcours",
@@ -106,7 +113,8 @@
     "nextTitle": "Continuer",
     "nextLesson": "Leçon suivante : « {title} »",
     "doneTitle": "Toutes les leçons sont terminées",
-    "startLesson": "Commencer « {title} »"
+    "retryTitle": "Un dernier effort",
+    "retryLesson": "Retenter le mini-bilan"
   },
   "map": {
     "title": "Parcours",
@@ -240,28 +248,10 @@
   },
   "about": {
     "title": "À propos",
-    "body": [
-      "**Anglais pas à pas** est un site gratuit et open source pour apprendre l'anglais quand on parle français : de l'anglais de voyage à l'anglais administratif et professionnel.",
-      "Le site ne contient ni publicité ni achat. Les jetons se gagnent uniquement en apprenant.",
-      "**Licences**\n- Code : licence MIT.\n- Contenu pédagogique (leçons, textes, images de puzzle) : licence Creative Commons CC BY-SA 4.0.\n- Images de vocabulaire : OpenMoji (CC BY-SA 4.0).\n- Polices : Atkinson Hyperlegible et OpenDyslexic (SIL Open Font License).",
-      "**Contribuer**\nUne erreur dans une leçon ? Une idée de leçon ? Le code et le contenu sont sur GitHub. Ajouter une leçon revient à ajouter un fichier : le guide CONTRIBUTING.md explique tout pas à pas.",
-      "**Accessibilité**\nLe site vise le niveau WCAG 2.1 AA : navigation au clavier, lecteurs d'écran, contrastes vérifiés, texte agrandissable, police adaptée à la dyslexie, et chaque exercice oral est faisable sans micro. Le détail et les limites connues sont dans le fichier docs/ACCESSIBILITE.md du dépôt GitHub. Un problème ? Signalez-le dans l'onglet « Issues » du dépôt.",
-      "**Niveaux**\nLes niveaux indiqués (A1 à C1) suivent le Cadre européen commun de référence pour les langues (CECRL). Ce sont des repères : ce site ne délivre pas de certification."
-    ],
     "sourceCode": "Voir le code source sur GitHub"
   },
   "privacy": {
-    "title": "Confidentialité",
-    "body": [
-      "**En résumé** : sans compte, aucune donnée ne quitte votre appareil. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.",
-      "**Sans compte**\nVotre progression (leçons, jetons, réglages) est enregistrée dans le stockage local de votre navigateur (localStorage). Elle n'est envoyée à personne. Vous pouvez l'exporter, l'importer ou l'effacer depuis la page Profil.",
-      "**Reconnaissance vocale**\nLes exercices oraux peuvent utiliser la reconnaissance vocale de votre navigateur, seulement si vous l'acceptez (une question vous est posée la première fois, et le choix se modifie dans votre profil). Dans Chrome et Edge, le son de votre voix est alors envoyé aux serveurs de Google ou de Microsoft pour être transcrit ; dans Safari, à ceux d'Apple, selon leurs propres conditions. Ce site ne reçoit que le texte reconnu, le temps de calculer un score, et n'en conserve rien. Ces exercices sont facultatifs : un mode sans micro est toujours proposé.",
-      "**Enregistrements de votre voix**\nLe bouton « M'enregistrer » enregistre votre voix pour que vous puissiez vous réécouter. Rien n'est envoyé : cet enregistrement reste dans la mémoire de votre appareil et disparaît quand vous quittez l'exercice.",
-      "**Avec un compte (facultatif)**\nSi vous créez un compte, nous enregistrons : votre adresse e-mail (uniquement pour vous envoyer le lien de connexion, jamais affichée ni partagée), le pseudo et l'avatar que vous choisissez, une copie de votre progression (pour la retrouver sur un autre appareil) et la liste de vos activités réussies avec leur date (pour calculer les XP du classement). Ces données sont hébergées par Supabase, dans un centre de données de l'Union européenne. Elles servent uniquement au fonctionnement du site.\nVous pouvez ne pas apparaître au classement (case à décocher dans la page Compte). Le bouton « Supprimer mon compte » de la page Compte efface immédiatement et définitivement votre compte et toutes ces données du serveur.",
-      "**Durée de conservation**\nLes données d'un compte sont conservées tant que le compte existe. Les comptes inactifs depuis plus de 2 ans pourront être supprimés.",
-      "**Hébergement**\nLe site est hébergé par GitHub Pages (GitHub, Inc.). Comme tout hébergeur, GitHub peut enregistrer temporairement l'adresse IP des visiteurs pour des raisons de sécurité.",
-      "**Vos droits**\nConformément au RGPD, vous pouvez accéder à vos données, les corriger ou les supprimer. Sans compte, vous les contrôlez entièrement depuis la page Profil. Pour toute question, ouvrez un ticket sur le dépôt GitHub du projet."
-    ]
+    "title": "Confidentialité"
   },
   "notFound": {
     "title": "Page introuvable",
@@ -353,7 +343,8 @@
       "roleplay": "Jouez votre rôle dans la conversation.",
       "comprehension_reading": "Lisez le texte, puis répondez aux questions.",
       "comprehension_listening": "Écoutez, puis répondez aux questions.",
-      "flashcards": "Retournez chaque carte et dites si vous connaissiez le mot."
+      "flashcards": "Retournez chaque carte et dites si vous connaissiez le mot.",
+      "writing": "Rédigez un court texte en anglais."
     },
     "mcq": {
       "yourChoice": "votre choix",
@@ -463,7 +454,20 @@
     "resumeMain": "Vous reprenez à l'exercice {current} sur {total}. Les exercices déjà faits restent acquis.",
     "resumeRetry": "Vous reprenez la deuxième chance. Les exercices déjà faits restent acquis.",
     "resumeCheckpoint": "Vous reprenez le mini-bilan à la question {current} sur {total}.",
-    "resumeButton": "Reprendre"
+    "resumeButton": "Reprendre",
+    "writing": {
+      "answerLabel": "Votre texte en anglais",
+      "templateTitle": "Modèle à remplir",
+      "useTemplate": "Utiliser ce modèle",
+      "glossary": "Vocabulaire utile",
+      "found": "Trouvé dans votre texte.",
+      "missing": "Non trouvé.",
+      "pointsTitle": "Votre texte, point par point",
+      "pointsText": "Le site a coché ce qu'il a reconnu. Si vous avez dit la même chose autrement, cochez le point vous-même.",
+      "modelTitle": "Une réponse possible",
+      "scoreGood": "Points réussis : {done} sur {total}. Votre message est clair.",
+      "scoreRetry": "Points réussis : {done} sur {total}. Relisez les conseils ci-dessus, puis réessayez depuis « Mes erreurs »."
+    }
   },
   "results": {
     "title": "Résultats",
@@ -499,12 +503,42 @@
     "box": "Boîte {number}",
     "boxHelp": "Boîte 1 : mots nouveaux ou oubliés. Boîte 5 : mots bien installés.",
     "mistakesTitle": "Mes erreurs",
-    "mistakesCount": "{count} exercice(s) à retravailler.",
-    "mistakesDone": "Séance terminée : {solved} exercice(s) réussi(s) sur {total}. Ceux qui sont réussis sortent de la liste.",
-    "noMistakes": "Aucune erreur en attente. Bravo !",
-    "startMistakes": "Retravailler mes erreurs",
+    "mistakesCount": "{count} question(s) à retravailler.",
+    "mistakesDone": "Séance terminée : {solved} question(s) réussie(s) sur {total}. Celles qui sont réussies sortent de la liste.",
+    "noMistakes": "Aucune erreur en attente. Vos réponses fausses apparaîtront ici dès leur validation.",
+    "startMistakes": "Refaire mes erreurs à la suite",
     "sessionDone": "Révision terminée : {known} carte(s) sue(s) sur {total}.",
-    "back": "Retour à la révision"
+    "back": "Retour à la révision",
+    "openMistakes": "Voir mes erreurs",
+    "listIntro": "Refaites chaque question sans regarder la réponse. Une question réussie sort de la liste.",
+    "yourAnswer": "Votre réponse :",
+    "noAnswer": "Vous avez choisi « Je ne sais pas ».",
+    "oldAnswer": "Réponse non enregistrée (erreur notée par une ancienne version du site).",
+    "retryOne": "Refaire la question",
+    "reveal": "Voir la bonne réponse et l'explication",
+    "expected": "Bonne réponse :",
+    "explanation": "Explication :",
+    "missedTimes": "Ratée {count} fois",
+    "meaning": "Sens : {text}",
+    "selfAssessed": "À retravailler (votre auto-évaluation)",
+    "solvedOne": "Réussi ! Cette question sort de vos erreurs.",
+    "stillWrong": "Pas encore. La question reste dans vos erreurs : revenez-y un peu plus tard.",
+    "backToMistakes": "Retour à mes erreurs",
+    "remaining": "Encore {count} question(s) à revoir",
+    "tips": {
+      "mcq": "Relisez la question en repérant le mot qui change tout (le moment, la personne, le lieu), puis comparez-la à la bonne réponse.",
+      "gap_fill": "Relisez la phrase entière avec les bons mots : le mot juste s'accorde avec ce qui l'entoure.",
+      "translation": "Comparez votre phrase et le modèle mot à mot : l'ordre des mots et les petits mots (to, a, the) comptent.",
+      "word_order": "En anglais, l'ordre habituel est : sujet, verbe, complément. Dans une question, l'auxiliaire passe devant le sujet.",
+      "matching": "Répétez chaque paire à voix haute, puis cachez une colonne pour vous tester.",
+      "dictation": "Réécoutez lentement, en suivant le texte des yeux : certains mots sont presque avalés à l'oral.",
+      "pronunciation": "Écoutez lentement, répétez par petits groupes de mots, puis dites la phrase entière.",
+      "shadowing": "Imitez d'abord le rythme de la phrase, puis soignez chaque son.",
+      "roleplay": "Appuyez-vous sur l'objectif donné en français : une phrase courte et simple suffit.",
+      "comprehension": "Écoutez une première fois pour l'idée générale, puis une seconde pour chercher la réponse à chaque question.",
+      "flashcards": "Revoyez ces mots dans vos flashcards : un peu chaque jour suffit.",
+      "writing": "Vérifiez que chaque information demandée apparaît dans votre texte."
+    }
   },
   "rewards": {
     "title": "Vos gains",
@@ -671,8 +705,6 @@
       "C1": "Avancé : vous vous exprimez couramment et avec nuance, à l'écrit comme à l'oral, dans des contextes professionnels exigeants."
     },
     "recommendTitle": "Par où commencer ?",
-    "recommend": "Le parcours conseillé pour votre niveau : « {module} ».",
-    "comingSoon": "Ce parcours est encore en préparation. En attendant, consolidez vos acquis avec « {fallback} ».",
     "goTo": "Aller au parcours « {module} »",
     "seeAll": "Voir tous les parcours",
     "detailTitle": "Détail par niveau",
@@ -680,7 +712,49 @@
     "colResult": "Bonnes réponses",
     "cell": "{correct} sur {asked}",
     "disclaimer": "Ce test donne une estimation, pas une certification officielle. Vous pouvez suivre n'importe quel parcours, quel que soit le résultat.",
-    "lessonAdvice": "Leçon conseillée pour démarrer : « {title} » (niveau {level}).",
-    "startLesson": "Commencer « {title} »"
+    "startLesson": "Commencer « {title} »",
+    "evaluates": "Ce test évalue la grammaire, le vocabulaire et la compréhension de courtes phrases lues ou entendues ; il n'évalue pas votre façon de parler ni d'écrire.",
+    "lessonAdvice": "Leçon conseillée : « {title} » (niveau {level}, environ {count} min).",
+    "allLessonsDone": "Vous avez terminé toutes les leçons disponibles : choisissez-en une à refaire.",
+    "advancedTitle": "Où en sont les leçons {level} ?",
+    "advancedNone": "Aucune leçon de niveau {level} n'est encore publiée. Le niveau {level} est prévu dans : {modules}.",
+    "advancedNow": "En attendant, entraînez-vous tout de suite avec une activité {level} : un court dialogue à écouter, puis une réponse à formuler.",
+    "startActivity": "Commencer « {title} » ({count} min)",
+    "consolidate": "Consolider avec une leçon {level} : « {title} »"
+  },
+  "more": {
+    "title": "Plus",
+    "intro": "Vos récompenses, vos réglages et les autres pages du site.",
+    "chest": "Pièces de puzzle, badges et coffre du jour.",
+    "shop": "Thèmes, avatars et jokers, à acheter avec vos jetons.",
+    "leaderboard": "Comparez vos XP avec les autres élèves (compte facultatif).",
+    "profile": "Affichage, voix, micro et sauvegarde de la progression.",
+    "placement": "20 questions au plus pour estimer votre niveau.",
+    "placementTitle": "Test de niveau"
+  },
+  "mini": {
+    "title": "Essayez tout de suite",
+    "intro": "Écoutez la phrase, puis choisissez ce qu'elle veut dire.",
+    "listen": "Écouter la phrase",
+    "listenSlow": "Écouter lentement",
+    "show": "Lire la phrase",
+    "hide": "Masquer la phrase",
+    "noTts": "Votre navigateur ne sait pas lire à voix haute : la phrase est écrite ici.",
+    "choices": "Que veut dire cette phrase ?",
+    "good": "Bonne réponse !",
+    "bad": "Pas tout à fait.",
+    "answer": "La phrase veut dire :",
+    "next": "Une autre phrase"
+  },
+  "activity": {
+    "notFound": "Cette activité n'existe pas ou a été déplacée.",
+    "kicker": "Activité {level} · environ {count} min",
+    "step": "Étape {current} sur {total}",
+    "doneTitle": "Activité terminée",
+    "doneText": "{done} étape(s) réussie(s) sur {total}. Les réponses à retravailler sont dans « Mes erreurs ».",
+    "doneAll": "Tout est réussi, bravo !",
+    "again": "Refaire l'activité",
+    "mistakes": "Revoir mes erreurs",
+    "map": "Voir tous les parcours"
   }
 }

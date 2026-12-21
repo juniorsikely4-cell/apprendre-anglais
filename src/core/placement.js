@@ -73,16 +73,30 @@ export function estimateLevel(answers) {
 }
 
 /**
- * Parcours conseillé : le premier module (dans l'ordre) qui couvre le niveau.
- * Si ce module n'a pas encore de leçon, on propose aussi le module le plus
- * avancé déjà disponible dont le niveau ne dépasse pas celui de l'apprenant.
- * @param {object[]} modules  modules triés par ordre
- * @param {(id: string) => number} lessonCount
+ * Leçon conseillée pour un niveau : toujours une leçon publiée et pas encore
+ * terminée. On préfère une leçon exactement à ce niveau, puis la plus proche
+ * en dessous, puis n'importe quelle leçon restante.
+ * @param {object} state progression
+ * @param {string} level
+ * @param {object} content { modules, lessonsOfModule(id) }
+ * @returns {object|null} résumé de la leçon
  */
-export function recommendModules(level, modules, lessonCount) {
-  const rank = LEVELS.indexOf(level);
-  const target = modules.find((m) => m.levels.includes(level)) ?? modules[0];
-  if (lessonCount(target.id) > 0) return { target, fallback: null };
-  const ready = modules.filter((m) => lessonCount(m.id) > 0 && Math.min(...m.levels.map((l) => LEVELS.indexOf(l))) <= rank);
-  return { target, fallback: ready.at(-1) ?? null };
+export function recommendedLesson(state, level, { modules, lessonsOfModule }) {
+  const open = modules.flatMap((m) => lessonsOfModule(m.id))
+    .filter((l) => state.progress.lessons[l.id]?.status !== 'completed');
+  for (let rank = LEVELS.indexOf(level); rank >= 0; rank--) {
+    const lesson = open.find((l) => l.level === LEVELS[rank]);
+    if (lesson) return lesson;
+  }
+  return open[0] ?? null;
+}
+
+/** Un niveau a-t-il au moins une leçon publiée ? */
+export function hasLessonsAt(level, { modules, lessonsOfModule }) {
+  return modules.some((m) => lessonsOfModule(m.id).some((l) => l.level === level));
+}
+
+/** Parcours qui prévoient un niveau, sans leçon publiée à ce niveau pour l'instant. */
+export function plannedModulesFor(level, { modules, lessonsOfModule }) {
+  return modules.filter((m) => m.levels.includes(level) && !lessonsOfModule(m.id).some((l) => l.level === level));
 }

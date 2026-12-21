@@ -53,7 +53,7 @@ export default function render(exercise, ctx) {
     focus: () => body.querySelector('button')?.focus(),
   };
 
-  function finish({ score, success = score >= 0.5, skipped = false, status, mic = false }) {
+  function finish({ score, success = score >= 0.5, skipped = false, status, mic = false, answer }) {
     if (finished) return;
     finished = true;
     ctx.clearActions();
@@ -63,22 +63,24 @@ export default function render(exercise, ctx) {
       status: status ?? (skipped ? 'skipped' : score >= 1 ? 'correct' : score > 0 ? 'almost' : 'wrong'),
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success: !skipped && success, score, skipped, mic });
+    ctx.complete({ success: !skipped && success, score, skipped, mic, answer });
   }
 
   /* ---------- Mode 1 : avec micro ---------- */
   function micMode() {
     let best = 0;
+    let heard = ''; // ce que le navigateur a compris au meilleur essai
     const results = h('div', { class: 'speech-results', 'aria-live': 'polite' });
     const keepBest = h('button', {
       class: 'btn btn--secondary', type: 'button', hidden: true,
-      onclick: () => finish({ score: best / 100, success: best >= passScore, mic: true }),
+      onclick: () => finish({ score: best / 100, success: best >= passScore, mic: true, answer: heard }),
     });
 
     const speech = speechButton({
       lang: sttLang,
       onResult: ({ transcripts }) => {
         const result = scorePronunciation(exercise.text, transcripts);
+        if (result.score >= best) heard = result.heard;
         best = Math.max(best, result.score);
         const passed = result.score >= passScore;
         results.replaceChildren(
@@ -122,7 +124,7 @@ export default function render(exercise, ctx) {
       dictationMode(reason);
       return;
     }
-    const assess = selfAssessment((score) => finish({ score }));
+    const assess = selfAssessment((score) => finish({ score, answer: score < 0.5 ? t('review.selfAssessed') : [] }));
     body.replaceChildren(
       reason ? micNotice(reason) : null,
       h('p', { class: 'muted' }, t('exercise.selfAssess.noMicNote')),

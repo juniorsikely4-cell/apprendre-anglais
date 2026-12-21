@@ -190,7 +190,8 @@
         { "$ref": "#/$defs/shadowing" },
         { "$ref": "#/$defs/roleplay" },
         { "$ref": "#/$defs/comprehension" },
-        { "$ref": "#/$defs/flashcards" }
+        { "$ref": "#/$defs/flashcards" },
+        { "$ref": "#/$defs/writing" }
       ]
     },
 
@@ -311,6 +312,35 @@
           "else": { "properties": { "pairs": { "items": { "required": ["en", "fr"] } } } }
         }
       ]
+    },
+
+    "writing": {
+      "description": "Écriture guidée : un texte court (ticket, réponse) à rédiger à partir d'une situation. Le site repère les points clés, explique ceux qui manquent (tip) et montre le modèle.",
+      "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
+      "type": "object",
+      "required": ["type", "situation", "model", "keyPoints"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "type": { "const": "writing" },
+        "situation": { "type": "string", "minLength": 1, "description": "Ce que l'apprenant sait et doit écrire, en français." },
+        "model": { "type": "string", "minLength": 1, "description": "Une réponse possible, en anglais. Doit contenir tous les points clés." },
+        "template": { "type": "string", "description": "Texte à trous inséré par le bouton « Utiliser le modèle » (facultatif)." },
+        "templateTitle": { "type": "string" },
+        "templateFields": { "type": "array", "items": { "$ref": "#/$defs/bilingual" }, "description": "Rubriques du modèle, en anglais et en français." },
+        "glossary": { "type": "array", "items": { "$ref": "#/$defs/bilingual" } },
+        "keyPoints": {
+          "type": "array", "minItems": 2,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["label", "accept", "tip"],
+            "properties": {
+              "label": { "type": "string", "minLength": 1 },
+              "accept": { "$ref": "#/$defs/answers" },
+              "tip": { "type": "string", "minLength": 1, "description": "Explication montrée si le point manque, en français." }
+            }
+          }
+        }
+      },
+      "dependentRequired": { "template": ["templateFields"] }
     },
 
     "dictation": {
@@ -443,13 +473,15 @@
       "description": "Compréhension écrite (reading : le texte est affiché) ou orale (listening : le texte est lu, la transcription reste accessible par un bouton).",
       "allOf": [{ "$ref": "#/$defs/exerciseBase" }],
       "type": "object",
-      "required": ["type", "mode", "text", "questions"],
+      "required": ["type", "mode", "questions"],
+      "anyOf": [{ "required": ["text"] }, { "required": ["dialogue"] }],
       "unevaluatedProperties": false,
       "properties": {
         "type": { "const": "comprehension" },
         "mode": { "enum": ["reading", "listening"] },
         "title": { "type": "string" },
         "text": { "type": "string", "minLength": 1, "description": "Texte anglais. Pour listening, il sert de script et de transcription." },
+        "dialogue": { "$ref": "#/$defs/dialogue", "description": "À la place de text : un dialogue lu avec une voix par personnage." },
         "glossary": { "type": "array", "items": { "$ref": "#/$defs/bilingual" }, "description": "Mots difficiles expliqués (facultatif)." },
         "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
       }

@@ -8,12 +8,20 @@
 import { h, icon, uid } from '../core/dom.js';
 import { checkAnswer, isSuccess, modelAnswer } from '../core/answer-matcher.js';
 import { t } from '../i18n/i18n.js';
-import { audioButton } from '../components/audio-button.js';
+import { audioButton, dialogueButton } from '../components/audio-button.js';
 import { isTtsSupported } from '../voice/tts.js';
+import { questionText } from './summary.js';
 import { checkButton, feedbackBox, instructionFor, lock, shuffle } from './common.js';
 
 /** Part de bonnes réponses pour réussir l'exercice. */
 const SUCCESS_RATIO = 0.7;
+
+/** Dialogue à plusieurs voix (champ « dialogue ») : nom du personnage devant chaque réplique. */
+function dialogueBlock(dialogue) {
+  const names = Object.fromEntries(dialogue.speakers.map((s) => [s.id, s.name]));
+  return h('div', { class: 'reading-text', lang: 'en' },
+    dialogue.lines.map((line) => h('p', {}, h('strong', {}, `${names[line.speaker]} : `), line.en)));
+}
 
 function textBlock(text) {
   // Chaque ligne du texte devient un paragraphe (ou un élément de liste si elle commence par « - »).
@@ -45,6 +53,7 @@ function buildQuestion(question, number) {
     return {
       element,
       answered: () => input.value.trim() !== '',
+      given: () => input.value.trim(),
       check: (skipped) => {
         const ok = !skipped && isSuccess(checkAnswer(input.value, question.answers, { tolerance: 'lenient' }).status);
         mark(ok, `${t('exercise.modelAnswer')} ${modelAnswer(question.answers)}`);
@@ -71,6 +80,7 @@ function buildQuestion(question, number) {
   return {
     element,
     answered: () => inputs.some((i) => i.input.checked),
+    given: () => inputs.find((i) => i.input.checked)?.option.text ?? '',
     check: (skipped) => {
       const chosen = inputs.find((i) => i.input.checked);
       const ok = !skipped && Boolean(chosen?.option.correct);
@@ -88,7 +98,10 @@ export default function render(exercise, ctx) {
   const questions = exercise.questions.map((q, i) => buildQuestion(q, i + 1));
 
   // Texte : affiché directement (lecture) ou caché derrière un bouton (écoute).
-  const text = textBlock(exercise.text);
+  const text = exercise.dialogue ? dialogueBlock(exercise.dialogue) : textBlock(exercise.text);
+  const listen = (slow) => (exercise.dialogue
+    ? dialogueButton(exercise.dialogue, { slow })
+    : audioButton(exercise.text.replace(/^- /gm, ''), { compact: false, slow, label: t(slow ? 'voice.listenSlow' : 'voice.listen') }));
   let source;
   if (listening) {
     const transcriptId = uid('transcript');
@@ -106,8 +119,8 @@ export default function render(exercise, ctx) {
     source = h('div', { class: 'card listening' },
       isTtsSupported() ? null : h('p', {}, t('voice.noTts')),
       h('div', { class: 'button-row' },
-        audioButton(exercise.text.replace(/^- /gm, ''), { compact: false, label: t('voice.listen') }),
-        audioButton(exercise.text.replace(/^- /gm, ''), { compact: false, slow: true, label: t('voice.listenSlow') }),
+        listen(false),
+        listen(true),
       ),
       h('p', { class: 'muted' }, t('exercise.comprehension.transcriptNote')),
       toggle,
@@ -136,7 +149,9 @@ export default function render(exercise, ctx) {
       children: [h('p', {}, `${results.filter(Boolean).length} / ${results.length}`)],
       explanation: exercise.explanation,
     }));
-    ctx.complete({ success, score: skipped ? 0 : score, skipped });
+    // Seules les questions ratées sont gardées pour « Mes erreurs ».
+    const answer = questions.flatMap((q, i) => (results[i] || skipped ? [] : [`${questionText(exercise.questions[i])} → ${q.given()}`]));
+    ctx.complete({ success, score: skipped ? 0 : score, skipped, answer });
   };
 
   const check = () => {

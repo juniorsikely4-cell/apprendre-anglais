@@ -13,7 +13,9 @@
  *   ctx.actions   : zone où placer le bouton « Vérifier » ;
  *   ctx.feedback  : zone où afficher la correction (lue par les lecteurs d'écran) ;
  *   ctx.complete(result) : à appeler UNE fois, quand l'exercice est corrigé,
- *                  avec { score: 0 à 1, success: true/false, skipped?: true }.
+ *                  avec { score: 0 à 1, success: true/false, skipped?: true,
+ *                  answer?: texte ou liste de textes }. « answer » est ce que
+ *                  l'élève a répondu : « Mes erreurs » le lui remontre.
  *   ctx.clearActions() : retire « Vérifier » et « Je ne sais pas » (utile
  *                  quand l'exercice attend une dernière action, comme une
  *                  auto-évaluation, avant d'appeler complete).

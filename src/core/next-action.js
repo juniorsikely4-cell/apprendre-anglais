@@ -2,13 +2,17 @@
  * Prochaine action d'apprentissage, partagée par l'accueil et le tableau de bord.
  *
  * Ordre de priorité :
- *   1. une séance d'exercices interrompue → la reprendre au bon exercice ;
- *   2. la dernière leçon ouverte, pas encore terminée → la reprendre ;
- *   3. la dernière leçon est terminée → la leçon suivante disponible ;
- *   4. aucun historique → la première leçon conseillée.
+ *   1. une séance réellement commencée (au moins une réponse) → la reprendre
+ *      au bon exercice ;
+ *   2. un mini-bilan raté → le retenter ;
+ *   3. une leçon ouverte, sans aucune réponse → la commencer ;
+ *   4. la dernière leçon est terminée → la leçon suivante disponible ;
+ *   5. aucun historique → la première leçon (selon le test de niveau, s'il a
+ *      été passé).
  * Fonctions pures (on leur donne l'état et le contenu) : faciles à tester.
  */
-import { lessonStatus, suggestedLesson } from './progress.js';
+import { recommendedLesson } from './placement.js';
+import { lessonStatus, suggestedLesson, totalCompleted } from './progress.js';
 
 /** Leçon suivante non terminée du même module, sinon la prochaine leçon conseillée ailleurs. */
 export function nextLessonAfter(state, lessonId, { modules, lessonsOfModule, lessonSummary }) {
@@ -22,27 +26,42 @@ export function nextLessonAfter(state, lessonId, { modules, lessonsOfModule, les
   return suggestedLesson(state, modules, lessonsOfModule);
 }
 
+/** true si l'élève a déjà répondu à quelque chose dans cette séance. */
+export function isSessionStarted(session) {
+  return Boolean(session) && session.phase !== 'done' && (session.phase !== 'lesson' || session.results.lesson.length > 0);
+}
+
 /**
  * @param {object} state progression
  * @param {object} content { modules, lessonsOfModule(id), lessonSummary(id) }
- * @returns {{ kind: 'resume'|'next'|'start'|'done', lesson: object|null, path: string, session: object|null }}
+ * @returns {{ kind: 'resume'|'retry'|'next'|'start'|'done', lesson: object|null, path: string,
+ *   session: object|null, score?: number, justCompleted?: boolean, level?: string }}
  */
 export function nextAction(state, content) {
   const session = state.progress.session;
-  if (session && session.phase !== 'done') {
+  if (isSessionStarted(session)) {
     const lesson = content.lessonSummary(session.lessonId);
     if (lesson) {
       const path = session.mode === 'checkpoint' ? `/lecon/${lesson.id}/bilan` : `/lecon/${lesson.id}/exercices`;
       return { kind: 'resume', lesson, path, session };
     }
   }
+  const beginner = totalCompleted(state) === 0;
   const last = state.progress.lastLessonId ? content.lessonSummary(state.progress.lastLessonId) : null;
   if (last && lessonStatus(state, last.id) !== 'completed') {
-    return { kind: 'resume', lesson: last, path: `/lecon/${last.id}`, session: null };
+    const { checkpointScore } = state.progress.lessons[last.id] ?? {};
+    if (checkpointScore !== undefined) {
+      return { kind: 'retry', lesson: last, path: `/lecon/${last.id}/bilan`, session: null, score: checkpointScore };
+    }
+    return { kind: beginner ? 'start' : 'next', lesson: last, path: `/lecon/${last.id}`, session: null };
   }
-  const next = last
-    ? nextLessonAfter(state, last.id, content)
-    : suggestedLesson(state, content.modules, content.lessonsOfModule);
-  if (next) return { kind: last ? 'next' : 'start', lesson: next, path: `/lecon/${next.id}`, session: null };
+  if (last) {
+    const next = nextLessonAfter(state, last.id, content);
+    if (next) return { kind: 'next', lesson: next, path: `/lecon/${next.id}`, session: null, justCompleted: true };
+  } else {
+    const level = state.progress.placement?.level;
+    const first = level ? recommendedLesson(state, level, content) : suggestedLesson(state, content.modules, content.lessonsOfModule);
+    if (first) return { kind: beginner ? 'start' : 'next', lesson: first, path: `/lecon/${first.id}`, session: null, level };
+  }
   return { kind: 'done', lesson: null, path: '/parcours', session: null };
 }
