@@ -4,8 +4,9 @@
   "order": 6,
   "title": "Anglais technique informatique",
   "titleEn": "IT English",
-  "description": "Réseaux, systèmes, support utilisateur, tickets et documentation technique.",
+  "description": "Support utilisateur, réseaux, tickets et documentation technique : des premiers échanges simples (A2) jusqu'aux situations professionnelles (B2).",
   "levels": [
+    "A2",
     "B1",
     "B2"
   ],

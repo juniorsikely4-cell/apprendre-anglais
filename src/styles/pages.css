@@ -469,3 +469,42 @@
   padding: var(--space-2) var(--space-3);
   border-bottom: 1px solid var(--border);
 }
+
+/* ---------- Accueil : action principale ---------- */
+.hero__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: var(--space-4) 0;
+}
+
+/* Sur téléphone, le bouton principal prend toute la largeur : facile à
+   toucher avec le pouce. */
+.hero__primary {
+  width: 100%;
+  max-width: 32rem;
+}
+
+.hero__detail {
+  margin: 0;
+  font-weight: 700;
+}
+
+.hero__actions .button-row {
+  margin: 0;
+}
+
+/* ---------- Leçon : fiche après le bouton principal ---------- */
+.lesson__sheet-title {
+  margin-top: var(--space-6);
+}
+
+/* ---------- Carte des parcours : modules en préparation ---------- */
+.module-card--planned {
+  border-style: dashed;
+}
+
+.module-card--planned .module-card__description {
+  color: var(--text-muted);
+}

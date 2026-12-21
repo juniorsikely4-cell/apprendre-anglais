@@ -1,0 +1,607 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "informatique-02-mot-de-passe",
+  "module": "informatique",
+  "order": 2,
+  "level": "A2",
+  "title": "Mot de passe oublié",
+  "titleEn": "I forgot my password",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Accueillir poliment une demande d'assistance",
+    "Expliquer les étapes de réinitialisation avec des phrases simples",
+    "Donner un conseil de sécurité sur les mots de passe"
+  ],
+  "vocabulary": [
+    {
+      "id": "how-can-i-help",
+      "en": "How can I help you?",
+      "fr": "Comment puis-je vous aider ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "forgot-password",
+      "en": "I forgot my password.",
+      "fr": "J'ai oublié mon mot de passe.",
+      "pos": "phrase"
+    },
+    {
+      "id": "no-problem",
+      "en": "No problem, I can help you with that.",
+      "fr": "Pas de souci, je peux vous aider.",
+      "pos": "phrase"
+    },
+    {
+      "id": "account",
+      "en": "an account",
+      "fr": "un compte",
+      "pos": "noun",
+      "example": {
+        "en": "Your account is locked.",
+        "fr": "Votre compte est bloqué."
+      }
+    },
+    {
+      "id": "click-on",
+      "en": "click on…",
+      "fr": "cliquez sur…",
+      "pos": "verb",
+      "example": {
+        "en": "Click on \"Forgot password\".",
+        "fr": "Cliquez sur « Mot de passe oublié »."
+      }
+    },
+    {
+      "id": "enter-email",
+      "en": "enter your email address",
+      "fr": "saisissez votre adresse e-mail",
+      "pos": "phrase"
+    },
+    {
+      "id": "check-inbox",
+      "en": "check your inbox",
+      "fr": "consultez votre boîte de réception",
+      "pos": "phrase"
+    },
+    {
+      "id": "link",
+      "en": "a link",
+      "fr": "un lien",
+      "pos": "noun",
+      "example": {
+        "en": "Open the link in the email.",
+        "fr": "Ouvrez le lien dans l'e-mail."
+      }
+    },
+    {
+      "id": "new-password",
+      "en": "a new password",
+      "fr": "un nouveau mot de passe",
+      "pos": "noun"
+    },
+    {
+      "id": "at-least",
+      "en": "at least",
+      "fr": "au moins",
+      "pos": "phrase",
+      "example": {
+        "en": "at least 12 characters",
+        "fr": "au moins 12 caractères"
+      }
+    },
+    {
+      "id": "characters",
+      "en": "characters",
+      "fr": "des caractères",
+      "ipa": "/ˈkærəktəz/",
+      "pos": "noun"
+    },
+    {
+      "id": "dont-share",
+      "en": "Don't share your password.",
+      "fr": "Ne partagez pas votre mot de passe.",
+      "pos": "phrase"
+    },
+    {
+      "id": "first-then",
+      "en": "first… then… finally…",
+      "fr": "d'abord… ensuite… enfin…",
+      "pos": "phrase"
+    }
+  ],
+  "dialogue": {
+    "title": "Un mot de passe oublié",
+    "context": "Lina ne peut plus ouvrir sa session. Elle appelle Tom, au support. Tom lui explique comment créer un nouveau mot de passe.",
+    "speakers": [
+      {
+        "id": "tom",
+        "name": "Tom (support)",
+        "voice": "male"
+      },
+      {
+        "id": "lina",
+        "name": "Lina",
+        "voice": "female"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "tom",
+        "en": "Good morning, IT support. How can I help you?",
+        "fr": "Bonjour, support informatique. Comment puis-je vous aider ?"
+      },
+      {
+        "speaker": "lina",
+        "en": "Hello. I forgot my password and I can't log in.",
+        "fr": "Bonjour. J'ai oublié mon mot de passe et je ne peux pas me connecter."
+      },
+      {
+        "speaker": "tom",
+        "en": "No problem, I can help you with that. Are you on the login page?",
+        "fr": "Pas de souci, je peux vous aider. Êtes-vous sur la page de connexion ?"
+      },
+      {
+        "speaker": "lina",
+        "en": "Yes, I am.",
+        "fr": "Oui."
+      },
+      {
+        "speaker": "tom",
+        "en": "First, click on \"Forgot password\". Then, enter your email address.",
+        "fr": "D'abord, cliquez sur « Mot de passe oublié ». Ensuite, saisissez votre adresse e-mail.",
+        "note": "« First, then, next, finally » : des mots simples pour annoncer chaque étape."
+      },
+      {
+        "speaker": "lina",
+        "en": "OK, done.",
+        "fr": "C'est fait."
+      },
+      {
+        "speaker": "tom",
+        "en": "Next, check your inbox and open the link in the email.",
+        "fr": "Ensuite, consultez votre boîte de réception et ouvrez le lien dans l'e-mail."
+      },
+      {
+        "speaker": "lina",
+        "en": "I have it. What do I do now?",
+        "fr": "Je l'ai. Qu'est-ce que je fais maintenant ?"
+      },
+      {
+        "speaker": "tom",
+        "en": "Finally, choose a new password with at least twelve characters.",
+        "fr": "Enfin, choisissez un nouveau mot de passe d'au moins douze caractères."
+      },
+      {
+        "speaker": "tom",
+        "en": "And please, don't share it with anyone.",
+        "fr": "Et surtout, ne le communiquez à personne."
+      },
+      {
+        "speaker": "lina",
+        "en": "Thank you so much!",
+        "fr": "Merci beaucoup !"
+      }
+    ]
+  },
+  "grammar": {
+    "title": "Donner des instructions : l'impératif et les mots d'étape",
+    "explanation": "Pour expliquer une procédure, on utilise l'**impératif** : le verbe à la forme de base, sans sujet.\n- *Click on the link.* (Cliquez sur le lien.)\n- *Enter your email address.* (Saisissez votre adresse e-mail.)\n\nÀ la forme négative : **Don't** + verbe. *Don't share your password.*\n\nPour annoncer l'ordre des étapes : **First** (d'abord), **Then** ou **Next** (ensuite), **Finally** (enfin). On les place en début de phrase, suivis d'une virgule.\n\nPour être poli, on peut ajouter **please** : *Please enter your email address.*",
+    "examples": [
+      {
+        "en": "First, click on \"Forgot password\".",
+        "fr": "D'abord, cliquez sur « Mot de passe oublié »."
+      },
+      {
+        "en": "Then, check your inbox.",
+        "fr": "Ensuite, consultez votre boîte de réception."
+      },
+      {
+        "en": "Don't use your date of birth.",
+        "fr": "N'utilisez pas votre date de naissance."
+      }
+    ],
+    "pitfalls": [
+      "Pas de « to » devant l'impératif : « Click on the link », et non « To click on the link ».",
+      "À la négative : « Don't share », et non « No share » ou « Not share ».",
+      "« Address » prend deux « d » et deux « s » en anglais."
+    ]
+  },
+  "groups": [
+    {
+      "title": "Accueillir la demande",
+      "intro": "Une phrase rassurante avant toute explication.",
+      "vocabulary": [
+        "how-can-i-help",
+        "forgot-password",
+        "no-problem",
+        "account"
+      ],
+      "startsAt": "ecoute-demande"
+    },
+    {
+      "title": "Expliquer les étapes",
+      "intro": "Un verbe à l'impératif par étape, dans l'ordre.",
+      "vocabulary": [
+        "first-then",
+        "click-on",
+        "enter-email",
+        "check-inbox",
+        "link"
+      ],
+      "startsAt": "trous-etapes"
+    },
+    {
+      "title": "Un conseil de sécurité",
+      "intro": "Pour finir, un bon réflexe à transmettre.",
+      "vocabulary": [
+        "new-password",
+        "at-least",
+        "characters",
+        "dont-share"
+      ],
+      "startsAt": "qcm-securite"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ecoute-demande",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez l'appel, puis répondez.",
+      "text": "Hello, it's Lina from marketing. I forgot my password and now my account is locked.",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Quel est le problème de Lina ?",
+          "choices": [
+            {
+              "text": "Elle a oublié son mot de passe et son compte est bloqué.",
+              "correct": true
+            },
+            {
+              "text": "Son ordinateur ne démarre plus.",
+              "correct": false,
+              "feedback": "Elle parle de « password » et d'« account »."
+            },
+            {
+              "text": "Elle n'a pas reçu d'e-mail.",
+              "correct": false,
+              "feedback": "Elle ne parle pas d'e-mail."
+            }
+          ]
+        }
+      ],
+      "explanation": "**My account is locked** = mon compte est bloqué.",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "qcm-accueil",
+      "type": "mcq",
+      "prompt": "Quelle phrase accueille poliment la demande ?",
+      "choices": [
+        {
+          "text": "No problem, I can help you with that.",
+          "correct": true
+        },
+        {
+          "text": "That's not my problem.",
+          "correct": false,
+          "feedback": "« Ce n'est pas mon problème » : impoli !"
+        },
+        {
+          "text": "You must remember your password.",
+          "correct": false,
+          "feedback": "Un reproche ne rassure pas l'utilisateur."
+        }
+      ],
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "trous-etapes",
+      "type": "gap_fill",
+      "instruction": "Complétez les étapes avec les mots d'ordre.",
+      "text": "___, click on \"Forgot password\". ___, enter your email address. ___, choose a new password.",
+      "translation": "D'abord, cliquez sur « Mot de passe oublié ». Ensuite, saisissez votre adresse e-mail. Enfin, choisissez un nouveau mot de passe.",
+      "gaps": [
+        {
+          "answers": [
+            "First"
+          ],
+          "options": [
+            "First",
+            "Finally",
+            "Then"
+          ]
+        },
+        {
+          "answers": [
+            "Then"
+          ],
+          "options": [
+            "Then",
+            "First",
+            "Finally"
+          ]
+        },
+        {
+          "answers": [
+            "Finally"
+          ],
+          "options": [
+            "Finally",
+            "First",
+            "Then"
+          ]
+        }
+      ],
+      "explanation": "**First** → **Then / Next** → **Finally**.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "associer-etapes",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        {
+          "en": "click on the link",
+          "fr": "cliquez sur le lien"
+        },
+        {
+          "en": "enter your email address",
+          "fr": "saisissez votre adresse e-mail"
+        },
+        {
+          "en": "check your inbox",
+          "fr": "consultez votre boîte de réception"
+        },
+        {
+          "en": "choose a new password",
+          "fr": "choisissez un nouveau mot de passe"
+        }
+      ],
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "ordre-email",
+      "type": "word_order",
+      "words": [
+        "First",
+        "enter",
+        "your",
+        "email",
+        "address"
+      ],
+      "translation": "D'abord, saisissez votre adresse e-mail.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "repeter-etapes",
+      "type": "shadowing",
+      "instruction": "Écoutez chaque étape, répétez-la, puis évaluez-vous.",
+      "lines": [
+        {
+          "en": "First, click on \"Forgot password\".",
+          "fr": "D'abord, cliquez sur « Mot de passe oublié ».",
+          "focus": "« forgot » : accent sur la deuxième syllabe, « for-GOT »."
+        },
+        {
+          "en": "Then, check your inbox.",
+          "fr": "Ensuite, consultez votre boîte de réception.",
+          "focus": "« th » de « then » : la langue entre les dents."
+        },
+        {
+          "en": "Finally, choose a new password.",
+          "fr": "Enfin, choisissez un nouveau mot de passe.",
+          "focus": "« password » : le « w » ne se prononce pas, « PAAS-wurd »."
+        }
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "qcm-securite",
+      "type": "mcq",
+      "prompt": "Quel conseil de sécurité est correct en anglais ?",
+      "choices": [
+        {
+          "text": "Don't share your password.",
+          "correct": true
+        },
+        {
+          "text": "No share your password.",
+          "correct": false,
+          "feedback": "La négation de l'impératif se fait avec « Don't »."
+        },
+        {
+          "text": "Don't to share your password.",
+          "correct": false,
+          "feedback": "Pas de « to » après « Don't »."
+        }
+      ],
+      "explanation": "Impératif négatif : **Don't** + verbe de base.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "dictee-caracteres",
+      "type": "dictation",
+      "text": "Choose a password with at least twelve characters.",
+      "answers": [
+        "Choose a password with at least 12 characters."
+      ],
+      "skills": [
+        "listening",
+        "writing"
+      ]
+    },
+    {
+      "id": "jeu-de-role-mot-de-passe",
+      "type": "roleplay",
+      "scenario": "Vous êtes au support. Une collègue a oublié son mot de passe : accueillez-la et guidez-la, étape par étape.",
+      "userRole": "Vous (support)",
+      "npcRole": "Colleague",
+      "steps": [
+        {
+          "who": "npc",
+          "en": "Hello, I forgot my password.",
+          "fr": "Bonjour, j'ai oublié mon mot de passe."
+        },
+        {
+          "who": "user",
+          "goal": "Rassurez-la : pas de souci, vous pouvez l'aider.",
+          "answers": [
+            "No problem, I can help you (with that).",
+            "Don't worry, I can help you.",
+            "[Of course|Sure], I can help (you)."
+          ],
+          "keywords": [
+            "[problem|worry|help|course|sure]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Thank you. What do I do first?",
+          "fr": "Merci. Qu'est-ce que je fais d'abord ?"
+        },
+        {
+          "who": "user",
+          "goal": "Première étape : cliquer sur « Forgot password ».",
+          "answers": [
+            "First, click on \"Forgot password\".",
+            "Click on \"Forgot password\"."
+          ],
+          "keywords": [
+            "click",
+            "forgot"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "OK. And then?",
+          "fr": "Bien. Et ensuite ?"
+        },
+        {
+          "who": "user",
+          "goal": "Ensuite : saisir son adresse e-mail et consulter sa boîte de réception.",
+          "answers": [
+            "Then, enter your email address and check your inbox.",
+            "Enter your email (address) and check your inbox."
+          ],
+          "keywords": [
+            "email"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Great, I have the email!",
+          "fr": "Super, j'ai reçu l'e-mail !"
+        },
+        {
+          "who": "user",
+          "goal": "Enfin : choisir un nouveau mot de passe (au moins 12 caractères).",
+          "answers": [
+            "Finally, choose a new password with at least 12 characters.",
+            "Now choose a new password.",
+            "Choose a new password (with at least twelve characters)."
+          ],
+          "keywords": [
+            "new password"
+          ]
+        }
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "traduire-conseil",
+      "type": "translation",
+      "direction": "fr-en",
+      "source": "N'envoyez jamais votre mot de passe par e-mail.",
+      "answers": [
+        "Never send your password by email.",
+        "Don't ever send your password by email.",
+        "Never send your password [by|via|in an] [email|e-mail].",
+        "Don't send your password by [email|e-mail]."
+      ],
+      "explanation": "**Never** + impératif = « ne … jamais ». *Don't send* est accepté aussi.",
+      "skills": [
+        "translation"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "Accueillir : « How can I help you? » puis « No problem, I can help you with that. »",
+      "Impératif : verbe de base sans sujet (Click, Enter, Check) ; négatif : Don't + verbe.",
+      "Étapes : First → Then / Next → Finally."
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-etape",
+        "type": "mcq",
+        "prompt": "Vous annoncez la dernière étape.",
+        "choices": [
+          {
+            "text": "Finally, choose a new password.",
+            "correct": true
+          },
+          {
+            "text": "First, choose a new password.",
+            "correct": false
+          },
+          {
+            "text": "Finally, to choose a new password.",
+            "correct": false,
+            "feedback": "Pas de « to » à l'impératif."
+          }
+        ]
+      },
+      {
+        "id": "bilan-trous-imperatif",
+        "type": "gap_fill",
+        "text": "___ your inbox. ___ share your password.",
+        "translation": "Consultez votre boîte de réception. Ne partagez pas votre mot de passe.",
+        "gaps": [
+          {
+            "answers": [
+              "Check"
+            ]
+          },
+          {
+            "answers": [
+              "Don't",
+              "Do not",
+              "Never"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bilan-traduire-aide",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Comment puis-je vous aider ?",
+        "answers": [
+          "How can I help you?",
+          "How may I help you?",
+          "What can I do for you?"
+        ]
+      }
+    ]
+  }
+}

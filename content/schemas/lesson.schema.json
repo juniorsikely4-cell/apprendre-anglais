@@ -31,6 +31,20 @@
     },
     "dialogue": { "$ref": "#/$defs/dialogue" },
     "grammar": { "$ref": "#/$defs/grammar" },
+    "groups": {
+      "type": "array", "minItems": 1,
+      "description": "Facultatif, recommandé : découpe la leçon en petits groupes d'expressions. Avant l'exercice « startsAt », l'apprenant découvre les expressions du groupe (écouter, répéter), puis les pratique tout de suite.",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["title", "vocabulary", "startsAt"],
+        "properties": {
+          "title": { "type": "string", "minLength": 1, "description": "Titre du groupe, en français (ex. « Saluer selon le moment »)." },
+          "intro": { "type": "string", "description": "Une phrase de présentation, en français (facultatif)." },
+          "vocabulary": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/$defs/slug" }, "description": "Identifiants des mots du vocabulaire présentés (6 au maximum : de petits groupes)." },
+          "startsAt": { "$ref": "#/$defs/slug", "description": "Identifiant du premier exercice de ce groupe." }
+        }
+      }
+    },
     "exercises": {
       "type": "array", "minItems": 1,
       "items": { "$ref": "#/$defs/exercise" },

@@ -51,8 +51,8 @@ jobs:
       - name: Installer les dépendances
         run: npm ci
 
-      - name: Installer le navigateur Chromium
-        run: npx playwright install --with-deps chromium
+      - name: Installer les navigateurs (Chromium, et WebKit pour l'émulation d'iPhone)
+        run: npx playwright install --with-deps chromium webkit
 
       - name: Tests de bout en bout et accessibilité
         run: npm run test:e2e

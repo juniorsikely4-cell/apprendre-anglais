@@ -95,6 +95,17 @@ function questionScreen(container, state) {
   focusTitle(container);
 }
 
+/**
+ * Leçon conseillée dans le parcours recommandé : la première leçon non
+ * terminée dont le niveau ne dépasse pas le niveau estimé (sinon la
+ * première non terminée). Toujours une leçon publiée, ou null.
+ */
+export function recommendLesson(progress, moduleId, level, lessonsOfModule) {
+  const rank = LEVELS.indexOf(level);
+  const open = lessonsOfModule(moduleId).filter((l) => progress.progress.lessons[l.id]?.status !== 'completed');
+  return open.find((l) => LEVELS.indexOf(l.level) <= rank) ?? open[0] ?? null;
+}
+
 /** Bilan : niveau estimé, parcours conseillé, détail par niveau. */
 function resultScreen(container, state) {
   const level = estimateLevel(state.answers);
@@ -106,6 +117,7 @@ function resultScreen(container, state) {
   const modules = getModules();
   const { target, fallback } = recommendModules(level, modules, (id) => getLessonsOfModule(id).length);
   const correct = state.answers.filter((a) => a.correct).length;
+  const lesson = recommendLesson(store.get(), (fallback ?? target).id, level, getLessonsOfModule);
 
   container.replaceChildren(h('section', { class: 'page placement' },
     h('h1', { tabindex: '-1' }, t('placement.resultTitle')),
@@ -120,8 +132,13 @@ function resultScreen(container, state) {
       fallback
         ? h('p', {}, t('placement.comingSoon', { fallback: fallback.title }))
         : null,
+      lesson ? h('p', {}, t('placement.lessonAdvice', { title: lesson.title, level: lesson.level })) : null,
       h('div', { class: 'button-row' },
-        h('a', { class: 'btn btn--primary', href: href(`/parcours/${(fallback ?? target).id}`) },
+        // Action principale : une leçon réellement disponible.
+        lesson
+          ? h('a', { class: 'btn btn--primary btn--large', href: href(`/lecon/${lesson.id}`) }, t('placement.startLesson', { title: lesson.title }))
+          : null,
+        h('a', { class: ['btn', lesson ? 'btn--secondary' : 'btn--primary'], href: href(`/parcours/${(fallback ?? target).id}`) },
           t('placement.goTo', { module: (fallback ?? target).title })),
         h('a', { class: 'btn btn--secondary', href: href('/parcours') }, t('placement.seeAll')),
       ),

@@ -1,0 +1,629 @@
+{
+  "$schema": "../schemas/lesson.schema.json",
+  "id": "vie-quotidienne-01-rendez-vous",
+  "module": "vie-quotidienne",
+  "order": 1,
+  "level": "A2",
+  "title": "Prendre rendez-vous par téléphone",
+  "titleEn": "Making an appointment by phone",
+  "duration": 20,
+  "accent": "en-GB",
+  "objectives": [
+    "Demander un rendez-vous au téléphone",
+    "Comprendre et dire une date et une heure",
+    "Reformuler le rendez-vous pour le confirmer"
+  ],
+  "vocabulary": [
+    {
+      "id": "make-appointment",
+      "en": "I'd like to make an appointment.",
+      "fr": "J'aimerais prendre rendez-vous.",
+      "pos": "phrase"
+    },
+    {
+      "id": "appointment",
+      "en": "an appointment",
+      "fr": "un rendez-vous (médecin, administration…)",
+      "ipa": "/əˈpɔɪntmənt/",
+      "pos": "noun"
+    },
+    {
+      "id": "are-you-free",
+      "en": "Are you free on…?",
+      "fr": "Êtes-vous disponible le… ?",
+      "pos": "phrase",
+      "example": {
+        "en": "Are you free on Tuesday?",
+        "fr": "Êtes-vous disponible mardi ?"
+      }
+    },
+    {
+      "id": "what-time",
+      "en": "What time suits you?",
+      "fr": "Quelle heure vous convient ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "on-tuesday",
+      "en": "on Tuesday",
+      "fr": "mardi (ce mardi-là)",
+      "pos": "phrase"
+    },
+    {
+      "id": "on-the-14th",
+      "en": "on the 14th of March",
+      "fr": "le 14 mars",
+      "pos": "phrase",
+      "example": {
+        "en": "It's on the fourteenth of March.",
+        "fr": "C'est le 14 mars."
+      }
+    },
+    {
+      "id": "half-past-ten",
+      "en": "at half past ten",
+      "fr": "à 10 h 30",
+      "pos": "phrase",
+      "variant": "UK"
+    },
+    {
+      "id": "quarter-to-nine",
+      "en": "at quarter to nine",
+      "fr": "à 8 h 45",
+      "pos": "phrase"
+    },
+    {
+      "id": "in-the-morning",
+      "en": "in the morning",
+      "fr": "le matin",
+      "pos": "phrase"
+    },
+    {
+      "id": "let-me-confirm",
+      "en": "Let me confirm: …",
+      "fr": "Je confirme : …",
+      "pos": "phrase",
+      "example": {
+        "en": "Let me confirm: Tuesday the 14th at half past ten.",
+        "fr": "Je confirme : mardi 14 à 10 h 30."
+      }
+    },
+    {
+      "id": "could-you-spell",
+      "en": "Could you spell your name?",
+      "fr": "Pourriez-vous épeler votre nom ?",
+      "pos": "phrase"
+    },
+    {
+      "id": "see-you-then",
+      "en": "See you then.",
+      "fr": "À ce moment-là, alors. (À bientôt.)",
+      "pos": "phrase"
+    },
+    {
+      "id": "reschedule",
+      "en": "to reschedule",
+      "fr": "décaler, reporter (un rendez-vous)",
+      "ipa": "/ˌriːˈʃedjuːl/",
+      "pos": "verb",
+      "variant": "UK"
+    }
+  ],
+  "dialogue": {
+    "title": "Chez le dentiste",
+    "context": "Karim appelle le cabinet du docteur Hill pour un rendez-vous. La secrétaire propose une date et une heure, puis Karim reformule pour confirmer.",
+    "speakers": [
+      {
+        "id": "reception",
+        "name": "Receptionist",
+        "voice": "female"
+      },
+      {
+        "id": "karim",
+        "name": "Karim",
+        "voice": "male"
+      }
+    ],
+    "lines": [
+      {
+        "speaker": "reception",
+        "en": "Good morning, Dr Hill's dental surgery. How can I help you?",
+        "fr": "Bonjour, cabinet dentaire du docteur Hill. Que puis-je pour vous ?",
+        "note": "Au Royaume-Uni, « surgery » désigne aussi le cabinet d'un médecin ou d'un dentiste."
+      },
+      {
+        "speaker": "karim",
+        "en": "Hello. I'd like to make an appointment, please.",
+        "fr": "Bonjour. J'aimerais prendre rendez-vous, s'il vous plaît."
+      },
+      {
+        "speaker": "reception",
+        "en": "Of course. Are you free on Tuesday the 14th of March?",
+        "fr": "Bien sûr. Êtes-vous disponible le mardi 14 mars ?"
+      },
+      {
+        "speaker": "karim",
+        "en": "Yes, I am. In the morning, if possible.",
+        "fr": "Oui. Le matin, si possible."
+      },
+      {
+        "speaker": "reception",
+        "en": "We have half past ten. Does that suit you?",
+        "fr": "Nous avons 10 h 30. Cela vous convient-il ?"
+      },
+      {
+        "speaker": "karim",
+        "en": "Yes, that's perfect.",
+        "fr": "Oui, c'est parfait."
+      },
+      {
+        "speaker": "reception",
+        "en": "Could you spell your surname, please?",
+        "fr": "Pourriez-vous épeler votre nom de famille, s'il vous plaît ?"
+      },
+      {
+        "speaker": "karim",
+        "en": "Sure. It's Benali: B-E-N-A-L-I.",
+        "fr": "Bien sûr. C'est Benali : B-E-N-A-L-I."
+      },
+      {
+        "speaker": "karim",
+        "en": "Let me confirm: Tuesday the 14th of March at half past ten.",
+        "fr": "Je confirme : mardi 14 mars à 10 h 30.",
+        "note": "Reformuler la date et l'heure évite les malentendus."
+      },
+      {
+        "speaker": "reception",
+        "en": "That's right. See you then, Mr Benali.",
+        "fr": "C'est bien ça. À mardi, monsieur Benali."
+      }
+    ]
+  },
+  "grammar": {
+    "title": "Dire une date et une heure : on, at, in",
+    "explanation": "Trois petites prépositions suffisent :\n- **on** + un jour ou une date : *on Tuesday*, *on the 14th of March* ;\n- **at** + une heure : *at ten*, *at half past ten* ;\n- **in** + un moment de la journée ou un mois : *in the morning*, *in March*.\n\nLes dates se disent avec un **nombre ordinal** : *the fourteenth of March* (écrit *14th March* ou *March 14th*).\n\nPour l'heure, on peut dire *ten thirty* ou *half past ten* (10 h 30), *quarter past nine* (9 h 15), *quarter to nine* (8 h 45).\n\nPour **reformuler** : *Let me confirm: …* ou *So, that's …*, puis la date et l'heure.",
+    "examples": [
+      {
+        "en": "Are you free on Friday at nine?",
+        "fr": "Êtes-vous disponible vendredi à 9 h ?"
+      },
+      {
+        "en": "So, that's Monday the 3rd of June at quarter past two.",
+        "fr": "Donc, c'est lundi 3 juin à 14 h 15."
+      },
+      {
+        "en": "I prefer in the afternoon.",
+        "fr": "Je préfère l'après-midi."
+      }
+    ],
+    "pitfalls": [
+      "Pas de « the » devant un jour seul : « on Tuesday », et non « on the Tuesday ».",
+      "« Half past ten » = 10 h 30 (et non 9 h 30, comme l'allemand « halb zehn »).",
+      "« Appointment » pour un rendez-vous officiel ; « date » pour un rendez-vous amoureux !"
+    ]
+  },
+  "groups": [
+    {
+      "title": "Demander un rendez-vous",
+      "intro": "Une phrase polie pour commencer.",
+      "vocabulary": [
+        "make-appointment",
+        "appointment",
+        "are-you-free",
+        "what-time"
+      ],
+      "startsAt": "ecoute-proposition"
+    },
+    {
+      "title": "Les dates et les heures",
+      "intro": "on + jour, at + heure, in + moment de la journée.",
+      "vocabulary": [
+        "on-tuesday",
+        "on-the-14th",
+        "half-past-ten",
+        "quarter-to-nine",
+        "in-the-morning"
+      ],
+      "startsAt": "associer-heures"
+    },
+    {
+      "title": "Reformuler et confirmer",
+      "intro": "On répète la date et l'heure pour éviter toute erreur.",
+      "vocabulary": [
+        "let-me-confirm",
+        "could-you-spell",
+        "see-you-then",
+        "reschedule"
+      ],
+      "startsAt": "qcm-confirmer"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ecoute-proposition",
+      "type": "comprehension",
+      "mode": "listening",
+      "instruction": "Écoutez la secrétaire, puis répondez.",
+      "text": "We can see you on Thursday the 9th of May at quarter past two. Is that OK for you?",
+      "questions": [
+        {
+          "kind": "mcq",
+          "prompt": "Quel jour est proposé ?",
+          "choices": [
+            {
+              "text": "Jeudi 9 mai",
+              "correct": true
+            },
+            {
+              "text": "Mardi 9 mai",
+              "correct": false,
+              "feedback": "« Thursday » = jeudi ; « Tuesday » = mardi."
+            },
+            {
+              "text": "Jeudi 19 mai",
+              "correct": false,
+              "feedback": "« the 9th » = le 9."
+            }
+          ]
+        },
+        {
+          "kind": "mcq",
+          "prompt": "À quelle heure ?",
+          "choices": [
+            {
+              "text": "14 h 15",
+              "correct": true
+            },
+            {
+              "text": "14 h 45",
+              "correct": false,
+              "feedback": "14 h 45 = « quarter to three »."
+            },
+            {
+              "text": "2 h 30",
+              "correct": false,
+              "feedback": "« quarter past two » = deux heures et quart."
+            }
+          ]
+        }
+      ],
+      "explanation": "**Thursday** = jeudi ; **quarter past two** = deux heures et quart (14 h 15 l'après-midi).",
+      "skills": [
+        "listening"
+      ]
+    },
+    {
+      "id": "qcm-demander",
+      "type": "mcq",
+      "prompt": "Vous appelez pour prendre rendez-vous. Que dites-vous ?",
+      "choices": [
+        {
+          "text": "I'd like to make an appointment, please.",
+          "correct": true
+        },
+        {
+          "text": "I'd like to take a date, please.",
+          "correct": false,
+          "feedback": "« Date » = rendez-vous amoureux ; on dit « make an appointment »."
+        },
+        {
+          "text": "I want an appointment now.",
+          "correct": false,
+          "feedback": "Compréhensible, mais trop direct au téléphone."
+        }
+      ],
+      "explanation": "**I'd like to make an appointment** : poli et naturel.",
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "ordre-rendez-vous",
+      "type": "word_order",
+      "words": [
+        "I'd",
+        "like",
+        "to",
+        "make",
+        "an",
+        "appointment"
+      ],
+      "translation": "J'aimerais prendre rendez-vous.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "associer-heures",
+      "type": "matching",
+      "mode": "translation",
+      "pairs": [
+        {
+          "en": "half past ten",
+          "fr": "10 h 30"
+        },
+        {
+          "en": "quarter past two",
+          "fr": "14 h 15 (2 h 15)"
+        },
+        {
+          "en": "quarter to nine",
+          "fr": "8 h 45"
+        },
+        {
+          "en": "noon",
+          "fr": "midi"
+        }
+      ],
+      "skills": [
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "trous-prepositions",
+      "type": "gap_fill",
+      "instruction": "Complétez avec on, at ou in.",
+      "text": "Are you free ___ Monday? Yes, ___ the morning. Shall we say ___ nine?",
+      "translation": "Êtes-vous disponible lundi ? Oui, le matin. Disons 9 h ?",
+      "gaps": [
+        {
+          "answers": [
+            "on"
+          ],
+          "options": [
+            "on",
+            "at",
+            "in"
+          ]
+        },
+        {
+          "answers": [
+            "in"
+          ],
+          "options": [
+            "in",
+            "on",
+            "at"
+          ]
+        },
+        {
+          "answers": [
+            "at"
+          ],
+          "options": [
+            "at",
+            "on",
+            "in"
+          ]
+        }
+      ],
+      "explanation": "**on** + jour, **in** + moment de la journée, **at** + heure.",
+      "skills": [
+        "grammar"
+      ]
+    },
+    {
+      "id": "dictee-date",
+      "type": "dictation",
+      "text": "Are you free on Friday at nine?",
+      "answers": [
+        "Are you free on Friday at 9?"
+      ],
+      "skills": [
+        "listening",
+        "writing"
+      ]
+    },
+    {
+      "id": "repeter-dates",
+      "type": "shadowing",
+      "instruction": "Écoutez chaque date, répétez-la, puis évaluez-vous.",
+      "lines": [
+        {
+          "en": "On the fourteenth of March.",
+          "fr": "Le 14 mars.",
+          "focus": "« fourteenth » : accent sur « teenth », et « th » final la langue entre les dents."
+        },
+        {
+          "en": "At half past ten.",
+          "fr": "À 10 h 30.",
+          "focus": "« half » : le « l » ne se prononce pas, « haaf »."
+        },
+        {
+          "en": "On Tuesday the third of June.",
+          "fr": "Le mardi 3 juin.",
+          "focus": "« third » : « theurd », la langue entre les dents."
+        }
+      ],
+      "skills": [
+        "speaking",
+        "listening"
+      ]
+    },
+    {
+      "id": "qcm-confirmer",
+      "type": "mcq",
+      "prompt": "La secrétaire propose mardi 14 mars à 10 h 30. Comment reformuler pour confirmer ?",
+      "choices": [
+        {
+          "text": "Let me confirm: Tuesday the 14th of March at half past ten.",
+          "correct": true
+        },
+        {
+          "text": "Let me confirm: Thursday the 14th of March at half past ten.",
+          "correct": false,
+          "feedback": "« Thursday » = jeudi. Mardi = « Tuesday »."
+        },
+        {
+          "text": "Let me confirm: Tuesday the 14th of March at half past nine.",
+          "correct": false,
+          "feedback": "« half past nine » = 9 h 30."
+        }
+      ],
+      "explanation": "Reformuler, c'est répéter exactement le jour, la date et l'heure.",
+      "skills": [
+        "listening",
+        "vocabulary"
+      ]
+    },
+    {
+      "id": "prononcer-rendez-vous",
+      "type": "pronunciation",
+      "text": "I'd like to make an appointment, please.",
+      "translation": "J'aimerais prendre rendez-vous, s'il vous plaît.",
+      "passScore": 70,
+      "tips": [
+        "« appointment » : accent sur « point », « a-POÏNT-meunt ».",
+        "« I'd » se dit « aïd »."
+      ],
+      "skills": [
+        "speaking"
+      ]
+    },
+    {
+      "id": "jeu-de-role-rendez-vous",
+      "type": "roleplay",
+      "scenario": "Vous appelez un cabinet médical pour prendre rendez-vous.",
+      "userRole": "Vous (patient)",
+      "npcRole": "Receptionist",
+      "steps": [
+        {
+          "who": "npc",
+          "en": "Good morning, Dr Smith's surgery. How can I help you?",
+          "fr": "Bonjour, cabinet du docteur Smith. Que puis-je pour vous ?"
+        },
+        {
+          "who": "user",
+          "goal": "Dites que vous aimeriez prendre rendez-vous.",
+          "answers": [
+            "I'd like to make an appointment, please.",
+            "I would like (to make) an appointment (please).",
+            "Can I make an appointment (please)?"
+          ],
+          "keywords": [
+            "appointment"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Of course. Are you free on Tuesday at half past ten?",
+          "fr": "Bien sûr. Êtes-vous disponible mardi à 10 h 30 ?"
+        },
+        {
+          "who": "user",
+          "goal": "Acceptez le créneau.",
+          "answers": [
+            "Yes, that's perfect.",
+            "Yes, Tuesday at half past ten is fine.",
+            "Yes, that's fine (thank you).",
+            "Yes, I am."
+          ],
+          "keywords": [
+            "[yes|fine|perfect|great|ok|okay]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Could you spell your surname, please?",
+          "fr": "Pourriez-vous épeler votre nom de famille, s'il vous plaît ?"
+        },
+        {
+          "who": "user",
+          "goal": "Donnez un nom de famille (inventé si vous voulez) et épelez-le.",
+          "answers": [
+            "It's Martin: M-A-R-T-I-N.",
+            "My [name|surname] is Martin, M-A-R-T-I-N."
+          ],
+          "keywords": [
+            "[name|it is|its]"
+          ]
+        },
+        {
+          "who": "npc",
+          "en": "Thank you. So that's Tuesday the 14th at half past ten.",
+          "fr": "Merci. Donc c'est mardi 14 à 10 h 30."
+        },
+        {
+          "who": "user",
+          "goal": "Reformulez pour confirmer (jour et heure), puis remerciez.",
+          "answers": [
+            "Tuesday the 14th at half past ten. Thank you!",
+            "Let me confirm: Tuesday the 14th at 10:30. Thank you.",
+            "So Tuesday at half past ten. Thanks!"
+          ],
+          "keywords": [
+            "tuesday",
+            "[half past ten|10:30|ten thirty]"
+          ]
+        }
+      ],
+      "skills": [
+        "speaking"
+      ]
+    }
+  ],
+  "checkpoint": {
+    "summary": [
+      "« I'd like to make an appointment, please. »",
+      "on + jour ou date ; at + heure ; in + moment de la journée.",
+      "Reformuler : « Let me confirm: Tuesday the 14th of March at half past ten. »"
+    ],
+    "passScore": 70,
+    "exercises": [
+      {
+        "id": "bilan-ecoute-heure",
+        "type": "comprehension",
+        "mode": "listening",
+        "text": "Your appointment is on Monday at quarter to nine.",
+        "questions": [
+          {
+            "kind": "mcq",
+            "prompt": "Quand est le rendez-vous ?",
+            "choices": [
+              {
+                "text": "Lundi à 8 h 45",
+                "correct": true
+              },
+              {
+                "text": "Lundi à 9 h 15",
+                "correct": false
+              },
+              {
+                "text": "Dimanche à 8 h 45",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bilan-trous-dates",
+        "type": "gap_fill",
+        "text": "See you ___ Friday ___ half past two.",
+        "gaps": [
+          {
+            "answers": [
+              "on"
+            ]
+          },
+          {
+            "answers": [
+              "at"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bilan-traduire-confirmer",
+        "type": "translation",
+        "direction": "fr-en",
+        "source": "Donc, c'est mardi 14 mars à 10 h 30.",
+        "answers": [
+          "So, it's Tuesday the 14th of March at half past ten.",
+          "So [it's|that's] Tuesday [the 14th of March|March 14th|March the 14th|the fourteenth of March|14th March] at [10:30|half past ten|ten thirty].",
+          "So [it's|that's] on Tuesday [the 14th of March|March 14th|March the 14th|the fourteenth of March|14th March] at [10:30|half past ten|ten thirty]."
+        ]
+      }
+    ]
+  }
+}

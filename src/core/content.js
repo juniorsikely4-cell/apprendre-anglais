@@ -48,3 +48,33 @@ export async function loadLesson(id) {
 export function assetUrl(path) {
   return `${import.meta.env.BASE_URL}${path}`;
 }
+
+/** Ordre des niveaux CECRL, du plus facile au plus difficile. */
+export const CEFR_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'];
+
+/** Niveaux réellement enseignés par un module (d'après ses leçons publiées). */
+export function taughtLevels(moduleId) {
+  const levels = new Set(getLessonsOfModule(moduleId).map((l) => l.level));
+  return CEFR_LEVELS.filter((l) => levels.has(l));
+}
+
+/**
+ * Chiffres du catalogue, calculés depuis l'index du contenu (jamais écrits
+ * à la main) : nombre de leçons, niveaux enseignés, modules disponibles ou
+ * en préparation.
+ */
+export function catalogStats() {
+  const levels = new Set(index.lessons.map((l) => l.level));
+  const available = index.modules.filter((m) => getLessonsOfModule(m.id).length > 0);
+  return {
+    lessonCount: index.lessons.length,
+    levels: CEFR_LEVELS.filter((l) => levels.has(l)),
+    available,
+    planned: index.modules.filter((m) => !available.includes(m)),
+  };
+}
+
+/** Contenu tel qu'attendu par core/next-action.js. */
+export function contentForNextAction() {
+  return { modules: index.modules, lessonsOfModule: getLessonsOfModule, lessonSummary: getLessonSummary };
+}

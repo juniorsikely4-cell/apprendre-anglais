@@ -4,8 +4,9 @@
 import { EXPORT_REMINDER_DAYS } from '../config.js';
 import { daysBetween, localDateKey } from '../core/dates.js';
 import { h, icon } from '../core/dom.js';
-import { getLessonSummary, getLessonsOfModule, getModules } from '../core/content.js';
-import { hasProgress, suggestedLesson, totalCompleted, xpToday } from '../core/progress.js';
+import { contentForNextAction } from '../core/content.js';
+import { nextAction } from '../core/next-action.js';
+import { hasProgress, totalCompleted, xpToday } from '../core/progress.js';
 import { progressBar } from '../components/progress-bar.js';
 import { showToast } from '../components/toast.js';
 import { formatNumber, t } from '../i18n/i18n.js';
@@ -52,10 +53,29 @@ export default {
     const level = levelInfo(state.stats.xp, RULES.levels);
     const chestStatus = dailyChestStatus(state);
 
-    // Reprise : la dernière leçon ouverte si elle n'est pas terminée, sinon la suivante conseillée.
-    const last = state.progress.lastLessonId ? getLessonSummary(state.progress.lastLessonId) : null;
-    const lastIsOpen = last && state.progress.lessons[last.id]?.status !== 'completed';
-    const next = lastIsOpen ? last : suggestedLesson(state, getModules(), getLessonsOfModule);
+    // Prochaine action d'apprentissage : affichée EN PREMIER, avant les compteurs.
+    const action = nextAction(state, contentForNextAction());
+    const session = action.session;
+    let detail = null;
+    if (session) {
+      detail = session.phase === 'checkpoint'
+        ? t('lesson.resumeCheckpoint', { current: session.results.checkpoint.length + 1, total: action.lesson.checkpointCount })
+        : session.phase === 'retry'
+          ? t('exercise.resumeRetry')
+          : t('lesson.resumeMain', { current: Math.min(session.results.lesson.length + 1, action.lesson.mainCount), total: action.lesson.mainCount });
+    }
+    const titleKey = { resume: 'dashboard.continueTitle', next: 'dashboard.nextTitle', start: 'dashboard.suggestedTitle', done: 'dashboard.doneTitle' }[action.kind];
+    const nextCard = h('section', { class: 'card continue', 'aria-labelledby': 'next-title' },
+      h('h2', { id: 'next-title' }, t(titleKey)),
+      action.kind === 'start' ? h('p', {}, t('dashboard.suggestedText')) : null,
+      detail ? h('p', { class: 'tag tag--started' }, icon('icons/ui/clock.svg'), detail) : null,
+      h('a', { class: 'btn btn--primary btn--large', href: href(action.path) },
+        action.lesson ? t({ next: 'dashboard.nextLesson', start: 'dashboard.startLesson' }[action.kind] ?? 'dashboard.continueLesson', { title: action.lesson.title }) : t('dashboard.openMap'),
+        icon('icons/ui/arrow-right.svg')),
+      action.kind === 'start'
+        ? h('p', {}, h('a', { href: href('/test-de-niveau') }, t('home.placement')))
+        : null,
+    );
 
     const exportReminder = needsExportReminder(state)
       ? h('section', { class: 'card card--warning' },
@@ -77,6 +97,8 @@ export default {
         avatarView(state.profile.avatar, { size: 56 }),
         h('h1', {}, pseudo ? t('dashboard.greetingNamed', { name: pseudo }) : t('dashboard.greeting')),
       ),
+
+      nextCard,
 
       h('section', { class: 'card goal', 'aria-labelledby': 'goal-title' },
         h('h2', { id: 'goal-title' }, icon('icons/ui/target.svg'), t('dashboard.dailyGoal')),
@@ -107,15 +129,6 @@ export default {
           ' ', freeJokerAvailable(state.streak, localDateKey()) ? t('dashboard.jokerFree') : t('dashboard.jokerUsed'),
           (state.streak.extraJokers ?? 0) ? ` ${t('dashboard.jokerBought', { count: state.streak.extraJokers })}` : ''),
       ),
-
-      next
-        ? h('section', { class: 'card continue' },
-          h('h2', {}, lastIsOpen ? t('dashboard.continueTitle') : t('dashboard.suggestedTitle')),
-          lastIsOpen ? null : h('p', {}, t('dashboard.suggestedText')),
-          h('a', { class: 'btn btn--primary', href: href(`/lecon/${next.id}`) },
-            t('dashboard.continueLesson', { title: next.title }), icon('icons/ui/arrow-right.svg')),
-        )
-        : null,
 
       exportReminder,
 

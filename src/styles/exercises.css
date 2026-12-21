@@ -705,3 +705,89 @@ input.gap-input {
 .roleplay__mic:empty {
   display: none;
 }
+
+/* ---------- Boutons d'action jamais cachés ----------
+   Sur téléphone, la barre de navigation fixe (et parfois le clavier) couvre
+   le bas de l'écran : quand le site fait défiler jusqu'aux boutons, il
+   garde cette marge pour qu'ils restent visibles et touchables. */
+.exercise__actions,
+.exercise__actions .btn,
+.interlude .btn {
+  scroll-margin-bottom: calc(var(--bottom-nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+}
+
+/* ---------- Avancement : exercices et mini-bilan séparés ---------- */
+.phase-overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-2);
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+}
+
+.phase-overview__item {
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-muted);
+}
+
+/* Partie en cours : contour épais et texte normal (pas la couleur seule). */
+.phase-overview__item.is-current {
+  border: 2px solid var(--module-color, var(--primary));
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* ---------- Découverte d'un groupe d'expressions ---------- */
+.group-intro {
+  text-align: left;
+}
+
+.group-intro__step {
+  margin-bottom: var(--space-1);
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.group-intro__list {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+
+.group-intro__item {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--module-color, var(--primary));
+  border-radius: var(--radius-small);
+}
+
+.group-intro__en {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.group-intro__fr {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+/* ---------- Résultats : parties et prochaine étape ---------- */
+.results__parts {
+  margin: var(--space-2) 0;
+  padding-left: var(--space-5);
+}
+
+.next-step {
+  border: 2px solid var(--module-color, var(--primary));
+}

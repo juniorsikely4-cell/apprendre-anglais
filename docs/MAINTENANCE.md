@@ -42,6 +42,26 @@ Pour reproduire en local : `npm run test:e2e` (la première fois :
 `npx playwright install chromium`). Pour un seul test :
 `npx playwright test -g "mot du titre du test"`.
 
+## Tests sur WebKit (Safari d'iPhone)
+
+La CI joue les tests marqués `@essentiel` sur WebKit, en émulation d'iPhone
+(projet `iphone-webkit` de `playwright.config.js`). En local :
+`npx playwright install webkit`, puis `WEBKIT=1 npm run test:e2e`.
+
+Cette émulation n'est pas un vrai iPhone : pas de vraie synthèse vocale, pas
+de micro, pas de clavier virtuel. Avant une version importante, vérifiez à la
+main sur un iPhone réel : une leçon complète, le micro (accepté puis refusé),
+l'installation sur l'écran d'accueil et le hors-ligne.
+
+## Mesurer les performances
+
+Mesurez toujours la version construite (`npm run build`), avec un profil
+mobile, une première visite sans cache, puis une visite de retour. Séparez
+l'écran initial du téléchargement du service worker (précache) : ce dernier
+se fait en arrière-plan. Les gros postes connus : la police OpenDyslexic
+(≈ 230 Ko, mise en cache seulement si le réglage est activé) et la
+bibliothèque Supabase (chargée seulement pour les comptes).
+
 ## Mettre à jour les outils (une fois par trimestre environ)
 
 ```bash

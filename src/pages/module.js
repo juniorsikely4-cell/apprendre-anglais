@@ -2,13 +2,14 @@
  * Page d'un module : description, puzzle et liste des leçons.
  */
 import { h, icon } from '../core/dom.js';
-import { assetUrl, getLessonsOfModule, getModule } from '../core/content.js';
+import { getLessonsOfModule, getModule } from '../core/content.js';
 import { countCompleted, lessonStatus } from '../core/progress.js';
 import { progressBar } from '../components/progress-bar.js';
 import { t } from '../i18n/i18n.js';
 import { href } from '../router.js';
 import { store } from '../storage/index.js';
-import { moduleBadge } from './map.js';
+import { levelTags, moduleBadge } from './map.js';
+import { puzzleView } from '../components/rewards-ui.js';
 import notFound from './not-found.js';
 
 /** Statut d'une leçon : icône ET texte (jamais la couleur seule). */
@@ -38,7 +39,8 @@ export default {
       ),
       h('p', { class: 'lead' }, module.description),
       h('p', { class: 'tags' },
-        h('span', { class: 'tag' }, t('map.levels', { levels: module.levels.join(' · ') })),
+        lessons.length ? h('span', { class: 'tag tag--available' }, t('map.available', { count: lessons.length })) : h('span', { class: 'tag tag--planned' }, t('map.noLessons')),
+        levelTags(module),
         module.transversal ? h('span', { class: 'tag tag--info' }, t('map.transversal')) : null,
       ),
       required.length ? h('p', { class: 'muted' }, t('map.recommended', { modules: required.join(', ') })) : null,
@@ -64,10 +66,12 @@ export default {
         ]
         : h('p', { class: 'card muted' }, t('map.noLessons')),
 
-      h('section', { class: 'card puzzle-preview' },
-        h('h2', {}, t('map.puzzleTitle')),
-        h('p', {}, t('map.puzzleText')),
-        h('img', { src: assetUrl(module.puzzle.image), alt: module.puzzle.alt, width: 600, height: 400, loading: 'lazy' }),
+      // Le puzzle du module, avec les pièces déjà gagnées, et un accès direct au coffre.
+      h('section', { class: 'card puzzle-preview', 'aria-labelledby': 'puzzle-title' },
+        h('h2', { id: 'puzzle-title' }, t('map.puzzleTitle')),
+        h('p', {}, lessons.length ? t('map.puzzleText') : t('map.puzzlePlanned')),
+        lessons.length ? puzzleView(state, module) : null,
+        h('p', {}, h('a', { class: 'btn btn--secondary', href: href('/coffre') }, icon('icons/ui/chest.svg'), t('map.puzzleChest'))),
       ),
     );
   },
