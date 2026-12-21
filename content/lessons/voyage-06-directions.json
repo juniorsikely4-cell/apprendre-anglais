@@ -93,7 +93,7 @@
       "type": "gap_fill",
       "text": "The café is ___ to the cinema. The hotel is ___ the bank and the museum.",
       "gaps": [
-        { "answers": ["next"], "options": ["next", "near", "opposite"] },
+        { "answers": ["next"], "options": ["next", "between", "opposite"] },
         { "answers": ["between"], "options": ["between", "opposite", "next"] }
       ],
       "skills": ["grammar"]
@@ -124,7 +124,12 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Prenez la première rue à droite, puis allez tout droit.",
-      "answers": ["Take the first street on the right, then go straight on.", "Take the first [street|road|turning] on the right, then go straight [on|ahead]."],
+      "answers": [
+        "Take the first street on the right, then go straight on.",
+        "Take the first [street|road|turning] on the right, then go straight [on|ahead].",
+        "Take the first right, then go straight [on|ahead].",
+        "Take the first right and go straight [on|ahead]."
+      ],
       "skills": ["translation"]
     },
     {
@@ -144,7 +149,7 @@
       "npcRole": "Tourist",
       "steps": [
         { "who": "npc", "en": "Excuse me, how do I get to the station?", "fr": "Excusez-moi, comment est-ce que je vais à la gare ?" },
-        { "who": "user", "goal": "Dites-lui d'aller tout droit, puis de tourner à gauche aux feux.", "answers": ["Go straight on, then turn left at the traffic lights.", "Go straight ahead and turn left at the lights."], "keywords": ["straight", "left", "lights"] },
+        { "who": "user", "goal": "Dites-lui d'aller tout droit, puis de tourner à gauche aux feux.", "answers": ["Go straight on, then turn left at the traffic lights.", "Go straight ahead and turn left at the lights."], "keywords": ["straight", "left", "[lights|light]"] },
         { "who": "npc", "en": "Is it far?", "fr": "C'est loin ?" },
         { "who": "user", "goal": "Non, environ cinq minutes à pied.", "answers": ["No, it's about five minutes on foot.", "No, about five minutes (on foot).", "No, it takes five minutes."], "keywords": ["[five|5] minutes"] }
       ],
@@ -175,7 +180,7 @@
         "type": "gap_fill",
         "text": "___ left at the roundabout. The bank is ___ the post office.",
         "gaps": [
-          { "answers": ["Turn"], "options": ["Turn", "Go", "Take"] },
+          { "answers": ["Turn"], "options": ["Turn", "Cross", "Take"] },
           { "answers": ["opposite", "next to"], "options": ["opposite", "in face", "between"] }
         ]
       },

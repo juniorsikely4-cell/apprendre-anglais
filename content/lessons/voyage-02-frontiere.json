@@ -60,7 +60,7 @@
     "pitfalls": [
       "« Je reste deux semaines » = « I'm staying for two weeks » (avec « for »), pas « since ».",
       "N'oubliez pas le verbe « be » : « I'm staying », pas « I staying ».",
-      "« visiter un ami » = « to visit a friend » ; « visiter un musée » = « to visit a museum » aussi, mais « visiter une maison à vendre » = « to view a house »."
+      "« Rendre visite à un ami » et « visiter un musée » se disent tous les deux avec « visit » : « to visit a friend », « to visit a museum ». Pas de « to » après « visit »."
     ]
   },
   "exercises": [
@@ -141,7 +141,20 @@
       "npcRole": "Border officer",
       "steps": [
         { "who": "npc", "en": "What's the purpose of your trip?", "fr": "Quel est le but de votre voyage ?" },
-        { "who": "user", "goal": "Dites que c'est un voyage d'affaires.", "answers": ["It's a business trip.", "Business.", "I'm here on business."], "keywords": ["business"] },
+        {
+          "who": "user",
+          "goal": "Dites que c'est un voyage d'affaires.",
+          "answers": [
+            "It's a business trip.",
+            "Business.",
+            "I'm here on business.",
+            "I'm here for work.",
+            "It's for work."
+          ],
+          "keywords": [
+            "[business|work]"
+          ]
+        },
         { "who": "npc", "en": "How long are you staying?", "fr": "Combien de temps restez-vous ?" },
         { "who": "user", "goal": "Cinq jours.", "answers": ["For five days.", "Five days.", "I'm staying for five days."], "keywords": ["[five|5] days"] },
         { "who": "npc", "en": "And where are you staying?", "fr": "Et où logez-vous ?" },

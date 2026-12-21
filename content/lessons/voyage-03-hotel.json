@@ -117,7 +117,7 @@
   },
   "grammar": {
     "title": "Demander poliment : « Could you… ? », « Could I… ? » et « I'd like… »",
-    "explanation": "Pour demander un service en anglais, on évite l'impératif seul (« Give me the password » paraît très sec). On utilise :\n- **Could you + verbe ?** pour demander à quelqu'un de faire quelque chose : *Could you call a taxi?*\n- **Could I + verbe ?** pour demander une permission : *Could I leave my luggage here?*\n- **I'd like + nom** ou **I'd like to + verbe** pour dire ce que l'on veut : *I'd like a quiet room.* / *I'd like to check out.*\n\n**I'd** est la contraction de **I would**. Le verbe après *could* reste à l'infinitif sans *to* : on dit *Could you help me?* et jamais ~~Could you to help me?~~\n\nAjouter **please** à la fin rend la demande encore plus polie.",
+    "explanation": "Pour demander un service en anglais, on évite l'impératif seul (« Give me the password » paraît très sec). On utilise :\n- **Could you + verbe ?** pour demander à quelqu'un de faire quelque chose : *Could you call a taxi?*\n- **Could I + verbe ?** pour demander une permission : *Could I leave my luggage here?*\n- **I'd like + nom** ou **I'd like to + verbe** pour dire ce que l'on veut : *I'd like a quiet room.* / *I'd like to check out.*\n\n**I'd** est la contraction de **I would**. Le verbe après *could* reste à l'infinitif sans *to* : on dit *Could you help me?* et jamais ~~Could you to help me?~~\n\nAjouter **please** à la fin rend la demande encore plus polie.\n\n**Can, could, may, would** sont des **modaux**. Ils suivent tous les mêmes règles :\n- pas de **-s** avec *he, she, it* : *She can help you.*\n- pas de **do** à la question : *Can you help me?*\n- le verbe qui suit n'a pas de **to** : *Could I pay now?*\n\nPour demander, du plus simple au plus poli : **Can I…?**, **Could I…?**, **May I…?**",
     "examples": [
       { "en": "Could you call a taxi for me, please?", "fr": "Pourriez-vous m'appeler un taxi, s'il vous plaît ?" },
       { "en": "Could I have an extra pillow?", "fr": "Pourrais-je avoir un oreiller supplémentaire ?" },
@@ -127,8 +127,7 @@
       "« Je voudrais » se traduit par « I'd like », pas par « I want » (trop direct).",
       "Pas de « to » après « could » : « Could you open… ? » et non « Could you to open… ? ».",
       "« I'd like » + verbe demande « to » : « I'd like to book », mais « I'd like a room »."
-    ],
-    "seeAlso": ["grammaire-08-modaux"]
+    ]
   },
   "exercises": [
     {
@@ -178,7 +177,8 @@
       "source": "Breakfast is included.",
       "answers": [
         "Le petit-déjeuner est [compris|inclus].",
-        "Le petit déjeuner est [compris|inclus]."
+        "Le petit déjeuner est [compris|inclus].",
+        "Le [petit-déjeuner|petit déjeuner] est [compris|inclus] dans le prix."
       ],
       "tolerance": "lenient",
       "skills": ["translation"]
@@ -268,9 +268,10 @@
           "goal": "Donnez votre numéro de chambre (512) et dites que la climatisation ne marche pas.",
           "answers": [
             "Hello, this is room 512. The air conditioning doesn't work.",
-            "Hi, I'm in room 512 and the air conditioning isn't working."
+            "Hi, I'm in room 512 and the air conditioning isn't working.",
+            "Hello, it's room 512. The air conditioning is broken."
           ],
-          "keywords": ["[512|five one two|five twelve]", "[air conditioning|AC|air con]", "[doesn't|does not|isn't|is not]"]
+          "keywords": ["[512|five one two|five twelve]", "[air conditioning|AC|air con]", "[doesn't|does not|isn't|is not|broken|problem|not working]"]
         },
         { "who": "npc", "en": "I'm sorry about that. I'll send someone up right away.", "fr": "J'en suis désolé. J'envoie quelqu'un tout de suite." },
         {

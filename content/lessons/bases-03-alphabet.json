@@ -122,7 +122,12 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Pouvez-vous épeler votre nom de famille, s'il vous plaît ?",
-      "answers": ["Can you spell your surname, please?", "Could you spell your [surname|last name|family name](, please)?", "Can you spell your [last name|family name](, please)?"],
+      "answers": [
+        "Can you spell your surname, please?",
+        "Could you spell your [surname|last name|family name](, please)?",
+        "Can you spell your [last name|family name](, please)?",
+        "[Can|Could] you please spell your [surname|last name|family name]?"
+      ],
       "skills": ["translation"]
     },
     {

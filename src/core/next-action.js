@@ -11,7 +11,7 @@
  *      été passé).
  * Fonctions pures (on leur donne l'état et le contenu) : faciles à tester.
  */
-import { recommendedLesson } from './placement.js';
+import { isPlacementConfirmed, recommendedLesson } from './placement.js';
 import { lessonStatus, suggestedLesson, totalCompleted } from './progress.js';
 
 /** Leçon suivante non terminée du même module, sinon la prochaine leçon conseillée ailleurs. */
@@ -38,8 +38,12 @@ export function isSessionStarted(session) {
  *   session: object|null, score?: number, justCompleted?: boolean, level?: string }}
  */
 export function nextAction(state, content) {
-  const session = state.progress.session;
-  if (isSessionStarted(session)) {
+  // Rien en cours ? On propose la dernière leçon entamée, mise de côté.
+  const active = state.progress.session;
+  const parked = Object.values(state.progress.parked ?? {}).filter((s) => isSessionStarted(s) && content.lessonSummary(s.lessonId))
+    .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
+  const session = isSessionStarted(active) ? active : parked[0];
+  if (session) {
     const lesson = content.lessonSummary(session.lessonId);
     if (lesson) {
       const path = session.mode === 'checkpoint' ? `/lecon/${lesson.id}/bilan` : `/lecon/${lesson.id}/exercices`;
@@ -59,7 +63,8 @@ export function nextAction(state, content) {
     const next = nextLessonAfter(state, last.id, content);
     if (next) return { kind: 'next', lesson: next, path: `/lecon/${next.id}`, session: null, justCompleted: true };
   } else {
-    const level = state.progress.placement?.level;
+    const { placement } = state.progress;
+    const level = isPlacementConfirmed(placement) ? placement.level : undefined;
     const first = level ? recommendedLesson(state, level, content) : suggestedLesson(state, content.modules, content.lessonsOfModule);
     if (first) return { kind: beginner ? 'start' : 'next', lesson: first, path: `/lecon/${first.id}`, session: null, level };
   }

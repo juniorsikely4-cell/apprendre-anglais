@@ -112,7 +112,12 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Mon frère et sa femme ont trois enfants.",
-      "answers": ["My brother and his wife have three children.", "My brother and his wife have got three children.", "My brother and his wife have three kids."],
+      "answers": [
+        "My brother and his wife have three children.",
+        "My brother and his wife have got three children.",
+        "My brother and his wife have three kids.",
+        "My brother and his wife have got three kids."
+      ],
       "explanation": "« sa femme » : la femme de mon frère → **his** wife.",
       "skills": ["translation", "grammar"]
     },

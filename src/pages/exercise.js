@@ -19,10 +19,10 @@ import { emit, on } from '../core/events.js';
 import { contentForNextAction, getModule, loadLesson } from '../core/content.js';
 import { markLessonStarted, recordLessonResult } from '../core/learning.js';
 import {
-  addSessionRewards, clearSession, computeSummary, findSession, recordAnswer, setPhase, startSession,
+  activateSession, addSessionRewards, clearSession, computeSummary, findSession, recordAnswer, setPhase, startSession,
 } from '../core/lesson-session.js';
 import { nextLessonAfter } from '../core/next-action.js';
-import { audioButton } from '../components/audio-button.js';
+import { audioButton, reportAudioFailure } from '../components/audio-button.js';
 import { confirmDialog } from '../components/dialog.js';
 import { interlude, playExercise } from '../exercises/engine.js';
 import { t } from '../i18n/i18n.js';
@@ -64,7 +64,7 @@ async function groupIntro(container, lesson, group, { number, count }) {
   const listenAll = isTtsSupported() && words.length > 1
     ? h('button', {
       class: 'btn btn--secondary', type: 'button',
-      onclick: () => speakSequence(words.map((word) => ({ text: spoken(word), lang: lesson.accent }))),
+      onclick: () => speakSequence(words.map((word) => ({ text: spoken(word), lang: lesson.accent })), { onFail: reportAudioFailure }),
     }, icon('icons/ui/volume.svg'), t('exercise.groupListenAll'))
     : null;
   container.replaceChildren(h('section', { class: 'card interlude group-intro' },
@@ -249,6 +249,8 @@ export default {
       if (!session) {
         markLessonStarted(lesson.id);
         session = startSession(lesson, mode);
+      } else {
+        activateSession(lesson, mode);
       }
 
       // Gains de la séance : additionnés et enregistrés pour le résumé final.

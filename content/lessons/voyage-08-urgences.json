@@ -96,7 +96,10 @@
         { "answers": ["hurt"], "options": ["hurt", "hurts"] },
         { "answers": ["throat"] }
       ],
-      "skills": ["grammar"]
+      "skills": [
+        "grammar"
+      ],
+      "translation": "J'ai mal au dos. J'ai mal aux pieds. J'ai mal à la gorge."
     },
     {
       "id": "ecoute-appel",
@@ -152,7 +155,7 @@
       "steps": [
         { "who": "npc", "en": "Hi, can I help you?", "fr": "Bonjour, je peux vous aider ?" },
         { "who": "user", "goal": "Dites que vous avez mal au ventre.", "answers": ["Yes, I've got a stomach ache.", "I have a stomach ache.", "My stomach hurts."], "keywords": ["[stomach|tummy|belly]"] },
-        { "who": "npc", "en": "Since when?", "fr": "Depuis quand ?" },
+        { "who": "npc", "en": "How long have you had it?", "fr": "Depuis combien de temps ?" },
         { "who": "user", "goal": "Depuis ce matin.", "answers": ["Since this morning.", "Since this morning, I think."], "keywords": ["since this morning"] },
         { "who": "npc", "en": "Are you allergic to any medicine?", "fr": "Êtes-vous allergique à un médicament ?" },
         { "who": "user", "goal": "Non, vous n'êtes allergique à rien.", "answers": ["No, I'm not.", "No, I'm not allergic to anything."], "keywords": ["no"] }
@@ -185,7 +188,7 @@
         "text": "I've ___ my wallet. I ___ to call my bank.",
         "gaps": [
           { "answers": ["lost"], "options": ["lost", "losed", "lose"] },
-          { "answers": ["need"], "options": ["need", "must", "have"] }
+          { "answers": ["need"], "options": ["need", "must", "can"] }
         ]
       },
       {
@@ -193,7 +196,12 @@
         "type": "translation",
         "direction": "fr-en",
         "source": "Où est la pharmacie la plus proche ?",
-        "answers": ["Where is the nearest pharmacy?", "Where's the nearest [pharmacy|chemist's|chemist|drugstore]?", "Where is the nearest [chemist's|chemist|drugstore]?"]
+        "answers": [
+          "Where is the nearest pharmacy?",
+          "Where's the nearest [pharmacy|chemist's|chemist|drugstore]?",
+          "Where is the nearest [chemist's|chemist|drugstore]?",
+          "[Where is|Where's] the closest [pharmacy|chemist's|chemist|drugstore]?"
+        ]
       }
     ]
   }

@@ -81,6 +81,21 @@ describe('fusion entre deux appareils', () => {
   });
 });
 
+describe('position dans les leçons, d\'un appareil à l\'autre', () => {
+  it('retrouvée sur un appareil vierge, sans remplacer une leçon en cours', () => {
+    const local = createDefaultState();
+    const remote = createDefaultState();
+    remote.progress.session = { lessonId: 'a', phase: 'lesson', results: { lesson: [], retry: [], checkpoint: [] }, updatedAt: '2026-12-02' };
+    remote.progress.parked = { b: { lessonId: 'b', updatedAt: '2026-12-01' }, c: { lessonId: 'c', updatedAt: '2026-12-01' } };
+    remote.progress.lessons.c = { status: 'completed', completedAt: '2026-12-03' };
+    const merged = mergeStates(local, remote);
+    expect(merged.progress.session.lessonId).toBe('a');
+    expect(Object.keys(merged.progress.parked)).toEqual(['b']);
+    local.progress.session = { ...remote.progress.session, lessonId: 'z' };
+    expect(mergeStates(local, remote).progress.session.lessonId).toBe('z');
+  });
+});
+
 describe('affichage d\'une erreur', () => {
   it('explique le choix « Good night »', () => {
     const lesson = read('lessons/bases-01-salutations.json');
@@ -102,5 +117,30 @@ describe('ticket de support', () => {
   it('accepte une rédaction libre et repère ce qui manque', () => {
     expect(found("Nadia from sales is unable to connect her computer to the wifi since 8.30. She reconnected but it's still not working. A technician will call her.")).toBe(6);
     expect(found('Nadia has a laptop')).toBe(2);
+  });
+});
+
+describe('activités avancées : réponses correctes dites autrement', () => {
+  const points = (name, text) => matchKeyPoints(text, read(`activities/${name}.json`).exercises.find((e) => e.type === 'writing').keyPoints).filter((p) => p.found).length;
+
+  it.each([
+    'I can see why the numbers worry you, though I doubt they tell the whole story. Perhaps we might compare similar tickets first, so we avoid an unfair conclusion.',
+    "Granted, fewer tickets are closed remotely. Even so, complexity matters. It would be worth tracking resolution time for a quarter to see whether the gap is real.",
+    "You make a good argument, Helen. At the same time, I'm not convinced the comparison is fair. Let's look at case difficulty before deciding, otherwise we may lose good people.",
+  ])('C1 : %s', (text) => expect(points('activite-c1-desaccord', text)).toBeGreaterThanOrEqual(3));
+
+  it.each([
+    'Please accept our apologies. A replacement will be dispatched by courier and should reach you within 48 hours. You will hear from us as soon as it leaves.',
+    "I'm really sorry about this. We can ship a new laptop today with next day delivery, and I'll keep you updated.",
+  ])('B2 : %s', (text) => expect(points('activite-b2-reclamation', text)).toBeGreaterThanOrEqual(3));
+
+  it.each([
+    "Cheers Karim, Friday suits me. You'll have the slides tonight.",
+    "That's kind of you. Friday before noon is perfect. I'll get them to you first thing in the morning.",
+  ])('B1 : %s', (text) => expect(points('activite-b1-reunion', text)).toBeGreaterThanOrEqual(3));
+
+  it('un texte hors sujet ne valide presque rien', () => {
+    expect(points('activite-c1-desaccord', 'I like coffee and I live in Paris.')).toBe(0);
+    expect(points('activite-b2-reclamation', 'I like coffee and I live in Paris.')).toBe(0);
   });
 });

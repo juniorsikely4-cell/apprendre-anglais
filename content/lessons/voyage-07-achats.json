@@ -61,7 +61,7 @@
     "pitfalls": [
       "« un pantalon » = « (a pair of) trousers », toujours au pluriel.",
       "« Ça me va » = « It fits » (taille) ou « It suits me » (style).",
-      "« trop » = « too » devant un adjectif ; « too much » devant un nom : « too much money »."
+      "« trop » = « too » devant un adjectif ; devant un nom, « too much money » (indénombrable) ou « too many bags » (pluriel)."
     ]
   },
   "exercises": [
@@ -105,10 +105,18 @@
     {
       "id": "ordre-essayer",
       "type": "word_order",
-      "words": ["Can", "I", "try", "it", "on"],
-      "alternatives": [["Can", "I", "try", "on", "it"]],
+      "words": [
+        "Can",
+        "I",
+        "try",
+        "it",
+        "on"
+      ],
       "translation": "Je peux l'essayer ?",
-      "skills": ["grammar"]
+      "skills": [
+        "grammar"
+      ],
+      "explanation": "Avec un pronom (*it*, *them*), le mot se place au milieu : **try it on**, jamais *try on it*. Avec un nom, les deux ordres vont : *try the dress on* ou *try on the dress*."
     },
     {
       "id": "lecture-retour",
@@ -129,7 +137,15 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Vous l'avez dans une taille plus grande ?",
-      "answers": ["Have you got this in a bigger size?", "Do you have this in a bigger size?", "Have you got it in a [bigger|larger] size?", "Do you have it in a [bigger|larger] size?", "Do you have this in a larger size?", "Have you got this in a larger size?"],
+      "answers": [
+        "Have you got this in a bigger size?",
+        "Do you have this in a bigger size?",
+        "Have you got it in a [bigger|larger] size?",
+        "Do you have it in a [bigger|larger] size?",
+        "Do you have this in a larger size?",
+        "Have you got this in a larger size?",
+        "[Have you got|Do you have] a [bigger|larger] size?"
+      ],
       "skills": ["translation"]
     },
     {
@@ -160,7 +176,7 @@
   "checkpoint": {
     "summary": [
       "this / that (singulier) ; these / those (pluriel) ; this, these = près.",
-      "trousers, jeans, shoes : toujours au pluriel.",
+      "trousers, jeans, glasses : toujours au pluriel.",
       "too + adjectif = trop : too big, too expensive.",
       "Can I try it on? — Can I pay by card / in cash? — a receipt, a refund."
     ],
@@ -190,7 +206,13 @@
         "type": "translation",
         "direction": "fr-en",
         "source": "Je peux payer par carte ?",
-        "answers": ["Can I pay by card?", "Could I pay by card?", "Can I pay with a card?"]
+        "answers": [
+          "Can I pay by card?",
+          "Could I pay by card?",
+          "Can I pay with a card?",
+          "[Can|Could] I pay with [card|my card]?",
+          "Do you take cards?"
+        ]
       }
     ]
   }

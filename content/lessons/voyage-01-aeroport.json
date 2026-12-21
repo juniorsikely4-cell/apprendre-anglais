@@ -125,7 +125,11 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "J'ai une valise et un bagage à main.",
-      "answers": ["I have a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag].", "I've got a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag]."],
+      "answers": [
+        "I have a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag].",
+        "I've got a suitcase and [hand luggage|a carry-on|a piece of hand luggage|a cabin bag].",
+        "[I have|I've got] one suitcase and [hand luggage|a carry-on|a piece of hand luggage|one piece of hand luggage|a cabin bag]."
+      ],
       "skills": ["translation"]
     },
     {

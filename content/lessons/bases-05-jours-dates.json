@@ -120,7 +120,16 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Mon anniversaire est le 1er août.",
-      "answers": ["My birthday is on the first of August.", "My birthday is on August first.", "My birthday is on the 1st of August.", "My birthday is on 1st August.", "My birthday is on August 1st.", "My birthday is the first of August."],
+      "answers": [
+        "My birthday is on the first of August.",
+        "My birthday is on August first.",
+        "My birthday is on the 1st of August.",
+        "My birthday is on 1st August.",
+        "My birthday is on August 1st.",
+        "My birthday is the first of August.",
+        "My birthday is the 1st of August.",
+        "My birthday is [August first|August 1st|1st August]."
+      ],
       "skills": ["translation"]
     },
     {
@@ -179,7 +188,13 @@
         "type": "translation",
         "direction": "en-fr",
         "source": "Today is the second of January.",
-        "answers": ["Aujourd'hui, c'est le 2 janvier.", "Aujourd'hui, c'est le deux janvier.", "Aujourd'hui, nous sommes le [2|deux] janvier.", "Aujourd'hui on est le [2|deux] janvier."]
+        "answers": [
+          "Aujourd'hui, c'est le 2 janvier.",
+          "Aujourd'hui, c'est le deux janvier.",
+          "Aujourd'hui, nous sommes le [2|deux] janvier.",
+          "Aujourd'hui on est le [2|deux] janvier.",
+          "[Nous sommes|On est] le [2|deux] janvier (aujourd'hui)."
+        ]
       }
     ]
   }

@@ -93,19 +93,7 @@
       ],
       "skills": ["grammar"]
     },
-    {
-      "id": "ecoute-heure",
-      "type": "mcq",
-      "promptAudio": true,
-      "instruction": "Écoutez et choisissez l'heure entendue.",
-      "prompt": "The train leaves at quarter to eleven.",
-      "choices": [
-        { "text": "10 h 45", "correct": true },
-        { "text": "11 h 15", "correct": false, "feedback": "« quarter past eleven » serait 11 h 15." },
-        { "text": "11 h 45", "correct": false }
-      ],
-      "skills": ["listening"]
-    },
+    {"id": "ecoute-heure", "type": "comprehension", "mode": "listening", "instruction": "Écoutez et choisissez l'heure entendue.", "text": "The train leaves at quarter to eleven.", "questions": [{"kind": "mcq", "prompt": "À quelle heure part le train ?", "choices": [{"text": "10 h 45", "correct": true}, {"text": "11 h 15", "correct": false, "feedback": "« quarter past eleven » serait 11 h 15."}, {"text": "11 h 45", "correct": false}]}], "skills": ["listening"], "explanation": "**quarter to eleven** = onze heures moins le quart, soit 10 h 45."},
     {
       "id": "dictee-horaire",
       "type": "dictation",
@@ -117,7 +105,13 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Excusez-moi, quelle heure est-il ?",
-      "answers": ["Excuse me, what time is it?", "Excuse me, what's the time?", "Excuse me, do you have the time?"],
+      "answers": [
+        "Excuse me, what time is it?",
+        "Excuse me, what's the time?",
+        "Excuse me, do you have the time?",
+        "Excuse me, [can|could] you tell me the time(, please)?",
+        "Excuse me, have you got the time?"
+      ],
       "skills": ["translation"]
     },
     {

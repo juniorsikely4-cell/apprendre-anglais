@@ -364,11 +364,10 @@ for (const path of listJson(join(CONTENT, 'lessons'))) {
   if (!data.reviewedBy?.length) warn(file, "leçon pas encore relue (champ reviewedBy vide)");
 }
 
-// Les renvois vers d'autres leçons qui n'existent pas encore sont normaux
-// pendant la rédaction : simple avertissement.
+// Un renvoi vers une leçon absente est une promesse non tenue à l'élève : erreur.
 for (const [file, ids] of lessonsSeeAlso) {
   for (const id of ids) {
-    if (!lessonIds.has(id)) warn(file, `grammar.seeAlso renvoie vers « ${id} », qui n'existe pas encore`);
+    if (!lessonIds.has(id)) error(file, `grammar.seeAlso renvoie vers « ${id} », qui n'existe pas dans content/lessons/`);
   }
 }
 
@@ -462,15 +461,16 @@ function checkPlacement() {
     const where = `questions[${i}]${q.id ? ` (${q.id})` : ''}`;
     if (!q.id || ids.has(q.id)) error(file, `${where} : id manquant ou en double`);
     ids.add(q.id);
+    if (!['grammar', 'vocabulary', 'listening'].includes(q.skill) || (q.skill === 'listening') !== Boolean(q.listen)) error(file, `${where} : skill doit être grammar, vocabulary ou listening (listening seulement avec « listen »)`);
     if (!levels.includes(q.level)) error(file, `${where} : level doit être l'un de ${levels.join(', ')}`);
     if (typeof q.prompt !== 'string' || !q.prompt) error(file, `${where} : prompt manquant`);
     if (!Array.isArray(q.choices) || q.choices.length < 2) error(file, `${where} : il faut au moins 2 choix`);
     else if (q.choices.filter((c) => c.correct === true).length !== 1) error(file, `${where} : il faut exactement une bonne réponse`);
   });
   for (const level of levels) {
-    const count = data.questions.filter((q) => q.level === level).length;
+    const count = data.questions.filter((q) => q.level === level && !q.listen).length;
     // L'algorithme peut poser jusqu'à 6 questions à un même niveau.
-    if (count < 6) warn(file, `seulement ${count} question(s) de niveau ${level} (6 au moins conseillées)`);
+    if (count < 6) warn(file, `seulement ${count} question(s) sans écoute de niveau ${level} (6 au moins conseillées)`);
   }
 }
 

@@ -128,7 +128,21 @@
             "I understand",
             "[fair|good|valid] point",
             "I agree",
-            "you're right"
+            "you're right",
+            "I appreciate",
+            "I hear",
+            "I can see",
+            "you have a point",
+            "you've got a point",
+            "you make a",
+            "that makes sense",
+            "granted",
+            "admittedly",
+            "it's true",
+            "no doubt",
+            "fair enough",
+            "some truth",
+            "I don't dispute"
           ],
           "tip": "Avant de nuancer, montrez que vous avez entendu : « I take your point about… »."
         },
@@ -143,7 +157,21 @@
             "on the other hand",
             "even so",
             "but",
-            "yet"
+            "yet",
+            "though",
+            "still",
+            "whereas",
+            "while",
+            "nonetheless",
+            "not necessarily",
+            "I'm not convinced",
+            "I'm not sure",
+            "cautious",
+            "even if",
+            "mind you",
+            "at the same time",
+            "the whole story",
+            "the full picture"
           ],
           "tip": "« That said » nuance avec plus de tact que « but »."
         },
@@ -156,7 +184,18 @@
             "we could",
             "why not",
             "how about",
-            "what if"
+            "what if",
+            "let's",
+            "perhaps we",
+            "maybe we",
+            "we might",
+            "shall we",
+            "we should",
+            "worth",
+            "in favour of",
+            "how would you feel about",
+            "would it make sense",
+            "I'd rather"
           ],
           "tip": "« I'd suggest running a trial » : « suggest » est suivi de « -ing », jamais de « to »."
         },
@@ -171,7 +210,17 @@
             "would allow",
             "would help",
             "would give",
-            "therefore"
+            "therefore",
+            "given that",
+            "this way",
+            "that way",
+            "to avoid",
+            "to see [if|whether|how]",
+            "to find out",
+            "which would",
+            "would [let|show|tell|enable|make|mean]",
+            "as it",
+            "so we"
           ],
           "tip": "Une proposition convainc mieux avec une raison : « because it would allow us to… »."
         }

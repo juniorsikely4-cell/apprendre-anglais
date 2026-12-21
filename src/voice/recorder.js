@@ -15,9 +15,12 @@ export function isRecordingSupported() {
 }
 
 let current = null;
+/** Change à chaque arrêt : une autorisation accordée trop tard est alors ignorée. */
+let request = 0;
 
 /** Arrête l'enregistrement en cours et libère le micro (voyant éteint). */
 export function stopRecording() {
+  request += 1;
   current?.cancel();
   current = null;
 }
@@ -33,7 +36,13 @@ export function stopRecording() {
  */
 export async function startRecording({ maxMs = 15000, onAutoStop } = {}) {
   stopRecording();
+  const mine = request;
   const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  if (mine !== request) {
+    // L'élève a quitté l'exercice avant de répondre : on éteint le micro.
+    stream.getTracks().forEach((track) => track.stop());
+    throw new Error('recording-cancelled');
+  }
   const recorder = new MediaRecorder(stream);
   const chunks = [];
   recorder.ondataavailable = (event) => {

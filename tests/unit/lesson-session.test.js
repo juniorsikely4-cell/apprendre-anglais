@@ -74,6 +74,16 @@ describe('prochaine action', () => {
     expect(nextAction(state, content).path).toBe('/lecon/m1-a/bilan');
   });
 
+  it('leçon entamée puis mise de côté : proposée quand rien d\'autre n\'est en cours', () => {
+    const state = createDefaultState();
+    const started = { ...createSession({ ...lesson, id: 'm1-a' }, 'full') };
+    started.results.lesson.push({ id: 'a', success: true, score: 1 });
+    state.progress.parked = { 'm1-a': started };
+    state.progress.session = createSession({ ...lesson, id: 'm2-a' }, 'full');
+    expect(nextAction(state, content)).toMatchObject({ kind: 'resume', path: '/lecon/m1-a/exercices' });
+    expect(findSession(state, { ...lesson, id: 'm1-a' }, 'full')).toBe(started);
+  });
+
   it('mini-bilan raté : le retenter', () => {
     const state = createDefaultState();
     state.progress.lastLessonId = 'm1-a';
@@ -84,7 +94,7 @@ describe('prochaine action', () => {
   it('test de niveau passé, aucune leçon ouverte : une leçon à ce niveau', () => {
     const levels = { ...content, lessonsOfModule: (id) => (lessons[id] ?? []).map((l) => ({ ...l, level: id === 'm2' ? 'A2' : 'A1' })) };
     const state = createDefaultState();
-    state.progress.placement = { level: 'A2' };
+    state.progress.placement = { level: 'A2', confirmed: true };
     expect(nextAction(state, levels)).toMatchObject({ kind: 'start', path: '/lecon/m2-a', level: 'A2' });
   });
 

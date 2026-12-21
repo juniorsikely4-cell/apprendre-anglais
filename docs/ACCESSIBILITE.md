@@ -55,6 +55,8 @@ d'assistance utilisé. Nous cherchons à répondre sous deux semaines.
 ### Audition et parole
 - Chaque audio a son texte (dialogues, transcriptions des écoutes,
   phrases des dictées après correction).
+- Test de niveau : une question à écouter peut être remplacée ou lue, sans
+  pénalité ; si la synthèse vocale est absente ou échoue, c'est proposé d'office.
 - Chaque exercice oral a une alternative **sans micro** : écouter, répéter,
   s'enregistrer, s'auto-évaluer, ou une dictée. Le micro n'est jamais exigé.
 

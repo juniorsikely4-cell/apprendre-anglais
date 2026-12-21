@@ -91,36 +91,61 @@ function playFile(path, rate, token) {
   });
 }
 
-/** Lit une phrase avec la synthèse vocale. */
+/** Sans aucun signe de vie de la voix après ce délai, on considère que la lecture a échoué. */
+const START_TIMEOUT = 5000;
+
+/**
+ * Lit une phrase avec la synthèse vocale. Renvoie false si rien n'a pu être
+ * lu. Une lecture interrompue (autre lecture, changement de page) n'est pas
+ * un échec.
+ */
 function speakChunk(text, { lang, rate, voice }) {
-  return new Promise((resolve) => {
+  return new Promise((settle) => {
+    let timer = null;
+    const resolve = (ok) => {
+      clearTimeout(timer);
+      settle(ok);
+    };
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = voice?.lang ?? lang;
     utterance.rate = rate;
     if (voice) utterance.voice = voice;
-    utterance.onend = resolve;
-    utterance.onerror = resolve;
+    utterance.onstart = () => clearTimeout(timer);
+    utterance.onend = () => resolve(true);
+    utterance.onerror = (event) => resolve(['canceled', 'interrupted'].includes(event?.error));
+    timer = setTimeout(() => resolve(false), START_TIMEOUT);
     speechSynthesis.speak(utterance);
   });
 }
 
-/** Lit un élément sans interrompre la suite (utilisé par speak et speakSequence). */
+/**
+ * Lit un élément sans interrompre la suite (utilisé par speak et speakSequence).
+ * Renvoie false si la lecture a échoué, true sinon (même interrompue).
+ */
 async function playItem({ text, lang, rate, gender, audio }, token) {
   const settings = store.get().settings;
   const finalRate = rate ?? settings.speechRate;
-  if (audio && (await playFile(audio, finalRate, token))) return;
-  if (token !== generation || !isTtsSupported() || !text) return;
+  if (audio && (await playFile(audio, finalRate, token))) return true;
+  if (token !== generation || !text) return true;
+  if (!isTtsSupported()) return false;
   const finalLang = lang ?? settings.accent;
-  const voice = pickBestVoice(await loadVoices(), { lang: finalLang, gender, preferredName: settings.voiceName });
+  const voices = await loadVoices();
+  // Des voix existent, mais aucune en anglais : une voix française lirait
+  // n'importe quoi. (Liste vide : certains navigateurs lisent quand même.)
+  if (voices.length && !englishVoices(voices).length) return token !== generation;
+  const voice = pickBestVoice(voices, { lang: finalLang, gender, preferredName: settings.voiceName });
   for (const chunk of splitSentences(text)) {
-    if (token !== generation) return;
-    await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+    if (token !== generation) return true;
+    const ok = await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+    if (!ok && token === generation) return false;
   }
+  return true;
 }
 
 /**
- * Lit un texte. Renvoie une promesse résolue à la fin de la lecture
- * (ou immédiatement si rien ne peut être lu).
+ * Lit un texte. Renvoie une promesse résolue à la fin de la lecture :
+ * true si tout va bien (ou si la lecture a été interrompue), false si
+ * l'appareil n'a pas pu lire.
  * @param {string} text
  * @param {object} [options]
  * @param {string} [options.lang] 'en-GB' ou 'en-US' (sinon réglage de l'utilisateur)
@@ -138,15 +163,20 @@ export function speak(text, options = {}) {
  * @param {object[]} items [{ text, lang, gender, audio }]
  * @param {object} [options]
  * @param {Function} [options.onItem] appelée avec l'index de l'élément lu (-1 à la fin)
+ * @param {Function} [options.onFail] appelée si l'appareil n'a pas pu lire
  * @returns {Promise<boolean>} true si tout a été lu, false si la lecture a été arrêtée
  */
-export async function speakSequence(items, { onItem } = {}) {
+export async function speakSequence(items, { onItem, onFail } = {}) {
   stopSpeaking();
   const token = generation;
   for (let i = 0; i < items.length; i++) {
     if (token !== generation) break;
     onItem?.(i);
-    await playItem(items[i], token);
+    if (!await playItem(items[i], token)) {
+      onItem?.(-1);
+      onFail?.();
+      return false;
+    }
     // Petite pause entre deux répliques, comme dans une vraie conversation.
     if (token === generation) await new Promise((r) => setTimeout(r, 350));
   }

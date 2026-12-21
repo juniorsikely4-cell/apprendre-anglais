@@ -91,7 +91,9 @@ test('accueil : ouvrir une leçon sans répondre n\'affiche pas « Reprendre »'
 test('@essentiel accueil : mini-exercice, écoute lente, transcription et explication', async ({ page }) => {
   await page.addInitScript(() => {
     window.spoken = [];
-    speechSynthesis.speak = (u) => { window.spoken.push([u.text, u.rate]); setTimeout(() => u.onend?.(), 0); };
+    // Objet entier remplacé : WebKit peut oublier une méthode ajoutée à l'original.
+    const fake = { getVoices: () => [], cancel() {}, addEventListener() {}, speak(u) { window.spoken.push([u.text, u.rate]); setTimeout(() => u.onend?.(), 0); } };
+    Object.defineProperty(window, 'speechSynthesis', { value: fake, configurable: true });
   });
   await openPage(page, '/');
   const mini = page.locator('.mini');
@@ -150,7 +152,7 @@ for (const [level, activity] of [['A1'], ['A2'], ['B1', 'activite-b1-reunion'], 
     await takePlacement(page, level);
     await expect(page.locator('.placement__level')).toContainText(level);
     await expect(page.locator('.placement__result')).toContainText('Ce test évalue');
-    if (activity) await expect(page.locator('.next-step')).toContainText(`Aucune leçon de niveau ${level} n'est encore publiée`);
+    if (activity) await expect(page.locator('.next-step')).toContainText(`Le parcours ${level} complet est encore en préparation`);
     // Tous les liens de la carte s'ouvrent sur une vraie page.
     const links = await page.locator('.next-step a').evaluateAll((all) => all.map((a) => a.getAttribute('href').slice(1)));
     expect(links.length).toBeGreaterThan(1);

@@ -7,6 +7,10 @@ import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4173;
 
+// Micro factice de Chromium : un vrai enregistrement (MediaRecorder) d'un son
+// de synthèse. Ce n'est pas un essai avec un vrai micro.
+const launchOptions = { args: ['--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] };
+
 export default defineConfig({
   testDir: 'tests/e2e',
   timeout: 60_000,
@@ -20,8 +24,8 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   projects: [
-    { name: 'mobile', use: { ...devices['Pixel 7'] } },
-    { name: 'ordinateur', use: { ...devices['Desktop Chrome'] } },
+    { name: 'mobile', use: { ...devices['Pixel 7'], launchOptions } },
+    { name: 'ordinateur', use: { ...devices['Desktop Chrome'], launchOptions } },
     // WebKit (moteur de Safari) en émulation d'iPhone : les tests marqués
     // @essentiel. Ce n'est PAS un vrai iPhone (pas de vraie voix, pas de
     // vrai micro, pas de clavier virtuel) : voir docs/MAINTENANCE.md.

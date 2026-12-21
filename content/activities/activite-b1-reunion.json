@@ -121,7 +121,10 @@
           "accept": [
             "thanks",
             "thank you",
-            "I appreciate"
+            "I appreciate",
+            "cheers",
+            "grateful",
+            "that's kind"
           ],
           "tip": "Commencez simplement : « Thanks for your help »."
         },
@@ -138,7 +141,10 @@
             "I'll [send|email|share]",
             "I will [send|email|share]",
             "I'm going to [send|email|share]",
-            "I can [send|email|share]"
+            "I can [send|email|share]",
+            "you'll [have|get|receive] [them|my slides|the slides]",
+            "I'll [get|forward] [them|my slides|the slides]",
+            "I'm sending"
           ],
           "tip": "Pour une promesse, on utilise « I'll » + verbe : « I'll send you my slides »."
         },
@@ -152,7 +158,12 @@
             "on Wednesday",
             "on Thursday",
             "before [Friday|Thursday|the meeting|noon]",
-            "by [Friday|Thursday|Wednesday|noon]"
+            "by [Friday|Thursday|Wednesday|noon]",
+            "by the end of the [day|week]",
+            "later",
+            "first thing",
+            "in the morning",
+            "the day before"
           ],
           "tip": "« by » indique la date limite : « by tomorrow evening » = d'ici demain soir."
         }

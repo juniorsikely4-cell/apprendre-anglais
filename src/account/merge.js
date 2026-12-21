@@ -8,6 +8,7 @@
  *   - cartes de révision : la plus avancée (boîte la plus haute) ;
  *   - XP, jetons, compteurs : le plus grand ;
  *   - série : celle de la dernière activité ;
+ *   - leçon en cours : celle de cet appareil, sinon celle du compte ;
  *   - erreurs à revoir : la plus récente par question, sauf si elle a été
  *     corrigée depuis sur l'un des appareils ;
  *   - pièces de puzzle, badges, achats : la réunion des deux.
@@ -51,6 +52,23 @@ function mergeCards(local = {}, remote = {}) {
     const theirs = remote[key];
     // La carte la plus avancée gagne ; à boîte égale, la révision la plus lointaine.
     result[key] = !theirs || mine.box > theirs.box || (mine.box === theirs.box && mine.due > theirs.due) ? mine : theirs;
+  }
+  return result;
+}
+
+/** Le plus récent des deux (dates ISO comparées comme du texte), ou celui qui existe. */
+function newest(a, b, field) {
+  if (!a || !b) return a ?? b ?? null;
+  return (b[field] ?? '') > (a[field] ?? '') ? b : a;
+}
+
+/** Leçons entamées mises de côté : la version la plus récente de chacune, sauf si la leçon est finie depuis. */
+function mergeParked(local, remote) {
+  const result = {};
+  for (const id of new Set([...Object.keys(local.parked ?? {}), ...Object.keys(remote.parked ?? {})])) {
+    const session = newest(local.parked?.[id], remote.parked?.[id], 'updatedAt');
+    const doneAt = [local.lessons[id]?.completedAt, remote.lessons[id]?.completedAt].filter(Boolean).sort().at(-1);
+    if (!doneAt || session.updatedAt > doneAt) result[id] = session;
   }
   return result;
 }
@@ -129,7 +147,10 @@ export function mergeStates(local, remote) {
       ...local.progress,
       lessons: mergeLessons(local.progress.lessons, remote.progress.lessons),
       lastLessonId: local.progress.lastLessonId ?? remote.progress.lastLessonId,
-      placement: local.progress.placement ?? remote.progress.placement,
+      placement: newest(local.progress.placement, remote.progress.placement, 'date'),
+      // Position dans une leçon : retrouvée sur un appareil où rien n'est en cours.
+      session: local.progress.session ?? remote.progress.session ?? null,
+      parked: mergeParked(local.progress, remote.progress),
     },
     stats: {
       ...local.stats,

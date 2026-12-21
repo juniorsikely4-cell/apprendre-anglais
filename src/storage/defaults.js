@@ -38,8 +38,11 @@ export function createDefaultState(now = new Date()) {
       // lessons[id] = { status: 'started' | 'completed', bestScore, attempts, startedAt, completedAt }
       lessons: {},
       lastLessonId: null,
-      placement: null, // résultat du test de niveau
+      // Test de niveau : { level: niveau estimé ou null, confirmed, recommended: { kind, id },
+      //   date, scores, counts, skills } (voir core/placement.js, placementRecord)
+      placement: null,
       session: null, // leçon en cours : exercice où reprendre (voir core/lesson-session.js)
+      parked: {}, // autres leçons entamées, par leçon : même forme que session
     },
 
     /** Compteurs de gamification. */
