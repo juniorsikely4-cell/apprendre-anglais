@@ -9,6 +9,7 @@ import { h, icon, uid } from '../core/dom.js';
 import { canPromptInstall, getPersistStatus, isInstalled, isIos, promptInstall, requestPersist } from '../core/pwa.js';
 import { emit, on } from '../core/events.js';
 import { confirmDialog } from '../components/dialog.js';
+import { reportAudioFailure } from '../components/audio-button.js';
 import { showToast } from '../components/toast.js';
 import { formatDate, t } from '../i18n/i18n.js';
 import { downloadBackup, parseBackup } from '../storage/backup.js';
@@ -161,7 +162,7 @@ function voiceSection(settings) {
   const voiceHelp = h('p', { class: 'muted' });
   const testButton = h('button', {
     class: 'btn btn--secondary btn--small', type: 'button',
-    onclick: () => speak(t('voice.testSentence')),
+    onclick: async () => { if (!await speak(t('voice.testSentence'))) reportAudioFailure(); },
   }, icon('icons/ui/volume.svg'), t('voice.testVoice'));
 
   if (isTtsSupported()) {

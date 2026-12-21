@@ -86,7 +86,7 @@ src/
 scripts/           vérification du contenu, plugin de découverte des leçons
 tests/unit/        tests unitaires (Vitest)
 tests/e2e/         tests dans un navigateur et audit d'accessibilité (Playwright, axe-core)
-docs/              cahier des charges, accessibilité, guide de maintenance
+docs/              cahier des charges, accessibilité, guide de maintenance, suivi des relectures
 ```
 
 ## Voix et micro selon le navigateur

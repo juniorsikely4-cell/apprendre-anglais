@@ -131,7 +131,11 @@
             "sorry",
             "apologise",
             "apologize",
-            "apologies"
+            "apologies",
+            "regret",
+            "please accept",
+            "our fault",
+            "our mistake"
           ],
           "tip": "À l'écrit, « I apologise for the delay » est plus professionnel que « sorry » seul."
         },
@@ -141,7 +145,15 @@
             "express",
             "refund",
             "[send|resend|ship|deliver] [it|your laptop|the laptop|your parcel|the parcel]",
-            "send it again"
+            "send it again",
+            "reimburse",
+            "your money back",
+            "dispatch",
+            "courier",
+            "replacement",
+            "new laptop",
+            "next day",
+            "[send|resend|ship|deliver] (you) (a|the|your) [new|laptop|parcel|order]"
           ],
           "tip": "Dites ce que vous allez faire, pas seulement que vous comprenez : « We'll send your laptop today by express delivery »."
         },
@@ -150,7 +162,12 @@
           "accept": [
             "Friday",
             "Thursday",
-            "tomorrow"
+            "tomorrow",
+            "within",
+            "next day",
+            "24 hours",
+            "48 hours",
+            "end of the week"
           ],
           "tip": "La cliente a donné une date : reprenez-la, par exemple « by Thursday »."
         },
@@ -162,7 +179,14 @@
             "call you",
             "contact you",
             "keep you [informed|updated|posted]",
-            "let you know"
+            "let you know",
+            "inform",
+            "notify",
+            "update you",
+            "confirm by",
+            "keep in touch",
+            "get back to you",
+            "hear from us"
           ],
           "tip": "Rassurez en annonçant la suite : « I'll email you the tracking number »."
         }

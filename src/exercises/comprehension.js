@@ -100,8 +100,9 @@ export default function render(exercise, ctx) {
   // Texte : affiché directement (lecture) ou caché derrière un bouton (écoute).
   const text = exercise.dialogue ? dialogueBlock(exercise.dialogue) : textBlock(exercise.text);
   const listen = (slow) => (exercise.dialogue
-    ? dialogueButton(exercise.dialogue, { slow })
-    : audioButton(exercise.text.replace(/^- /gm, ''), { compact: false, slow, label: t(slow ? 'voice.listenSlow' : 'voice.listen') }));
+    ? dialogueButton(exercise.dialogue, { slow, onFail: () => audioFailed() })
+    : audioButton(exercise.text.replace(/^- /gm, ''), { compact: false, slow, label: t(slow ? 'voice.listenSlow' : 'voice.listen'), onFail: () => audioFailed() }));
+  let audioFailed = () => {};
   let source;
   if (listening) {
     const transcriptId = uid('transcript');
@@ -116,7 +117,14 @@ export default function render(exercise, ctx) {
         toggle.textContent = text.hidden ? t('exercise.comprehension.showText') : t('exercise.comprehension.hideText');
       },
     }, text.hidden ? t('exercise.comprehension.showText') : t('exercise.comprehension.hideText'));
+    const failure = h('p', { class: 'mic-notice', role: 'status', hidden: true });
+    audioFailed = () => {
+      if (text.hidden) toggle.click();
+      failure.hidden = false;
+      failure.textContent = t('voice.failedTranscript');
+    };
     source = h('div', { class: 'card listening' },
+      failure,
       isTtsSupported() ? null : h('p', {}, t('voice.noTts')),
       h('div', { class: 'button-row' },
         listen(false),

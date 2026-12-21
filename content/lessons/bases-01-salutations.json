@@ -340,7 +340,10 @@
             "fine",
             "well",
             "good",
-            "OK"
+            "OK",
+            "very well",
+            "great",
+            "all right"
           ]
         },
         {
@@ -476,11 +479,12 @@
           "goal": "Remerciez et dites « vous aussi ».",
           "answers": [
             "Thank you, you too!",
-            "Thanks, you too!"
+            "Thanks, you too!",
+            "Thanks, same to you!"
           ],
           "keywords": [
             "[thank|thanks]",
-            "you too"
+            "[you too|same to you]"
           ]
         },
         {

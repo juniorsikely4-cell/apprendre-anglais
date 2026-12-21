@@ -45,7 +45,7 @@
       { "speaker": "hugo", "en": "I'd like the fish and chips, please.", "fr": "Je voudrais le fish and chips, s'il vous plaît." },
       { "speaker": "sarah", "en": "Is there any meat in the vegetable soup? I'm vegetarian.", "fr": "Y a-t-il de la viande dans la soupe de légumes ? Je suis végétarienne." },
       { "speaker": "waiter", "en": "No, there isn't. It's completely vegetarian.", "fr": "Non. Elle est entièrement végétarienne." },
-      { "speaker": "sarah", "en": "Great, I'll have the soup. And some tap water, please.", "fr": "Parfait, je prends la soupe. Et de l'eau du robinet, s'il vous plaît.", "note": "Au Royaume-Uni, l'eau du robinet (« tap water ») est gratuite au restaurant : il suffit de la demander." },
+      { "speaker": "sarah", "en": "Great, I'll have the soup. And some tap water, please.", "fr": "Parfait, je prends la soupe. Et de l'eau du robinet, s'il vous plaît.", "note": "Au Royaume-Uni, l'eau du robinet (« tap water ») est gratuite dans les pubs et la plupart des restaurants : il suffit de la demander." },
       { "speaker": "hugo", "en": "Could we have the bill, please? Is service included?", "fr": "Pourrions-nous avoir l'addition ? Le service est-il compris ?" },
       { "speaker": "waiter", "en": "There's a twelve and a half per cent service charge on the bill.", "fr": "Il y a 12,5 % de service sur l'addition.", "note": "Au Royaume-Uni, le service est souvent ajouté (10 à 12,5 %). Aux États-Unis, on laisse en général 15 à 20 % de pourboire." }
     ]
@@ -127,7 +127,14 @@
       "type": "translation",
       "direction": "fr-en",
       "source": "Je suis allergique aux arachides. Y en a-t-il dans ce plat ?",
-      "answers": ["I'm allergic to peanuts. Are there any in this dish?", "I'm allergic to peanuts. Are there any peanuts in this dish?", "I'm allergic to peanuts. Is there any in this dish?"],
+      "answers": [
+        "I'm allergic to peanuts. Are there any in this dish?",
+        "I'm allergic to peanuts. Are there any peanuts in this dish?",
+        "I'm allergic to peanuts. Is there any in this dish?",
+        "I'm allergic to peanuts. Does this dish contain any (peanuts)?",
+        "I'm allergic to peanuts. Does this dish contain peanuts?",
+        "I'm allergic to peanuts. Are there any in it?"
+      ],
       "skills": ["translation"]
     },
     {

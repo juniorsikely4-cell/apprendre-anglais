@@ -84,7 +84,7 @@
       "gaps": [
         { "answers": ["leaves"] },
         { "answers": ["does"], "options": ["do", "does", "is"] },
-        { "answers": ["takes"], "options": ["takes", "lasts", "does"] }
+        { "answers": ["takes"], "options": ["takes", "makes", "does"] }
       ],
       "skills": ["grammar"]
     },
@@ -176,7 +176,7 @@
         "choices": [
           { "text": "the platform", "correct": true },
           { "text": "the quay", "correct": false },
-          { "text": "the track", "correct": false }
+          { "text": "the dock", "correct": false }
         ]
       },
       {

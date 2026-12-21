@@ -25,13 +25,19 @@ export default function render(exercise, ctx) {
     return true;
   };
 
+  // La voix ne marche pas : on montre la phrase, l'élève n'est jamais bloqué.
+  const fallback = () => h('div', { class: 'card card--warning', role: 'status' }, h('p', {}, t('voice.failedDictation')), h('p', { lang: 'en' }, h('strong', {}, exercise.text)));
+  const onFail = () => {
+    if (!player.querySelector('.card--warning')) player.append(fallback());
+  };
+
   const { field, input } = textField({ label: t('exercise.dictation.answerLabel'), lang: 'en', onEnter: () => check() });
 
   const tts = isTtsSupported();
   const player = tts
     ? h('div', { class: 'button-row' },
-      audioButton(exercise.text, { compact: false, lang: exercise.accent, onPlay, label: t('voice.listen') }),
-      audioButton(exercise.text, { compact: false, slow: true, lang: exercise.accent, onPlay, label: t('voice.listenSlow') }),
+      audioButton(exercise.text, { compact: false, lang: exercise.accent, onPlay, onFail, label: t('voice.listen') }),
+      audioButton(exercise.text, { compact: false, slow: true, lang: exercise.accent, onPlay, onFail, label: t('voice.listenSlow') }),
     )
     : h('div', { class: 'card card--warning' }, h('p', {}, t('voice.noTts')), h('p', { lang: 'en' }, h('strong', {}, exercise.text)));
 

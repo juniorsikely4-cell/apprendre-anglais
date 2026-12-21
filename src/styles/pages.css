@@ -627,3 +627,18 @@
 }
 
 .mistake__solution[open] summary::before { content: '▾'; }
+
+.placement__audio-help {
+  flex-basis: 100%;
+  padding: var(--space-3) var(--space-4);
+  background: var(--info-soft);
+  border-radius: var(--radius-small);
+}
+.placement__transcript {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.placement h3 {
+  margin-top: var(--space-5);
+}

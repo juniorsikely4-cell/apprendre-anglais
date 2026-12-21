@@ -58,7 +58,7 @@ test('une erreur va dans « Mes erreurs » et peut être retravaillée', async (
 
 test('test de niveau : tout « Je ne sais pas » donne un niveau à confirmer', async ({ page }) => {
   await openPage(page, '/test-de-niveau');
-  await expect(page.locator('.lead')).toContainText('De 9 à 20 questions');
+  await expect(page.locator('.lead')).toContainText('Jusqu\'à 20 questions');
   await page.getByRole('button', { name: 'Commencer le test' }).click();
   await expect(page.locator('.placement')).toContainText('Encore 8 à 19 questions ensuite');
   let asked = 0;
@@ -72,9 +72,15 @@ test('test de niveau : tout « Je ne sais pas » donne un niveau à confirmer', 
     await page.getByRole('button', { name: 'Je ne sais pas' }).click();
   }
   expect(asked).toBe(9);
-  expect(bar).toBeGreaterThanOrEqual(85);
+  expect(bar).toBeGreaterThanOrEqual(80);
+  await expect(page.getByRole('progressbar').first()).toHaveAttribute('aria-valuetext', '100 %');
+  await expect(page.locator('.placement')).toContainText(`Test terminé en ${asked} question(s)`);
+  await expect(page.locator('.placement')).toContainText(`« Je ne sais pas » : ${asked}`);
   await expect(page.locator('.placement__level')).toHaveText('Niveau à confirmer — commencez par le parcours A1');
-  expect((await savedState(page)).progress.placement).toMatchObject({ level: 'A1', confirmed: false });
+  expect((await savedState(page)).progress.placement).toMatchObject({
+    level: null, confirmed: false, recommended: { kind: 'lesson', id: 'bases-01-salutations' },
+    counts: { correct: 0, wrong: 0, dontKnow: 9, noAudio: 0 },
+  });
   // L'accueil ne présente pas ce résultat comme un niveau acquis.
   await openPage(page, '/');
   await expect(page.locator('.hero__detail')).not.toContainText("d'après votre test");

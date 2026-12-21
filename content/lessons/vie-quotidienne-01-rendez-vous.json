@@ -192,8 +192,8 @@
         "fr": "Donc, c'est lundi 3 juin à 14 h 15."
       },
       {
-        "en": "I prefer in the afternoon.",
-        "fr": "Je préfère l'après-midi."
+        "en": "I'd prefer the afternoon.",
+        "fr": "Je préférerais l'après-midi."
       }
     ],
     "pitfalls": [
@@ -516,10 +516,11 @@
             "Yes, that's perfect.",
             "Yes, Tuesday at half past ten is fine.",
             "Yes, that's fine (thank you).",
-            "Yes, I am."
+            "Yes, I am.",
+            "That works for me."
           ],
           "keywords": [
-            "[yes|fine|perfect|great|ok|okay]"
+            "[yes|fine|perfect|great|good|sure|works|ok|okay]"
           ]
         },
         {

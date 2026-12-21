@@ -11,7 +11,11 @@
  * Si la page se ferme entre les deux, on perd au pire les XP d'une réponse,
  * on ne les gagne jamais deux fois.
  *
- * Forme enregistrée dans store.progress.session (une seule séance à la fois) :
+ * Une seule séance est active (store.progress.session). Si l'élève ouvre une
+ * autre leçon, la séance entamée est mise de côté dans store.progress.parked,
+ * et retrouvée quand il y revient.
+ *
+ * Forme enregistrée :
  * {
  *   lessonId, mode: 'full' | 'checkpoint', signature,
  *   phase: 'lesson' | 'retry' | 'checkpoint' | 'done',
@@ -49,12 +53,44 @@ export function createSession(lesson, mode, now = new Date()) {
   };
 }
 
+/** Nombre de leçons entamées gardées de côté. */
+const MAX_PARKED = 8;
+
+/** Séance active si c'est celle de la leçon, sinon celle mise de côté. */
+function sessionOf(state, lessonId, mode = null) {
+  const fits = (s) => s && s.lessonId === lessonId && (!mode || s.mode === mode);
+  const { session, parked } = state.progress;
+  if (fits(session)) return session;
+  return fits(parked?.[lessonId]) ? parked[lessonId] : null;
+}
+
 /** Séance enregistrée pour cette leçon et ce mode, si elle est toujours valable. */
 export function findSession(state, lesson, mode) {
-  const session = state.progress.session;
-  if (!session || session.lessonId !== lesson.id || session.mode !== mode) return null;
-  if (session.signature !== lessonSignature(lesson)) return null;
-  return session;
+  const session = sessionOf(state, lesson.id, mode);
+  return session && session.signature === lessonSignature(lesson) ? session : null;
+}
+
+/** Met de côté la séance active si elle contient des réponses (sur un brouillon). */
+function park(s) {
+  const { session } = s.progress;
+  if (!session || session.phase === 'done') return;
+  if (!Object.values(session.results).some((list) => list.length)) return;
+  const others = Object.entries(s.progress.parked ?? {}).filter(([id]) => id !== session.lessonId)
+    .sort(([, a], [, b]) => a.updatedAt.localeCompare(b.updatedAt));
+  s.progress.parked = Object.fromEntries([...others.slice(-(MAX_PARKED - 1)), [session.lessonId, session]]);
+}
+
+/** Reprend une séance mise de côté (sans effet si elle est déjà active). */
+export function activateSession(lesson, mode) {
+  const found = findSession(store.get(), lesson, mode);
+  if (!found || found === store.get().progress.session) return;
+  store.update((s) => {
+    const session = s.progress.parked[lesson.id];
+    delete s.progress.parked[lesson.id];
+    park(s);
+    s.progress.session = session;
+    s.progress.lastLessonId = lesson.id;
+  });
 }
 
 /**
@@ -62,8 +98,8 @@ export function findSession(state, lesson, mode) {
  * Avec la leçon complète, on vérifie aussi qu'elle n'a pas changé depuis.
  */
 export function unfinishedSession(state, lessonId, lesson = null) {
-  const session = state.progress.session;
-  if (!session || session.lessonId !== lessonId || session.phase === 'done') return null;
+  const session = sessionOf(state, lessonId);
+  if (!session || session.phase === 'done') return null;
   if (lesson && session.signature !== lessonSignature(lesson)) return null;
   return session;
 }
@@ -84,6 +120,7 @@ export function sessionProgress(session, lessonSummary) {
 export function startSession(lesson, mode) {
   const session = createSession(lesson, mode);
   store.update((s) => {
+    park(s);
     s.progress.session = session;
     s.progress.lastLessonId = lesson.id;
   });
@@ -149,6 +186,7 @@ export function addSessionRewards(lessonId, { xp = 0, tokens = 0, notes = [] }) 
 export function clearSession(lessonId) {
   store.update((s) => {
     if (!lessonId || s.progress.session?.lessonId === lessonId) s.progress.session = null;
+    if (lessonId && s.progress.parked) delete s.progress.parked[lessonId];
   });
 }
 

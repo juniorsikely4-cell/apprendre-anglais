@@ -58,7 +58,7 @@
     ],
     "pitfalls": [
       "« I have 30 years » est faux : on dit « I'm 30 ».",
-      "13 (thirTEEN) et 30 (THIRty) ne se distinguent que par l'accent.",
+      "13 (thirTEEN) et 30 (THIRty) se distinguent surtout par l'accent, et par le « n » à la fin de « thirteen ».",
       "En anglais britannique, on ajoute « and » après les centaines : « two hundred and ten »."
     ]
   },
@@ -88,19 +88,7 @@
       ],
       "skills": ["vocabulary"]
     },
-    {
-      "id": "ecoute-prix",
-      "type": "mcq",
-      "promptAudio": true,
-      "instruction": "Écoutez et choisissez le bon nombre.",
-      "prompt": "It's sixty pounds.",
-      "choices": [
-        { "text": "60", "correct": true },
-        { "text": "16", "correct": false, "feedback": "16 = sixteen, accent à la fin." },
-        { "text": "66", "correct": false }
-      ],
-      "skills": ["listening"]
-    },
+    {"id": "ecoute-prix", "type": "comprehension", "mode": "listening", "instruction": "Écoutez et choisissez le bon nombre.", "text": "It's sixty pounds.", "questions": [{"kind": "mcq", "prompt": "Quel prix entendez-vous ?", "choices": [{"text": "60", "correct": true}, {"text": "16", "correct": false, "feedback": "16 = sixteen, accent à la fin."}, {"text": "66", "correct": false}]}], "skills": ["listening"], "explanation": "**sixty** (60) : accent au début. **sixteen** (16) : accent à la fin, et on entend le « n »."},
     {
       "id": "dictee-telephone",
       "type": "dictation",

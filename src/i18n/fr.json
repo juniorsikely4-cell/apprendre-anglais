@@ -298,7 +298,10 @@
     "playDialogue": "Écouter tout le dialogue",
     "stopDialogue": "Arrêter la lecture",
     "testVoice": "Essayer la voix",
-    "testSentence": "Hello! Welcome to your English lesson. Let's practise together."
+    "testSentence": "Hello! Welcome to your English lesson. Let's practise together.",
+    "failed": "La lecture n'a pas marché : aucune voix anglaise ne répond sur cet appareil. Le texte anglais reste affiché. Vérifiez le volume, ou choisissez une voix dans votre profil.",
+    "failedTranscript": "La lecture n'a pas marché sur cet appareil. Voici le texte : lisez-le, puis répondez.",
+    "failedDictation": "La lecture n'a pas marché sur cet appareil. Recopiez cette phrase pour continuer :"
   },
   "exercise": {
     "progress": "Exercice {current} sur {total}",
@@ -460,10 +463,10 @@
       "templateTitle": "Modèle à remplir",
       "useTemplate": "Utiliser ce modèle",
       "glossary": "Vocabulaire utile",
-      "found": "Trouvé dans votre texte.",
-      "missing": "Non trouvé.",
-      "pointsTitle": "Votre texte, point par point",
-      "pointsText": "Le site a coché ce qu'il a reconnu. Si vous avez dit la même chose autrement, cochez le point vous-même.",
+      "found": "Indice trouvé dans votre texte.",
+      "missing": "Pas d'indice trouvé. L'avez-vous dit autrement ? Alors cochez ce point.",
+      "pointsTitle": "Votre texte : des indices, pas une note",
+      "pointsText": "Le site cherche des mots-clés : ce sont des indices. Il peut manquer une phrase correcte dite autrement, ou reconnaître un mot mal employé. Comparez avec le modèle, puis cochez ou décochez vous-même.",
       "modelTitle": "Une réponse possible",
       "scoreGood": "Points réussis : {done} sur {total}. Votre message est clair.",
       "scoreRetry": "Points réussis : {done} sur {total}. Relisez les conseils ci-dessus, puis réessayez depuis « Mes erreurs »."
@@ -677,10 +680,10 @@
   },
   "placement": {
     "title": "Test de niveau",
-    "intro": "De {min} à {max} questions, selon vos réponses, pour estimer votre niveau d'anglais, de A1 (débutant) à C1 (avancé), et savoir par quel parcours commencer.",
+    "intro": "Jusqu'à {max} questions pour estimer votre niveau d'anglais, de A1 (débutant) à C1 (avancé), et savoir par où commencer.",
     "rules": [
-      "Les questions s'adaptent : plus difficiles quand vous réussissez, plus faciles sinon.",
-      "Entre 5 et 10 minutes environ. Certaines questions sont à écouter : montez le son.",
+      "Les questions s'adaptent, et la durée varie selon vos réponses : le test s'arrête dès qu'il en sait assez.",
+      "Entre 5 et 10 minutes environ. Quelques questions sont à écouter ; si le son ne marche pas, vous pourrez les remplacer sans pénalité.",
       "Ne devinez pas au hasard : le bouton « Je ne sais pas » donne un résultat plus juste.",
       "Pas de correction pendant le test : le bilan s'affiche à la fin."
     ],
@@ -696,28 +699,26 @@
     "dontKnow": "Je ne sais pas",
     "resultTitle": "Votre résultat",
     "yourLevel": "Niveau estimé (indicatif) :",
-    "score": "{correct} bonne(s) réponse(s) sur {total} questions.",
     "levels": {
-      "A1": "Débutant : vous comprenez et utilisez des expressions familières et des phrases très simples (se présenter, compter, demander quelque chose).",
-      "A2": "Élémentaire : vous vous débrouillez dans les situations courantes (voyage, achats, transports) avec des phrases simples.",
-      "B1": "Intermédiaire : vous comprenez l'essentiel d'une conversation claire et vous savez raconter, expliquer, donner votre avis simplement.",
-      "B2": "Intermédiaire avancé : vous comprenez des textes complexes et vous échangez avec aisance, y compris au travail.",
-      "C1": "Avancé : vous vous exprimez couramment et avec nuance, à l'écrit comme à l'oral, dans des contextes professionnels exigeants."
+      "A1": "Vous avez réussi l'essentiel des questions A1. Elles portent sur le verbe « be », les articles, les pluriels, les possessifs et les questions simples.",
+      "A2": "Vous avez réussi l'essentiel des questions A2. Elles portent sur le passé simple, « some » et « any », la comparaison, la négation, le futur proche et un faux ami.",
+      "B1": "Vous avez réussi l'essentiel des questions B1. Elles portent sur le present perfect, la condition, le passif, les relatives, les habitudes passées et un faux ami.",
+      "B2": "Vous avez réussi l'essentiel des questions B2. Elles portent sur le regret, la condition au passé, le discours rapporté et un vocabulaire plus précis (verbes à particule, faux amis).",
+      "C1": "Vous avez réussi l'essentiel des questions C1. Elles portent sur des tournures rares (inversion, subjonctif), des expressions idiomatiques et le registre formel."
     },
     "recommendTitle": "Par où commencer ?",
-    "goTo": "Aller au parcours « {module} »",
     "seeAll": "Voir tous les parcours",
-    "detailTitle": "Détail par niveau",
+    "detailTitle": "Détail de vos réponses",
     "colLevel": "Niveau",
     "colResult": "Bonnes réponses",
     "cell": "{correct} sur {asked}",
     "disclaimer": "Ce test donne une estimation, pas une certification officielle. Vous pouvez suivre n'importe quel parcours, quel que soit le résultat.",
     "startLesson": "Commencer « {title} »",
-    "evaluates": "Ce test évalue la grammaire, le vocabulaire et la compréhension de courtes phrases lues ou entendues ; il n'évalue pas votre façon de parler ni d'écrire.",
+    "evaluates": "Ce test évalue votre reconnaissance de la grammaire et du vocabulaire, et la compréhension de phrases courtes. Votre façon de parler et d'écrire n'a pas été mesurée.",
     "lessonAdvice": "Leçon conseillée : « {title} » (niveau {level}, environ {count} min).",
     "allLessonsDone": "Vous avez terminé toutes les leçons disponibles : choisissez-en une à refaire.",
     "advancedTitle": "Où en sont les leçons {level} ?",
-    "advancedNone": "Aucune leçon de niveau {level} n'est encore publiée. Le niveau {level} est prévu dans : {modules}.",
+    "advancedNone": "Le parcours {level} complet est encore en préparation : aucune leçon de ce niveau n'est publiée. Il est prévu dans : {modules}.",
     "advancedNow": "En attendant, entraînez-vous tout de suite avec une activité {level} : un court dialogue à écouter, puis une réponse à formuler.",
     "startActivity": "Commencer « {title} » ({count} min)",
     "consolidate": "Consolider avec une leçon {level} : « {title} »",
@@ -728,7 +729,34 @@
     "unconfirmed": "Niveau à confirmer — commencez par le parcours A1",
     "unconfirmedNone": "Aucune bonne réponse cette fois : ce n'est pas grave, le parcours A1 part de zéro. Vous pourrez refaire le test après quelques leçons.",
     "unconfirmedFew": "Il y a trop peu de réponses pour estimer votre niveau. Le parcours A1 est un bon départ, et vous pouvez refaire le test quand vous voulez.",
-    "previousUnconfirmed": "Votre dernier résultat : niveau à confirmer, le {date}."
+    "previousUnconfirmed": "Votre dernier résultat : niveau à confirmer, le {date}.",
+    "evaluatesNoAudio": "Ce test a évalué votre reconnaissance de la grammaire et du vocabulaire. L'écoute n'a pas été évaluée, et votre façon de parler et d'écrire n'est jamais mesurée ici.",
+    "noTts": "Ce navigateur ne sait pas lire à voix haute : les questions à écouter sont remplacées par d'autres du même niveau. Le résultat ne portera pas sur l'écoute.",
+    "cantListen": "Je ne peux pas écouter",
+    "cantListenText": "Pas de problème, cela ne compte pas comme une erreur. Que préférez-vous ?",
+    "audioFailed": "La lecture n'a pas marché sur cet appareil. Cela ne compte pas comme une erreur. Que préférez-vous ?",
+    "replaceQuestion": "Remplacer la question",
+    "readInstead": "Lire la phrase",
+    "readNote": "Voici la phrase. Cette question évaluera votre compréhension écrite, et non l'écoute.",
+    "finished": "Test terminé en {count} question(s).",
+    "unconfirmedLow": "Vous avez de bonnes réponses, mais pas encore assez pour confirmer un niveau. Le parcours A1 reprend tout depuis le début, et vous pourrez refaire le test ensuite.",
+    "counts": {
+      "correct": "Bonnes réponses : {count}",
+      "wrong": "Réponses incorrectes : {count}",
+      "dontKnow": "« Je ne sais pas » : {count}",
+      "noAudio": "Audio indisponible (question remplacée, sans pénalité) : {count}"
+    },
+    "skillsTitle": "Ce qui a été évalué",
+    "colSkill": "Compétence",
+    "levelsTitle": "Par niveau de question",
+    "skills": {
+      "grammar": "Grammaire",
+      "vocabulary": "Vocabulaire",
+      "listening": "Compréhension orale",
+      "reading": "Compréhension écrite"
+    },
+    "listeningResult": "À l'écoute, vous avez compris {correct} phrase(s) sur {asked}.",
+    "readingResult": "À la lecture, vous avez compris {correct} phrase(s) sur {asked}."
   },
   "more": {
     "title": "Plus",

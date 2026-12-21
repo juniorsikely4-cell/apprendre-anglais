@@ -115,7 +115,13 @@
       "text": "I'm Swiss. → I'm ___ Swiss. She's a student. → She ___ a student.",
       "gaps": [
         { "answers": ["not"] },
-        { "answers": ["isn't", "is not"] }
+        {
+          "answers": [
+            "isn't",
+            "is not",
+            "'s not"
+          ]
+        }
       ],
       "skills": ["grammar"]
     },

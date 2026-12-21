@@ -12,7 +12,7 @@ import { assetUrl, getModule, loadLesson } from '../core/content.js';
 import { renderRichText } from '../core/rich-text.js';
 import { lessonStatus } from '../core/progress.js';
 import { clearSession, unfinishedSession } from '../core/lesson-session.js';
-import { audioButton } from '../components/audio-button.js';
+import { audioButton, reportAudioFailure } from '../components/audio-button.js';
 import { isTtsSupported, speakSequence, stopSpeaking } from '../voice/tts.js';
 import { t } from '../i18n/i18n.js';
 import { href } from '../router.js';
@@ -106,6 +106,7 @@ function dialogueSection(dialogue, lessonAccent) {
         playText.textContent = t('voice.stopDialogue');
         const lines = list.querySelectorAll('.dialogue__line');
         await speakSequence(items, {
+          onFail: reportAudioFailure,
           onItem: (index) => lines.forEach((li, i) => {
             li.classList.toggle('is-speaking', i === index);
             if (i === index) li.scrollIntoView({ block: 'nearest' });

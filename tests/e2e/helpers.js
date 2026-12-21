@@ -28,6 +28,15 @@ export async function openPage(page, path) {
   await expect(page.locator('main h1').first()).toBeVisible();
 }
 
+/** Passe les écrans d'information (découverte, reprise) jusqu'au prochain exercice. */
+export async function skipInterludes(page) {
+  for (;;) {
+    await page.locator('.exercise[data-exercise-id], .interlude').first().waitFor();
+    if (!await page.locator('.interlude').count()) return;
+    await page.locator('.interlude .btn--primary').click();
+  }
+}
+
 /** Répond correctement à un exercice, d'après son contenu JSON. */
 export async function solveExercise(page, card, ex) {
   const check = () => page.getByRole('button', { name: 'Vérifier', exact: true }).click();

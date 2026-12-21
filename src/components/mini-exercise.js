@@ -34,9 +34,16 @@ export function fillMiniExercise(body) {
     }, t('mini.show'));
     const listen = (slow) => h('button', {
       class: ['btn', 'btn--audio', 'btn--secondary'], type: 'button',
-      onclick: () => speak(phrase.en, { rate: slow ? 0.7 : 1 }),
+      onclick: async () => {
+        if (await speak(phrase.en, { rate: slow ? 0.7 : 1 })) return;
+        // La voix ne marche pas sur cet appareil : on montre la phrase.
+        if (text.hidden && !toggle.hidden) toggle.click();
+        failure.textContent = t('voice.failedTranscript');
+        failure.hidden = false;
+      },
     }, icon(slow ? 'icons/ui/volume-slow.svg' : 'icons/ui/volume.svg'), h('span', {}, t(slow ? 'mini.listenSlow' : 'mini.listen')));
 
+    const failure = h('p', { class: 'mic-notice', role: 'status', hidden: true });
     const result = h('div', { 'aria-live': 'polite' });
     let answered = false;
     const choices = shuffled(phrase.choices).map((choice) => {
@@ -72,6 +79,7 @@ export function fillMiniExercise(body) {
       tts
         ? h('div', { class: 'button-row' }, listen(false), listen(true), toggle)
         : h('p', {}, t('mini.noTts')),
+      failure,
       text,
       h('p', { class: 'mini__prompt', id: promptId }, t('mini.choices')),
       h('div', { class: 'mini__choices', role: 'group', 'aria-labelledby': promptId }, choices.map((c) => c.button)),

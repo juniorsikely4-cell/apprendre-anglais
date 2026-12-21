@@ -46,6 +46,8 @@ export function recordLessonResult(lesson, { score, checkpointScore, passed }, s
       entry.completedAt = new Date().toISOString();
       // Le vocabulaire de la leçon entre dans les flashcards de révision.
       s.srs.cards = addLessonCards(s.srs.cards, lesson, today);
+      // Une séance plus ancienne de cette leçon, mise de côté, n'a plus d'intérêt.
+      if (s.progress.parked) delete s.progress.parked[lesson.id];
     }
     s.progress.lessons[lesson.id] = entry;
     // Séance terminée, dans la MÊME écriture que le résultat : une
