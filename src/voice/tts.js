@@ -23,8 +23,30 @@ export function isTtsSupported() {
 }
 
 /**
+ * Dernière liste de voix connue, tenue à jour sans attendre.
+ *
+ * Pourquoi : sur iPhone (Safari), la lecture doit démarrer tout de suite
+ * après l'appui sur le bouton. Si on attend d'abord la liste des voix
+ * (jusqu'à 1,5 s sur iOS), Safari ignore la lecture sans rien dire, et le
+ * site affichait « La lecture n'a pas marché ». On lit donc avec la liste
+ * déjà connue, ou sans voix précise (juste la langue) si elle est vide.
+ */
+let cachedVoices = [];
+function currentVoices() {
+  if (!isTtsSupported()) return [];
+  const fresh = speechSynthesis.getVoices();
+  if (fresh.length) cachedVoices = fresh;
+  return cachedVoices;
+}
+if (isTtsSupported()) {
+  currentVoices();
+  speechSynthesis.addEventListener?.('voiceschanged', currentVoices);
+}
+
+/**
  * Les voix se chargent de façon asynchrone dans Chrome : la liste est vide
  * au premier appel. On attend donc l'événement « voiceschanged ».
+ * (Sert à la page Profil ; la lecture, elle, n'attend jamais.)
  */
 let voicesPromise = null;
 export function loadVoices() {
@@ -66,7 +88,9 @@ export function stopSpeaking() {
     currentAudio.pause();
     currentAudio = null;
   }
-  if (isTtsSupported()) speechSynthesis.cancel();
+  // Sur iOS, annuler juste avant de parler peut faire perdre la phrase
+  // suivante : on n'annule que si une lecture est réellement en cours.
+  if (isTtsSupported() && (speechSynthesis.speaking || speechSynthesis.pending)) speechSynthesis.cancel();
 }
 
 /** Lit un fichier audio. Renvoie false s'il n'a pas pu être lu. */
@@ -109,11 +133,20 @@ function speakChunk(text, { lang, rate, voice }) {
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.lang = voice?.lang ?? lang;
     utterance.rate = rate;
-    if (voice) utterance.voice = voice;
+    // Une voix refusée par le navigateur ne doit pas bloquer la lecture.
+    try { if (voice) utterance.voice = voice; } catch { /* voix par défaut */ }
     utterance.onstart = () => clearTimeout(timer);
     utterance.onend = () => resolve(true);
     utterance.onerror = (event) => resolve(['canceled', 'interrupted'].includes(event?.error));
-    timer = setTimeout(() => resolve(false), START_TIMEOUT);
+    // Pas de signe de vie : échec, sauf si le navigateur dit qu'il parle
+    // (certaines versions d'iOS ne déclenchent pas « onstart »).
+    const check = () => {
+      if (speechSynthesis.speaking) timer = setTimeout(check, START_TIMEOUT);
+      else resolve(false);
+    };
+    timer = setTimeout(check, START_TIMEOUT);
+    // iOS peut laisser la synthèse « en pause » après un passage en arrière-plan.
+    if (speechSynthesis.paused) speechSynthesis.resume();
     speechSynthesis.speak(utterance);
   });
 }
@@ -129,14 +162,22 @@ async function playItem({ text, lang, rate, gender, audio }, token) {
   if (token !== generation || !text) return true;
   if (!isTtsSupported()) return false;
   const finalLang = lang ?? settings.accent;
-  const voices = await loadVoices();
+  // Liste déjà connue : surtout pas d'attente ici (voir currentVoices).
+  const voices = currentVoices();
   // Des voix existent, mais aucune en anglais : une voix française lirait
   // n'importe quoi. (Liste vide : certains navigateurs lisent quand même.)
   if (voices.length && !englishVoices(voices).length) return token !== generation;
-  const voice = pickBestVoice(voices, { lang: finalLang, gender, preferredName: settings.voiceName });
+  let voice = pickBestVoice(voices, { lang: finalLang, gender, preferredName: settings.voiceName });
   for (const chunk of splitSentences(text)) {
     if (token !== generation) return true;
-    const ok = await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+    let ok = await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+    // La voix choisie ne répond pas (voix listée mais pas installée, par
+    // exemple une voix « Enhanced » sur iPhone) : on réessaie une fois avec
+    // la voix par défaut du système pour cette langue.
+    if (!ok && voice && token === generation) {
+      voice = null;
+      ok = await speakChunk(chunk, { lang: finalLang, rate: finalRate, voice });
+    }
     if (!ok && token === generation) return false;
   }
   return true;
